@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Canon vs. Machinery: a 48-hour field audit | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="A real, measured 48-hour Lead session audited by three model families. Why too many questions, dead worker threads and a stale control room were mostly machinery failures, not a broken Canon.">
+<title>Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="A real, measured two-day Lead session audited across three model families. Separating standing-rule gaps from execution machinery defects.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Canon vs. Machinery: a 48-hour field audit | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="A real, measured 48-hour Lead session audited by three model families. Separating standing-rule defects from execution machinery defects.">
+<meta property="og:title" content="Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="A real, measured two-day Lead session audited across three model families. Separating standing-rule gaps from execution machinery defects.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -77,7 +77,6 @@ ul, ol { margin: 0; padding: 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--act); }
-.nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 
 /* sections */
 .sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
@@ -85,7 +84,6 @@ ul, ol { margin: 0; padding: 0; }
 .sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 26ch; }
 .lead { margin-top: 14px; max-width: 66ch; color: var(--ink2); font-size: 17px; }
 .body { margin-top: 10px; color: var(--ink2); max-width: 66ch; }
-.sub3 { font-size: 19px; margin-top: 30px; }
 
 .deephero { padding-block: 44px 8px; }
 .deephero h1 { font-size: clamp(30px, 5.4vw, 52px); margin-top: 10px; max-width: 21ch; }
@@ -107,14 +105,10 @@ ul, ol { margin: 0; padding: 0; }
 .dg .can { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
 .dg .mac { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
 .dg .cor { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
-.dg .deg { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
 .dg .ti { font: 600 16px var(--font-display); fill: var(--ink); }
 .dg .ti.k { fill: var(--t-t); } .dg .ti.a { fill: var(--a-t); } .dg .ti.c { fill: var(--act); }
-.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
-.dg .bt { font: 600 12.5px var(--font-display); fill: var(--ink); }
 .dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
 .dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.08em; }
-.dg .ar { stroke: var(--act); stroke-width: 1.7; fill: none; }
 .dg .cn { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
 .dg-wide { display: none; }
 @media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
@@ -131,7 +125,7 @@ ul, ol { margin: 0; padding: 0; }
 .seams { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .seams { grid-template-columns: minmax(0, 1fr); } }
 .seam { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--i-t); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
-.seam.g { border-top-color: var(--t-t); } .seam.p { border-top-color: var(--act); } .seam.a { border-top-color: var(--a-t); }
+.seam.a { border-top-color: var(--a-t); }
 .seam h3 { font-size: 18px; } .seam p { font-size: 14.5px; color: var(--ink2); }
 .seam .tag, .bacol .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 
@@ -139,7 +133,6 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); } }
 .bacol { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; align-content: start; }
 .bacol h3 { font-size: 18px; }
-.bacol p { font-size: 14.5px; color: var(--ink2); }
 .bacol ul { list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: var(--ink2); }
 .bacol li { padding-left: 16px; position: relative; }
 .bacol li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink2); }
@@ -150,7 +143,6 @@ ul, ol { margin: 0; padding: 0; }
 .tbl th { text-align: left; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
 .tbl td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
 .tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; color: var(--ink); width: 22%; }
-.tbl code { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
 
 /* notes */
 .notes { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -162,12 +154,6 @@ ul, ol { margin: 0; padding: 0; }
 .note .tag.mac { color: var(--a-t); }
 .note .tag.mix { color: var(--i-t); }
 .note strong { color: var(--ink); font-weight: 600; }
-
-/* points & limits */
-.pts { list-style: none; display: grid; gap: 12px; margin-top: 14px; max-width: 76ch; }
-.pts li { padding-left: 18px; position: relative; color: var(--ink2); }
-.pts li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--act); }
-.pts strong { color: var(--ink); font-weight: 600; }
 
 .limits { margin-top: 20px; background: var(--a-b); border: 1px solid var(--a-t); border-radius: 8px; padding: 22px; max-width: 780px; }
 .limits h3 { font-size: 19px; color: var(--a-t); }
@@ -185,181 +171,182 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 </head>
 <body>
 <div class="wrap deep">
-  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html" aria-current="page">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
     <section class="deephero">
       <a class="crumb" href="canon.html">&larr; Back to the Canon</a>
       <div class="eyebrow" style="margin-top:14px">Canon field case: December 2026</div>
-      <h1>When the rules are right and the machinery drifts</h1>
-      <p class="sub">Two days after approving the one-page Canon, a live 48-hour Lead session still asked avoidable questions, left dead worker threads behind, and showed a stale control room. Three independent model families audited the raw logs to separate rule defects from execution machinery defects.</p>
-      <p class="by">By Stefano Ursino. Audited on 19 December 2026 from one 48-hour session transcript (17 to 19 December 2026), live runtime configs and the task ledger. Three model families ran independent read-only reviews and helped draft this page.</p>
+      <h1>Canon vs. machinery: a measured two-day audit</h1>
+      <p class="sub">The day after I approved the one-page Canon, a live Lead session ran for about 45 hours and still asked avoidable questions, left finished worker threads uncleaned, and fed a stale control room. I had three model families audit the raw session log to separate standing-rule gaps from execution machinery defects.</p>
+      <p class="by">By Stefano Ursino. Audited on 19 December 2026 from one live Lead transcript (17 December 11:05 UTC to 19 December 08:22 UTC), runtime configurations and the work ledger. The first analyst (Reviewer A, one model family) ran the initial audit, briefed two read-only reviewers from two other families (Reviewers B and C), and helped draft this page.</p>
     </section>
 
     <section class="sec" id="symptoms">
-      <div class="eyebrow">The field test</div>
-      <h2>Three symptoms that looked like a broken Canon</h2>
-      <p class="lead">The one-page Canon was approved on 16 December 2026 with one stated purpose: agents act alone and safely, and the operator decides only what is worth their time. Forty-eight hours into real multi-mission work, the operator still saw three recurring failures.</p>
+      <div class="eyebrow">What happened</div>
+      <h2>Three recurring symptoms during rollout</h2>
+      <p class="lead">I approved the one-page Canon on 16 December 2026 while rollout to the agent runtimes was still underway. Over the next two days of real work, three concrete failures kept coming back.</p>
       <div class="seams">
-        <div class="seam a"><span class="tag">Symptom 1</span><h3>Too many questions on approved goals</h3><p>The Lead still paused to ask for confirmation on reversible one-line fixes, internal task bookkeeping and steps the operator believed the goal already covered.</p></div>
-        <div class="seam a"><span class="tag">Symptom 2</span><h3>Dead builder sessions left behind</h3><p>Finished builders, reviewers and snoozed threads piled up in the workspace until the operator explicitly ordered manual cleanups.</p></div>
-        <div class="seam a"><span class="tag">Symptom 3</span><h3>A control room full of stale work</h3><p>The console kept listing superseded missions, old operator halts and completed goals as active items needing attention.</p></div>
+        <div class="seam a"><span class="tag">Symptom 1</span><h3>Avoidable questions on approved goals</h3><p>The Lead paused to ask for confirmation on a reversible one-line pin update, internal task housekeeping, and a publication step I considered already named by the goal.</p></div>
+        <div class="seam a"><span class="tag">Symptom 2</span><h3>Finished worker threads left around</h3><p>Completed builders, reviewers and snoozed threads accumulated in the workspace until I ordered manual cleanups twice in one evening.</p></div>
+        <div class="seam a"><span class="tag">Symptom 3</span><h3>A stale control room</h3><p>The overview kept listing older goals whose work had moved elsewhere, past operator halts, and a finished goal that never closed.</p></div>
       </div>
-      <p class="body">The tempting reaction is to open the rule page and add stronger sentences. Before touching a single line of the Canon, we audited the actual session transcript on disk, the live MCP tool catalogs across all three agent families, the host services and the task ledger.</p>
+      <p class="body">Instead of editing the Canon first, I audited the disk transcript of that Lead session, the runtime configurations across all three agent families, the host services and the work ledger.</p>
     </section>
 
     <section class="sec" id="numbers">
-      <div class="eyebrow">Measured footprint</div>
-      <h2>What the logs and live system showed</h2>
-      <p class="lead">Every number below comes from direct reads of the 48-hour Lead session log, the runtime configuration on the agent host, live <code>tools/list</code> probes and the task ledger on 19 December 2026.</p>
+      <div class="eyebrow">Measured snapshot</div>
+      <h2>Counts from one cut-off on 19 December 2026</h2>
+      <p class="lead">The transcript counts below come from a single recount at 08:22 UTC on 19 December 2026 (session span: 44 hours 50 minutes, 2,815 logged records). Ledger counts come from live reads during the same morning audit.</p>
       <div class="figs">
-        <div class="fig"><b>94 runs</b><span>48 hours, 2,784 session items, 7.3M input tokens, 5 context checkpoints and 12 resumes.</span></div>
-        <div class="fig"><b>116+ workers</b><span>26 spawned worker threads and 90+ delegated subtasks inside one Lead session.</span></div>
-        <div class="fig"><b>287</b><span>Manual thread-organization calls (267 archives, 20 snoozes); 220 archives happened in bursts after operator escalations.</span></div>
-        <div class="fig"><b>147 vs 149 vs 881</b><span>Live MCP tool counts across the orchestrator, Lead and unscoped endpoints. The designated Lead sat on 147.</span></div>
-        <div class="fig"><b>0 of 12</b><span>Active goals closable in the ledger (39 goals total: 19 completed, 12 active, 8 paused; 10 of 12 active had no owner link).</span></div>
-        <div class="fig"><b>0 active</b><span>Automatic thread-hygiene daemons installed on the host, and closeout resource checks were still disabled in the ledger.</span></div>
+        <div class="fig"><b>~45 hours</b><span>101 runs, 2,784 thread items and 5 context checkpoints across 17 to 19 December.</span></div>
+        <div class="fig"><b>123 calls</b><span>26 worker launch calls and 97 delegated subtask calls issued from one Lead session.</span></div>
+        <div class="fig"><b>295 calls</b><span>Manual thread-organization calls (275 archives, 20 snoozes); 217 archives and 3 snoozes occurred on 18 December.</span></div>
+        <div class="fig"><b>44 of 97</b><span>Delegations classified by one reviewer as execution wrappers run because the Lead lacked job-execution tools.</span></div>
+        <div class="fig"><b>0 of 12</b><span>Active goals closable on the read report (39 goals total: 19 completed, 12 active, 8 paused; 10 active had no owner link).</span></div>
+        <div class="fig"><b>0 installed</b><span>Automatic thread-hygiene timers present on the host; closeout cleanup checks were also disabled on the read report.</span></div>
       </div>
     </section>
 
     <section class="sec" id="split">
       <div class="eyebrow">The distinction</div>
-      <h2>Canon vs. machinery: where each failure actually lived</h2>
-      <p class="lead">All three independent reviewers converged on the same diagnosis: roughly three quarters of the observed friction came from execution machinery, unshipped automation, disabled flags, asymmetric tool profiles and stale ledger state, not from the one-page Canon.</p>
+      <h2>What the Canon said vs. what actually ran</h2>
+      <p class="lead">All three reviewers reached the same high-level conclusion: do not rewrite the one-page Canon. Most of the friction came from incomplete rollout, uneven tool surfaces, disabled checks and stale ledger records, alongside a small set of genuine rule edge cases.</p>
       <div class="archwrap">
         <div class="diagram">
           <div class="dg-tall">
-            <svg class="dg" viewBox="0 0 360 470" role="img" aria-label="Vertical diagram contrasting what the Canon stated with what the execution machinery actually ran across three symptoms.">
-              <rect class="can" x="4" y="4" width="352" height="126" rx="8"/>
+            <svg class="dg" viewBox="0 0 360 490" role="img" aria-label="Vertical diagram contrasting what the Canon stated, what the execution machinery ran, and the narrow rule gaps found.">
+              <rect class="can" x="4" y="4" width="352" height="118" rx="8"/>
               <text class="ti k" x="16" y="28">The Canon (standing rules)</text>
-              <text class="su" x="16" y="47">What the page already said:</text>
-              <text class="su" x="16" y="68">1. Inside approved scope, Lead decides; do not ask again.</text>
-              <text class="su" x="16" y="88">2. Done means clean: remove temporary artifacts.</text>
-              <text class="su" x="16" y="108">3. Record truth where others look; verify live.</text>
-              <path class="cn" d="M4 146 H356"/>
-              <text class="lb" x="4" y="164">THE GAP: EXECUTION MACHINERY ON THE HOST</text>
-              <rect class="mac" x="4" y="176" width="352" height="182" rx="8"/>
-              <text class="ti a" x="16" y="200">What actually ran for 48 hours</text>
-              <text class="su" x="16" y="222">Legacy 95-line role manual still loaded beside Canon.</text>
-              <text class="su" x="16" y="242">Designated Lead lacked job-run tools (147 vs 149).</text>
-              <text class="su" x="16" y="262">Thread-hygiene daemon merged, never installed (disabled).</text>
-              <text class="su" x="16" y="282">Ledger closeout cleanup check dark-launched (off).</text>
-              <text class="su" x="16" y="302">Ask gate validated ledger writes, not chat questions.</text>
-              <text class="su" x="16" y="322">Superseded goals stayed active; 45 tasks in one bucket.</text>
-              <text class="su" x="16" y="342">5 context compactions wiped pending cleanup memory.</text>
-              <rect class="cor" x="4" y="374" width="352" height="92" rx="8"/>
-              <text class="ti c" x="16" y="398">Narrow Canon edge cases found</text>
-              <text class="su" x="16" y="418">Reversible technical retry vs. "different attempt".</text>
-              <text class="su" x="16" y="438">External publish already named in an approved goal.</text>
-              <text class="su" x="16" y="456">Legacy Red/Covered/Floor titles still below the page.</text>
+              <text class="su" x="16" y="48">Already written on the page:</text>
+              <text class="su" x="16" y="68">1. Inside approved scope, do not ask again.</text>
+              <text class="su" x="16" y="88">2. Done means clean: remove created artifacts.</text>
+              <text class="su" x="16" y="108">3. Verify live and record where others look.</text>
+              <path class="cn" d="M4 138 H356"/>
+              <text class="lb" x="4" y="156">EXECUTION MACHINERY ON THE HOST</text>
+              <rect class="mac" x="4" y="168" width="352" height="178" rx="8"/>
+              <text class="ti a" x="16" y="192">What actually ran</text>
+              <text class="su" x="16" y="214">Older 95-line role file still loaded beside Canon.</text>
+              <text class="su" x="16" y="234">Lead runtime missed two job-execution tools.</text>
+              <text class="su" x="16" y="254">Hygiene timer merged, not installed, ships off.</text>
+              <text class="su" x="16" y="274">Read closeout had cleanup checks turned off.</text>
+              <text class="su" x="16" y="294">Ask gate checked ledger writes, not chat text.</text>
+              <text class="su" x="16" y="314">Older goals stayed active after work moved.</text>
+              <text class="su" x="16" y="334">Finished task lacked a requirement link.</text>
+              <rect class="cor" x="4" y="362" width="352" height="122" rx="8"/>
+              <text class="ti c" x="16" y="386">Narrow rule gaps flagged</text>
+              <text class="su" x="16" y="408">Reversible retry vs. a "different attempt".</text>
+              <text class="su" x="16" y="428">External publish already named in a goal.</text>
+              <text class="su" x="16" y="448">No safe path for updating the agent host.</text>
+              <text class="su" x="16" y="468">Older risk-tier labels still below the page.</text>
             </svg>
           </div>
           <div class="dg-wide">
-            <svg class="dg" viewBox="0 0 1000 330" role="img" aria-label="Wide diagram showing three layers: what the Canon already stated, what the execution machinery actually ran, and the narrow set of genuine Canon clarifications.">
-              <rect class="can" x="4" y="4" width="992" height="86" rx="8"/>
-              <text class="ti k" x="18" y="30">The Canon (standing rules, mostly sound)</text>
+            <svg class="dg" viewBox="0 0 1000 342" role="img" aria-label="Wide diagram contrasting what the Canon stated, the three clusters of execution machinery defects, and the narrow rule gaps.">
+              <rect class="can" x="4" y="4" width="992" height="92" rx="8"/>
+              <text class="ti k" x="18" y="30">The Canon (standing rules)</text>
               <text class="su" x="18" y="52">Already states: Lead decides inside approved scope without re-asking; Done means clean; verify on the real system; fix recurring causes.</text>
-              <text class="su" x="18" y="72">Small rule friction left: clarify reversible retries inside the same mandate, clarify goal-named publishes, and retire legacy Red/Covered labels below the page.</text>
-              <path class="cn" d="M4 108 H996"/>
-              <text class="lb" x="4" y="126">WHERE THE THREE SYMPTOMS ACTUALLY CAME FROM: EXECUTION MACHINERY</text>
-              <rect class="mac" x="4" y="138" width="322" height="186" rx="8"/>
-              <text class="ti a" x="16" y="164">1. Split-brain prompts &amp; tools</text>
-              <text class="su" x="16" y="188">Legacy 95-line Lead file stayed loaded</text>
-              <text class="su" x="16" y="206">beside the new one-page Canon.</text>
-              <text class="su" x="16" y="232">Designated Lead sat on 147 tools</text>
-              <text class="su" x="16" y="250">(no job runner), forcing 44 wrapper</text>
-              <text class="su" x="16" y="268">executor delegations and authority</text>
-              <text class="su" x="16" y="286">bounces on every deployment.</text>
-              <text class="su" x="16" y="310">Hooks: 8 vs. 3 vs. 0 across families.</text>
-              <rect class="mac" x="339" y="138" width="322" height="186" rx="8"/>
-              <text class="ti a" x="351" y="164">2. Unshipped cleanup &amp; flags off</text>
-              <text class="su" x="351" y="188">Thread-hygiene timer merged in git</text>
-              <text class="su" x="351" y="206">but never installed, and ships off.</text>
-              <text class="su" x="351" y="232">Prefix filter missed 4 top-level</text>
-              <text class="su" x="351" y="250">builders of a sibling mission.</text>
-              <text class="su" x="351" y="276">Closeout cleanup check stayed off</text>
-              <text class="su" x="351" y="294">(dark-launch flag never flipped).</text>
-              <text class="su" x="351" y="312">Default thread list hid settled/snoozed.</text>
-              <rect class="mac" x="674" y="138" width="322" height="186" rx="8"/>
-              <text class="ti a" x="686" y="164">3. Goal shadowing &amp; ledger state</text>
-              <text class="su" x="686" y="188">One omnibus goal absorbed 45 tasks</text>
-              <text class="su" x="686" y="206">from older goals without closing them.</text>
-              <text class="su" x="686" y="232">A finished goal stayed active because</text>
-              <text class="su" x="686" y="250">its done task lacked a requirement id.</text>
-              <text class="su" x="686" y="276">10 of 12 active goals had no owner</text>
-              <text class="su" x="686" y="294">link; goal lock blocked cross-cleanup.</text>
-              <text class="su" x="686" y="312">Console faithfully rendered dirty state.</text>
+              <text class="su" x="18" y="72">Narrow rule questions left: reversible retries inside the same mandate, goal-named publishes, host-substrate updates, and retiring legacy risk labels below the page.</text>
+              <path class="cn" d="M4 114 H996"/>
+              <text class="lb" x="4" y="132">EXECUTION MACHINERY DEFECTS OBSERVED DURING ROLLOUT</text>
+              <rect class="mac" x="4" y="144" width="322" height="192" rx="8"/>
+              <text class="ti a" x="16" y="170">1. Split prompts &amp; uneven tools</text>
+              <text class="su" x="16" y="194">An older 95-line Lead manual stayed</text>
+              <text class="su" x="16" y="212">loaded beside the one-page Canon.</text>
+              <text class="su" x="16" y="238">The designated Lead missed two job-</text>
+              <text class="su" x="16" y="256">execution tools while another runtime</text>
+              <text class="su" x="16" y="274">ran unscoped, forcing extra wrapper</text>
+              <text class="su" x="16" y="292">delegations and uneven hook coverage.</text>
+              <text class="su" x="16" y="316">Three Lead profiles added drift.</text>
+              <rect class="mac" x="339" y="144" width="322" height="192" rx="8"/>
+              <text class="ti a" x="351" y="170">2. Unshipped cleanup &amp; flags off</text>
+              <text class="su" x="351" y="194">The thread-hygiene timer was merged</text>
+              <text class="su" x="351" y="212">but not installed, and ships disabled.</text>
+              <text class="su" x="351" y="238">Its title-prefix filter would have</text>
+              <text class="su" x="351" y="256">missed four top-level builders anyway.</text>
+              <text class="su" x="351" y="282">The read closeout report still had</text>
+              <text class="su" x="351" y="300">thread and resource checks turned off.</text>
+              <text class="su" x="351" y="318">Default listing hid settled/snoozed.</text>
+              <rect class="mac" x="674" y="144" width="322" height="192" rx="8"/>
+              <text class="ti a" x="686" y="170">3. Shadowed goals &amp; rollup gaps</text>
+              <text class="su" x="686" y="194">One 45-task omnibus goal absorbed</text>
+              <text class="su" x="686" y="212">leftovers from several older goals</text>
+              <text class="su" x="686" y="230">without closing the originals.</text>
+              <text class="su" x="686" y="256">One completed goal stayed open</text>
+              <text class="su" x="686" y="274">because its done task lacked a</text>
+              <text class="su" x="686" y="292">requirement link for auto-rollup.</text>
+              <text class="su" x="686" y="316">10 of 12 active goals had no owner.</text>
             </svg>
           </div>
         </div>
         <ol class="read">
-          <li><b>A rule in git is not a mechanism on the host.</b><span>Two major fixes (the short Lead profile and the thread-hygiene timer) were merged in code, yet neither was active on the machine because the host installer stayed blocked on a binary SHA-256 pin drift and a substrate guard.</span></li>
-          <li><b>Asymmetric tools multiply threads and friction.</b><span>Giving the designated Lead 147 tools instead of 149 forced 44 extra executor delegations. Every extra hop added another thread to archive and another agent re-reading the rules from scratch.</span></li>
-          <li><b>Context compaction erases deferred hygiene.</b><span>After five checkpoints in 48 hours, the Lead forgot an automatic sweeper it had described earlier in the same thread and deferred thread cleanup until the operator intervened.</span></li>
-          <li><b>The console was mostly telling the truth.</b><span>The control room showed stale work because the task ledger still held superseded goals in active status, unlinked completed tasks and old blocker text nobody cleared.</span></li>
+          <li><b>Merged in git is not live on the host.</b><span>The short Lead profile and the thread-hygiene timer were both merged, yet neither was running on the host because the host update stalled first on a binary version pin after an auto-update, and then on the rule against modifying the running substrate.</span></li>
+          <li><b>Uneven tool surfaces add hops and threads.</b><span>Leaving the designated Lead without two job-execution tools required wrapper delegations for deployments, creating more threads to track and archive.</span></li>
+          <li><b>Long sessions lose operational continuity.</b><span>After four checkpoints, the Lead proposed opening a task for an automatic sweeper it had described as built earlier in the same thread (step 1063 vs. step 2248), and attributed forgotten cleanups to context compactions.</span></li>
+          <li><b>Stale views start in the ledger.</b><span>The console code filters for active goals and open tasks. With older goals left active, unlinked completed tasks and stale blocker notes, the problem sat upstream in the records.</span></li>
         </ol>
       </div>
     </section>
 
     <section class="sec" id="cases">
-      <div class="eyebrow">Four concrete mechanisms</div>
-      <h2>How each failure played out in the transcript</h2>
+      <div class="eyebrow">Four concrete episodes</div>
+      <h2>How the failures appeared in the log</h2>
       <div class="notes">
         <article class="note">
-          <span class="tag mix">Machinery + narrow Canon friction</span>
-          <h3>The three-way bounce on one monitoring job</h3>
-          <p>The Lead dispatched an executor to deploy a monitoring probe. The first executor halted because a legacy label marked the template <strong>Red</strong>. After the operator pushed back on unnecessary questions, the Lead reclassified the job under the Canon and re-dispatched. A second executor halted over a one-day difference in a snapshot removal date. A third halted because the approved design doc did not name that specific sub-plan verbatim. Even when the Lead decided under Law 3, downstream helpers re-litigated authority against legacy labels.</p>
+          <span class="tag mix">Mixed: legacy label + genuine boundary</span>
+          <h3>Three halts on one monitoring job</h3>
+          <p>The Lead dispatched an executor to activate a monitoring probe. On attempt 1, the executor halted because an older risk-tier label below the page marked that job as requiring operator approval. The Lead reclassified the step as covered by the approved goal and re-dispatched. On attempt 2, a second executor halted over a one-day difference in a snapshot expiry date. On attempt 3, a third executor halted because the approved design document did not explicitly cover that recurring probe: a real authority gap rather than a legacy label.</p>
         </article>
         <article class="note">
-          <span class="tag mac">Machinery: tool &amp; hook asymmetry</span>
-          <h3>Three model families, three different surfaces</h3>
-          <p>Probing <code>tools/list</code> live showed that one runtime received <strong>149 tools</strong> with 8 pre-tool hooks, a second received <strong>881 tools</strong> (an unscoped CLI override that defeated its project config) with 3 hooks, and the designated Lead runtime received <strong>147 tools</strong> (no job runner) with 0 hooks. Separate Lead provider profiles added three different bootstrap mechanisms, broken binary pins and extra logins while delivering the exact same 95-line prompt file.</p>
+          <span class="tag mac">Machinery: uneven runtimes &amp; profiles</span>
+          <h3>Three model families, three different toolsets</h3>
+          <p>Live tool-catalog inspection showed that one runtime received the scoped Lead toolset with a full set of pre-tool hooks, a second ran unscoped through a launch override with a smaller three-check hook adapter, and the designated Lead runtime missed two job-execution tools with no equivalent hooks found. Dedicated Lead provider instances added three separate bootstrap paths, version-pin breakage and extra sign-ins while loading the exact same 95-line role text.</p>
         </article>
         <article class="note">
-          <span class="tag mac">Machinery: dark-launched controls</span>
-          <h3>Why "we already built that" failed in practice</h3>
-          <p>The operator asked why dead sessions still accumulated when the platform had already built thread hygiene and closeout checks. Inspection showed both answers were off: the hygiene timer was not installed and shipped disabled by default; its title-prefix filter would have missed four top-level builders anyway; and the ledger closeout endpoint explicitly printed <em>"Thread and resource cleanup checks are disabled for this report."</em></p>
+          <span class="tag mac">Machinery: disabled automation</span>
+          <h3>Cleanup mechanisms that were off</h3>
+          <p>When dead threads kept piling up, I asked why the platform's own cleanup tools had not caught them. Inspection showed that the hygiene timer was not installed and shipped disabled by default, its four hardcoded title prefixes would have missed four top-level builders from another mission, and the read-only closeout report explicitly stated that thread and resource cleanup checks were disabled (saved closeouts run a separate path).</p>
         </article>
         <article class="note">
-          <span class="tag mac">Machinery: goal shadowing &amp; rollup</span>
-          <h3>Why the control room looked permanently stale</h3>
-          <p>Older missions (site analytics, one-page Canon rollout, Lead profiles, hygiene, orchestration v2) had their remaining work copied into one 45-task omnibus goal while the original goals stayed <code>active</code> with old <code>blocked</code> notices. One completed goal stayed <code>active</code> forever because its single <code>done</code> task had no <code>requirement_id</code> for auto-rollup. Goal-lock enforcement then prevented other Leads from cleaning up orphaned goals.</p>
+          <span class="tag mac">Machinery: ledger hygiene &amp; rollup</span>
+          <h3>Why completed or moved work stayed open</h3>
+          <p>Leftover tasks from several older goals were tracked inside one 45-task omnibus goal while the older goals stayed open with outdated halts and blockers. Separately, a finished single-task goal remained open because its completed task was not attached to a requirement, so auto-rollup left the requirement open. Ten of twelve active goals had no recorded owner thread link.</p>
         </article>
       </div>
     </section>
 
     <section class="sec" id="triad">
-      <div class="eyebrow">Three-family review</div>
-      <h2>Where three independent models agreed and differed</h2>
-      <p class="lead">To avoid single-model blind spots, three different model families audited the same disk transcript, runtime files and live ledger independently (read-only). None was asked to rewrite the Canon from scratch.</p>
+      <div class="eyebrow">Three-family audit</div>
+      <h2>Where the three reviewers agreed and differed</h2>
+      <p class="lead">Reviewer A (the drafting agent) analyzed the log first and briefed Reviewers B and C (from two other model families) for independent read-only audits of the same files and live state.</p>
       <div class="tbl">
         <table>
           <thead>
             <tr>
               <th>Area</th>
-              <th>Consensus (all 3 families)</th>
-              <th>Where reviewers differed</th>
+              <th>Shared view</th>
+              <th>Differences and caveats</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>The one-page Canon</td>
-              <td>Keep the page intact. Do not rewrite or expand it back into a legal code.</td>
-              <td>Reviewer A flagged the broad unattended-work clause and "stricter holds". Reviewer B argued most late halts were genuine boundaries (uncovered probe, 403 permission, substrate edit) and proposed only clarifying reversible retries inside the same mandate. Reviewer C proposed clarifying that a goal naming an external publish already supplies the single "yes", plus adding a method for host-substrate updates.</td>
+              <td>Do not rewrite the page.</td>
+              <td>Reviewer A proposed narrowing the unattended-work clause and clarifying "the stricter one holds". Reviewer B found that late halts on the recurring probe, external merge permission and host substrate were real boundaries, and suggested at most distinguishing a reversible technical fix inside the same mandate from a "different or wider attempt". Reviewer C proposed clarifying that a goal naming an external publish already supplies the single "yes", adding a safe method for host-substrate updates, and retiring legacy risk-tier titles below the page.</td>
             </tr>
             <tr>
               <td>Tools &amp; Lead profiles</td>
-              <td>Tool wiring is broken: the designated Lead lacks job-run tools (147 vs 149) while another runtime gets 881. Three bespoke Lead profiles add drift without uniform controls.</td>
-              <td>Reviewer B advised keeping the profiles briefly only to finish a planned A/B benchmark before retiring them. Reviewer C advised retiring two of the three profiles immediately and keeping one only as the config home needed to bind the Lead MCP endpoint.</td>
+              <td>Tool assignment is uneven across families, and three bespoke Lead profiles create maintenance drift.</td>
+              <td>Reviewers A and B verified the uneven tool profiles across all three families. Reviewer B recommended keeping the profiles briefly to finish a planned profile comparison before retiring what adds no value. Reviewer C recommended retiring two profiles immediately and keeping one only for the dedicated config directory needed to bind the Lead toolset.</td>
             </tr>
             <tr>
               <td>Session cleanup</td>
-              <td>Install and enable automatic hygiene, fix its worker-matching beyond fragile title prefixes, flip closeout resource checks on, and archive delegates immediately on return.</td>
-              <td>All three agreed. Reviewer B additionally warned that one older worktree on disk held the sole copy of the Canon derivation test, proving blind deletion is dangerous without checking ledger records first.</td>
+              <td>Install and enable automatic hygiene, fix worker matching beyond title prefixes, and archive delegates immediately on return.</td>
+              <td>Reviewer B added two caveats: finish the resource census before enabling closeout cleanup checks on the read path, and never delete worktrees blindly because ledger records showed one old worktree held the sole copy of the Canon derivation test.</td>
             </tr>
             <tr>
               <td>Running missions</td>
-              <td>Do not reset everything at once. Reconcile stale ledger records first; retire multi-day compacted sessions via clean handoff from the ledger.</td>
-              <td>Reviewer B favored resuming healthy Leads after ledger reconciliation with a controlled handoff for the 5-checkpoint Lead. Reviewer C favored closing the heavily compacted Lead right after its two pending operator actions and keeping shorter active Leads alive.</td>
+              <td>Do not reset everything at once; reconcile stale ledger records before resuming.</td>
+              <td>Reviewer B recommended keeping active Leads that are still healthy and doing a controlled handoff for the heavily compacted Lead after the profile fix lands. Reviewer C recommended closing that Lead right after its two remaining operator actions and keeping shorter active Leads running.</td>
             </tr>
           </tbody>
         </table>
@@ -367,28 +354,28 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
     </section>
 
     <section class="sec" id="heuristic">
-      <div class="eyebrow">Transferable lesson</div>
-      <h2>How to tell a Canon bug from a machinery bug</h2>
-      <p class="lead">Before adding a new sentence to an agent's standing rules, run four checks against the real runtime.</p>
+      <div class="eyebrow">Working checklist</div>
+      <h2>Separating a Canon issue from a machinery issue</h2>
+      <p class="lead">Before adding a sentence to standing rules, check the runtime first. The first column reflects failure modes observed in this audit; items in the second column are working criteria not yet tested on a clean rollout.</p>
       <div class="ba">
         <div class="bacol">
-          <span class="tag">Check machinery first</span>
-          <h3>Likely a machinery defect if:</h3>
+          <span class="tag">Observed in this audit</span>
+          <h3>Signs of a machinery defect</h3>
           <ul>
-            <li>The standing rule already requires the right behavior, and the agent even cites it after being corrected.</li>
-            <li>The runtime loads an older prompt file, legacy label or conflicting tool catalog alongside the new rules.</li>
-            <li>The guard or cleanup daemon exists in git, but is uninstalled, report-only, dark-launched or bypassed by chat.</li>
-            <li>The failure returns right after context compaction, long session age or a missing tool that forces extra delegations.</li>
+            <li>The standing rule already states the desired behavior, and the agent cites it once corrected.</li>
+            <li>An older role file, legacy risk label or mismatched toolset is still loaded beside the new rules.</li>
+            <li>The guard or cleanup service exists in git, but is uninstalled, disabled, or checks only ledger writes while chat bypasses it.</li>
+            <li>Operational continuity degrades across long, multi-checkpoint sessions or extra wrapper delegations.</li>
           </ul>
         </div>
         <div class="bacol">
-          <span class="tag">Then check the Canon</span>
-          <h3>Likely a Canon defect if:</h3>
+          <span class="tag">Working criteria (untested here)</span>
+          <h3>Signs of a Canon defect</h3>
           <ul>
-            <li>A fresh session with clean tools and no legacy instructions still reads the same sentence and makes the wrong call.</li>
-            <li>Two clauses on the page pull apart on an ordinary, reversible step inside an approved goal.</li>
-            <li>A required recurring operation (such as updating the agent host itself) has no safe path named anywhere in the rules.</li>
-            <li>Two independent models reading the same page arrive at opposite authority rulings on the same facts.</li>
+            <li>A fresh session with clean tools and no legacy text still makes the wrong call from the same sentence.</li>
+            <li>Two clauses on the page conflict on an ordinary, reversible step inside an approved goal.</li>
+            <li>A recurring host operation (such as updating the agent host itself) has no safe method named anywhere in the rules.</li>
+            <li>Independent models reading the same page reach opposite authority rulings on the same verified facts.</li>
           </ul>
         </div>
       </div>
@@ -396,14 +383,17 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 
     <section class="sec" id="limits">
       <div class="eyebrow">Limits</div>
-      <h2>What this field audit does not prove</h2>
+      <h2>What this audit does not prove</h2>
       <div class="limits">
         <h3>Scope and open gaps</h3>
         <ul>
-          <li>One 48-hour session, one operator, one lab environment.</li>
-          <li>The three reviewers belong to the same three model families that run on the host; they had read-only access to the live system and transcripts, not a blind external benchmark.</li>
-          <li>This page documents the diagnosis before the fixes are applied. Whether enabling thread hygiene, aligning the 149-tool Lead endpoint and retiring the legacy prompt actually eliminate the three symptoms must be measured on a fresh session afterward.</li>
-          <li>Some external platform limits (such as a single shared git identity preventing self-approval on protected branches, or a third-party token lacking merge permission) require identity changes, not prompt edits.</li>
+          <li>One two-day session, one operator, one lab.</li>
+          <li>The rollout was incomplete during the audited window: the older 95-line role manual remained loaded beside the one-page Canon, so this was not a clean test of the page alone.</li>
+          <li>The session remained active while the audit ran; counts taken at different moments during the morning differed slightly (for example, 12 vs. 14 active goals across two reviewers, and earlier vs. final transcript snapshots). Figures above use one cut-off at 08:22 UTC.</li>
+          <li>Reviewer A ran the initial analysis, briefed Reviewers B and C, and helped draft this page; all three reviewers belong to the same model families running on the host.</li>
+          <li>Production console rendering was not verified directly; the console findings come from reading the frontend source and live ledger records.</li>
+          <li>External identity and permission limits (such as shared repository identities or restricted API tokens) sit outside both the Canon and local host automation.</li>
+          <li>No fix has been re-measured yet. Whether enabling thread hygiene, aligning toolsets and retiring the legacy prompt remove these symptoms remains to be tested on a fresh session.</li>
         </ul>
       </div>
     </section>
@@ -422,7 +412,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
   </main>
   <footer>
     <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
-    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Essays are licensed CC BY 4.0.</p>
+    <p>Personal research and architecture studies by Stefano Ursino. No employer or client data; infrastructure identifiers are generalised, and lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
   </footer>
 </div>
 <script>
