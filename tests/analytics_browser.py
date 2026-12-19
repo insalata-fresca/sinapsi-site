@@ -1,6 +1,7 @@
 """Run with Python Playwright, Chromium, OpenSSL and the locally cached service image."""
 import json
 import os
+import re
 import ssl
 import subprocess
 import tempfile
@@ -20,7 +21,10 @@ IMAGE = "ghcr.io/umami-software/umami@sha256:3a7d6bc4a873db874c0674fd38cddb2507d
 CAMPAIGN = "utm_source=linkedin&utm_medium=social&utm_campaign=paper-launch"
 GITHUB = "https://github.com/insalata-fresca/"
 ESSAY = "03-the-trust-plane"
-PAGES = {p.name for p in ROOT.glob("*.html")} - {"404.html"}
+# Measured pages are the ones analytics.js (and the collector) allow; any other page ships without the tracker.
+TRACKED = re.search(r"\^\\/\(\?:([a-z|-]+)\)", (ROOT / "analytics.js").read_text()).group(1).split("|")
+PAGES = {name + ".html" for name in TRACKED}
+UNTRACKED = {p.name for p in ROOT.glob("*.html")} - PAGES - {"404.html"}
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -101,6 +105,9 @@ def verify(browser, server):
                            for p in expected], posts()
 
     assert len(PAGES) == 9 and "canon.html" in PAGES
+    for name in sorted(UNTRACKED):
+        text = (ROOT / name).read_text()
+        assert "/analytics.js" not in text and "analytics-preference" not in text and COLLECTOR not in text, name
     notices = set()
     for name in sorted(PAGES):
         server.received.clear()
