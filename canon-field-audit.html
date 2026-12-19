@@ -196,7 +196,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
     <section class="sec" id="numbers">
       <div class="eyebrow">Measured snapshot</div>
       <h2>Counts from one cut-off on 19 December 2026</h2>
-      <p class="lead">The transcript counts below come from a single recount at 08:22 UTC on 19 December 2026 (session span: 44 hours 50 minutes, 2,815 logged records). Ledger counts come from live reads during the same morning audit.</p>
+      <p class="lead">The transcript counts below come from a single recount at 08:22 UTC on 19 December 2026 (session span: 45 hours 17 minutes, 2,815 logged records). Ledger counts come from live reads during the same morning audit.</p>
       <div class="figs">
         <div class="fig"><b>~45 hours</b><span>101 runs, 2,784 thread items and 5 context checkpoints across 17 to 19 December.</span></div>
         <div class="fig"><b>123 calls</b><span>26 worker launch calls and 97 delegated subtask calls issued from one Lead session.</span></div>
@@ -281,7 +281,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         <ol class="read">
           <li><b>Merged in git is not live on the host.</b><span>The short Lead profile and the thread-hygiene timer were both merged, yet neither was running on the host because the host update stalled first on a binary version pin after an auto-update, and then on the rule against modifying the running substrate.</span></li>
           <li><b>Uneven tool surfaces add hops and threads.</b><span>Leaving the designated Lead without two job-execution tools required wrapper delegations for deployments, creating more threads to track and archive.</span></li>
-          <li><b>Long sessions lose operational continuity.</b><span>After four checkpoints, the Lead proposed opening a task for an automatic sweeper it had described as built earlier in the same thread (step 1063 vs. step 2248), and attributed forgotten cleanups to context compactions.</span></li>
+          <li><b>Long sessions lose operational continuity.</b><span>After four checkpoints (with a fifth occurring later at step 2736), the Lead proposed opening a task for an automatic sweeper it had described as built earlier in the same thread (step 1063 vs. step 2248), and attributed forgotten cleanups to context compactions.</span></li>
           <li><b>Stale views start in the ledger.</b><span>The console code filters for active goals and open tasks. With older goals left active, unlinked completed tasks and stale blocker notes, the problem sat upstream in the records.</span></li>
         </ol>
       </div>
@@ -292,14 +292,14 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
       <h2>How the failures appeared in the log</h2>
       <div class="notes">
         <article class="note">
-          <span class="tag mix">Mixed: legacy label + genuine boundary</span>
+          <span class="tag mix">Mixed: legacy label, handoff mismatch and genuine boundary</span>
           <h3>Three halts on one monitoring job</h3>
-          <p>The Lead dispatched an executor to activate a monitoring probe. On attempt 1, the executor halted because an older risk-tier label below the page marked that job as requiring operator approval. The Lead reclassified the step as covered by the approved goal and re-dispatched. On attempt 2, a second executor halted over a one-day difference in a snapshot expiry date. On attempt 3, a third executor halted because the approved design document did not explicitly cover that recurring probe: a real authority gap rather than a legacy label.</p>
+          <p>The Lead dispatched an executor to activate a monitoring probe. On attempt 1, the executor halted because an older risk-tier label below the page marked that job as requiring operator approval. The Lead reclassified the step as covered by the approved goal and re-dispatched. On attempt 2, a second executor halted over a one-day difference in a snapshot expiry date (a handoff parameter mismatch). On attempt 3, a third executor halted because the approved design document did not explicitly cover that recurring probe: a real authority gap rather than a legacy label.</p>
         </article>
         <article class="note">
           <span class="tag mac">Machinery: uneven runtimes &amp; profiles</span>
           <h3>Three model families, three different toolsets</h3>
-          <p>Live tool-catalog inspection showed that one runtime received the scoped Lead toolset with a full set of pre-tool hooks, a second ran unscoped through a launch override with a smaller three-check hook adapter, and the designated Lead runtime missed two job-execution tools with no equivalent hooks found. Dedicated Lead provider instances added three separate bootstrap paths, version-pin breakage and extra sign-ins while loading the exact same 95-line role text.</p>
+          <p>Live tool-catalog inspection showed that the three model families did not run on the same surface: one runtime received the scoped Lead toolset, a second ran with broader tool access than its project config declared, and the designated Lead runtime missed two job-execution tools. Pre-tool guard coverage also differed markedly across runtimes. Dedicated Lead provider instances added three separate bootstrap paths, version-pin breakage and extra sign-ins while loading the exact same 95-line role text.</p>
         </article>
         <article class="note">
           <span class="tag mac">Machinery: disabled automation</span>
@@ -390,7 +390,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
           <li>One two-day session, one operator, one lab.</li>
           <li>The rollout was incomplete during the audited window: the older 95-line role manual remained loaded beside the one-page Canon, so this was not a clean test of the page alone.</li>
           <li>The session remained active while the audit ran; counts taken at different moments during the morning differed slightly (for example, 12 vs. 14 active goals across two reviewers, and earlier vs. final transcript snapshots). Figures above use one cut-off at 08:22 UTC.</li>
-          <li>Reviewer A ran the initial analysis, briefed Reviewers B and C, and helped draft this page; all three reviewers belong to the same model families running on the host.</li>
+          <li>Reviewer A ran the initial analysis, briefed Reviewers B and C, and helped draft this page; all three reviewers belong to the same three model families whose runtimes were under audit.</li>
           <li>Production console rendering was not verified directly; the console findings come from reading the frontend source and live ledger records.</li>
           <li>External identity and permission limits (such as shared repository identities or restricted API tokens) sit outside both the Canon and local host automation.</li>
           <li>No fix has been re-measured yet. Whether enabling thread hygiene, aligning toolsets and retiring the legacy prompt remove these symptoms remains to be tested on a fresh session.</li>
