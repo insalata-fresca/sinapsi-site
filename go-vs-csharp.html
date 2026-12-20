@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go and C# after delivery | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="An ex-post look at two weeks of Go and C# delivery records (6 to 20 December 2026): CI times, first-pass checks, reviews and delivery time, with what the data cannot show.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/go-vs-csharp.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Go and C# after delivery | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="An ex-post look at two weeks of Go and C# delivery records (6 to 20 December 2026): CI times, first-pass checks, reviews and delivery time, with what the data cannot show.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/go-vs-csharp.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* sections */
+.sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 26ch; }
+.lead { margin-top: 14px; max-width: 66ch; color: var(--ink2); font-size: 17px; }
+.body { margin-top: 10px; color: var(--ink2); max-width: 66ch; }
+
+.deephero { padding-block: 44px 8px; }
+.deephero h1 { font-size: clamp(30px, 5.4vw, 52px); margin-top: 10px; max-width: 21ch; }
+.deephero .sub { margin-top: 16px; font-size: 18px; color: var(--ink2); max-width: 60ch; }
+.deephero .by { margin-top: 18px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); max-width: 72ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* figures */
+.figs { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 820px; }
+@media (max-width: 640px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fig { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.fig b { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; }
+.fig span { font-size: 14px; color: var(--ink2); line-height: 1.4; }
+
+/* diagrams */
+.archwrap { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .can { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .mac { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
+.dg .cor { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .ti { font: 600 16px var(--font-display); fill: var(--ink); }
+.dg .ti.k { fill: var(--t-t); } .dg .ti.a { fill: var(--a-t); } .dg .ti.c { fill: var(--act); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.08em; }
+.dg .cn { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+.dg-wide { display: none; }
+@media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+.read { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 760px) { .read { grid-template-columns: minmax(0, 1fr); } }
+.read li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 3px; }
+.read li:first-child, .read li:nth-child(2) { border-top: 0; padding-top: 0; }
+@media (max-width: 760px) { .read li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
+.read b { font-family: var(--font-display); font-size: 17.5px; font-weight: 600; }
+.read span { color: var(--ink2); font-size: 14.5px; }
+
+/* cards & seams */
+.seams { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .seams { grid-template-columns: minmax(0, 1fr); } }
+.seam { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--i-t); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.seam.a { border-top-color: var(--a-t); }
+.seam h3 { font-size: 18px; } .seam p { font-size: 14.5px; color: var(--ink2); }
+.seam .tag, .bacol .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+.ba { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 860px; }
+@media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); } }
+.bacol { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.bacol h3 { font-size: 18px; }
+.bacol ul { list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: var(--ink2); }
+.bacol li { padding-left: 16px; position: relative; }
+.bacol li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink2); }
+
+/* tables */
+.tbl { margin-top: 22px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14.5px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; color: var(--ink); width: 22%; }
+
+/* notes */
+.notes { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+.note { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.note h3 { font-size: 18px; }
+.note p { font-size: 14.5px; color: var(--ink2); }
+.note .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--t-t); text-transform: uppercase; letter-spacing: 0.04em; }
+.note .tag.mac { color: var(--a-t); }
+.note .tag.mix { color: var(--i-t); }
+.note strong { color: var(--ink); font-weight: 600; }
+
+.limits { margin-top: 20px; background: var(--a-b); border: 1px solid var(--a-t); border-radius: 8px; padding: 22px; max-width: 780px; }
+.limits h3 { font-size: 19px; color: var(--a-t); }
+.limits ul { list-style: none; display: grid; gap: 8px; margin-top: 12px; color: var(--ink2); font-size: 15px; }
+.limits li { padding-left: 16px; position: relative; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--a-t); }
+
+.last { margin-top: 18px; display: grid; gap: 10px; max-width: 640px; }
+.last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.last a:hover { border-color: var(--act); } .last i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--act); white-space: nowrap; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+
+/* additions for the personal-plane and field-study pages */
+.dg .liv { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .gat { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.dg .acc { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .shr { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
+.dg .vau { fill: var(--i-b); stroke: var(--i-t); stroke-width: 1.5; }
+.dg .zone { fill: none; stroke: var(--t-t); stroke-width: 2; }
+.dg .wall { stroke: var(--r-t); stroke-width: 3; stroke-linecap: round; }
+.dg .ti.i { fill: var(--i-t); } .dg .ti.r { fill: var(--r-t); }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .ti2.k { fill: var(--t-t); } .dg .ti2.a { fill: var(--a-t); } .dg .ti2.c { fill: var(--act); } .dg .ti2.i { fill: var(--i-t); }
+.dg .lb.r { fill: var(--r-t); } .dg .lb.k { fill: var(--t-t); } .dg .lb.a { fill: var(--a-t); } .dg .lb.c { fill: var(--act); }
+.dg .ar { stroke: var(--act); stroke-width: 1.7; fill: none; }
+.dg .ar.i { stroke: var(--i-t); } .dg .ar.k { stroke: var(--t-t); } .dg .ar.a { stroke: var(--a-t); }
+.dg .ar.d { stroke-dasharray: 5 4; }
+.dg .no { stroke: var(--r-t); stroke-width: 1.7; fill: none; stroke-dasharray: 4 4; }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .wh { stroke-width: 2; }
+.dg .go { fill: var(--act); stroke: var(--act); } .dg .cs { fill: var(--d-t); stroke: var(--d-t); }
+.dg .gol { stroke: var(--act); } .dg .csl { stroke: var(--d-t); }
+.dg .ref { stroke: var(--a-t); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.dg .reft { font: 500 10.5px var(--font-mono); fill: var(--a-t); }
+.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+.legend i.dash { border-style: dashed; }
+.board { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.bcol { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 8px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.bcol h3 { font-size: 17px; } .bcol > p { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+.bcol ul { list-style: none; display: grid; gap: 6px; }
+.bcol li { font-size: 14px; line-height: 1.4; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink2); }
+.bcol li b { color: var(--ink); font-weight: 600; }
+.meters { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .meters { grid-template-columns: minmax(0, 1fr); } }
+.meter { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.meter h3 { font-size: 18px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 14.5px; color: var(--ink2); }
+.mrow b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink); }
+.pips { grid-column: 1 / -1; display: flex; gap: 2px; }
+.pips i { height: 10px; flex: 1; min-width: 2px; border-radius: 2px; background: var(--g-b); border: 1px solid var(--line); }
+.pips i.y { background: var(--t-t); border-color: var(--t-t); } .pips i.n { background: var(--a-b); border-color: var(--a-t); }
+.pips i.c { background: var(--ink2); border-color: var(--ink2); }
+.pts { list-style: none; display: grid; gap: 12px; margin-top: 16px; max-width: 70ch; }
+.pts li { padding-left: 18px; position: relative; color: var(--ink2); }
+.pts li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--act); }
+.pts strong { color: var(--ink); font-weight: 600; }
+.steps { list-style: none; counter-reset: s; margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.steps b { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; }
+.steps span { color: var(--ink2); font-size: 14.5px; }
+.fig.go { border-top-color: var(--act); } .fig.cs { border-top-color: var(--d-t); } .fig.rec { border-top-color: var(--a-t); } .fig.gap { border-top-color: var(--muted); }
+.fig small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.small { margin-top: 18px; color: var(--muted); font-size: 14.5px; max-width: 66ch; }
+.chipsrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chipsrow code, .chipsrow span { font-family: var(--font-mono); font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink2); }
+.tbl td.num { font-family: var(--font-mono); font-size: 13.5px; white-space: nowrap; }
+.tbl.plain td:first-child { width: auto; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+</style>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
+  <main>
+    <section class="deephero">
+      <a class="crumb" href="evidence.html">&larr; Back to the evidence</a>
+      <div class="eyebrow" style="margin-top:14px">Ex-post field study: 6 to 20 December 2026</div>
+      <h1>Go and C# after delivery: what two weeks of records show</h1>
+      <p class="sub">On 6 December 2026 the lab made Go the default for net-new services. Two weeks later I went back to the records to see what that choice looked like in practice: CI times, first-pass checks, review outcomes and delivery time. The data describes my pipelines and my workloads. It cannot isolate the effect of a language.</p>
+      <p class="by">By Stefano Ursino. Ex-post analysis of the work ledger, the forge's CI runs and review records, pinned git snapshots and one read-only container snapshot, extracted on 20 December 2026 at 18:04 UTC (20 December is a partial day). The task history starts on 6 December 2026, so the full history equals the study window. AI agents extracted the data and helped draft this page; the figures here were checked against the stored dataset. The argument is in the essay <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/23-go-and-csharp-after-delivery.md">Go and C# After Delivery</a>.</p>
+    </section>
+
+    <section class="sec" id="glance">
+      <div class="eyebrow">At a glance</div>
+      <h2>Six numbers, each with its confounder</h2>
+      <div class="figs">
+        <div class="fig go"><small>CI, Go</small><b>83.5 s</b><span>Median successful PR check across 4 Go repositories (86 runs, 48&ndash;471 s). Includes queueing.</span></div>
+        <div class="fig cs"><small>CI, C#</small><b>166.5 s</b><span>Median in 1 C# multi-project solution (44 runs, 149&ndash;1203 s). A larger build with serialized tests.</span></div>
+        <div class="fig go"><small>First pass</small><b>38 of 44</b><span>Go PRs whose first observed check passed (38 of 43 without the one cancelled run). C#: 18 of 20.</span></div>
+        <div class="fig"><small>Review</small><b>20 of 28</b><span>Reviewed Go tasks with a change request. C#: 12 of 17. Production defects were not measured.</span></div>
+        <div class="fig"><small>Delivery, all</small><b>5.61 h vs 1.35 h</b><span>Median creation to last update, Go vs C#. The size mix differed: 11 of 28 Go tasks were large, 2 of 19 C#.</span></div>
+        <div class="fig gap"><small>Not measured</small><b>RSS, cost</b><span>No comparable Go memory sample, and no token or dollar cost linked to a task.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ci">
+      <div class="eyebrow">CI time</div>
+      <h2>Faster checks, mostly a story about what each pipeline builds</h2>
+      <p class="lead">The dot is the median; the line runs from the fastest to the slowest successful run. The scale is logarithmic. The times run from a run's creation to its last update, so they include waiting for a runner.</p>
+      <div class="archwrap">
+        <div class="diagram">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 472" role="img" aria-label="Dot plot on a logarithmic scale of successful pull-request check times. Go across four repositories: median 83.5 seconds, range 48 to 471. C# in one solution: median 166.5 seconds, range 149 to 1203. By workflow, Go repositories had medians of 75, 83.5, 170 and 147 seconds. A dashed line marks the 10-second build expectation in the decision record."><line class="ax" x1="14.0" y1="34" x2="14.0" y2="432"/><text class="tk" x="14.0" y="448" text-anchor="middle">5</text><line class="ax" x1="52.4" y1="34" x2="52.4" y2="432"/><text class="tk" x="52.4" y="448" text-anchor="middle">10</text><line class="ax" x1="113.3" y1="34" x2="113.3" y2="432"/><text class="tk" x="113.3" y="448" text-anchor="middle">30</text><line class="ax" x1="180.0" y1="34" x2="180.0" y2="432"/><text class="tk" x="180.0" y="448" text-anchor="middle">100</text><line class="ax" x1="240.9" y1="34" x2="240.9" y2="432"/><text class="tk" x="240.9" y="448" text-anchor="middle">300</text><line class="ax" x1="307.6" y1="34" x2="307.6" y2="432"/><text class="tk" x="307.6" y="448" text-anchor="middle">1000</text><line class="ref" x1="52.4" y1="26" x2="52.4" y2="432"/><text class="reft" x="0" y="14">dashed: ~10 s CI build estimate (decision record)</text><text class="tk" x="346" y="464" text-anchor="end">seconds, log scale</text><text class="lb" x="0" y="44">ALL SUCCESSFUL PR CHECKS</text><text class="rl" x="0" y="62">Go: 4 repositories, 86 runs</text><line class="wh gol" x1="139.3" y1="88" x2="265.9" y2="88"/><line class="wh gol" x1="139.3" y1="83" x2="139.3" y2="93"/><line class="wh gol" x1="265.9" y1="83" x2="265.9" y2="93"/><circle class="go" cx="170.0" cy="88" r="5"/><text class="rv" x="170.0" y="79" text-anchor="middle">83.5 s</text><text class="rl" x="0" y="112">C#: 1 multi-project solution, 44 runs</text><line class="wh csl" x1="202.1" y1="138" x2="317.8" y2="138"/><line class="wh csl" x1="202.1" y1="133" x2="202.1" y2="143"/><line class="wh csl" x1="317.8" y1="133" x2="317.8" y2="143"/><circle class="cs" cx="208.3" cy="138" r="5"/><text class="rv" x="208.3" y="129" text-anchor="middle">166.5 s</text><text class="lb" x="0" y="168">BY WORKFLOW</text><text class="rl" x="0" y="186">Go repo 1 (work ledger), 50 runs</text><line class="wh gol" x1="154.4" y1="212" x2="258.9" y2="212"/><line class="wh gol" x1="154.4" y1="207" x2="154.4" y2="217"/><line class="wh gol" x1="258.9" y1="207" x2="258.9" y2="217"/><circle class="go" cx="164.1" cy="212" r="5"/><text class="rv" x="164.1" y="203" text-anchor="middle">75 s</text><text class="rl" x="0" y="236">Go repo 2 (knowledge), 6 runs</text><line class="wh gol" x1="161.8" y1="262" x2="198.2" y2="262"/><line class="wh gol" x1="161.8" y1="257" x2="161.8" y2="267"/><line class="wh gol" x1="198.2" y1="257" x2="198.2" y2="267"/><circle class="go" cx="170.0" cy="262" r="5"/><text class="rv" x="170.0" y="253" text-anchor="middle">83.5 s</text><text class="rl" x="0" y="286">Go repo 3 (live context), 3 runs</text><line class="wh gol" x1="204.3" y1="312" x2="216.1" y2="312"/><line class="wh gol" x1="204.3" y1="307" x2="204.3" y2="317"/><line class="wh gol" x1="216.1" y1="307" x2="216.1" y2="317"/><circle class="go" cx="209.4" cy="312" r="5"/><text class="rv" x="209.4" y="303" text-anchor="middle">170 s</text><text class="rl" x="0" y="336">Go repo 4 (SSH gateway), 27 runs</text><line class="wh gol" x1="139.3" y1="362" x2="265.9" y2="362"/><line class="wh gol" x1="139.3" y1="357" x2="139.3" y2="367"/><line class="wh gol" x1="265.9" y1="357" x2="265.9" y2="367"/><circle class="go" cx="201.3" cy="362" r="5"/><text class="rv" x="201.3" y="353" text-anchor="middle">147 s</text><text class="rl" x="0" y="386">C# solution, 44 runs</text><line class="wh csl" x1="202.1" y1="412" x2="317.8" y2="412"/><line class="wh csl" x1="202.1" y1="407" x2="202.1" y2="417"/><line class="wh csl" x1="317.8" y1="407" x2="317.8" y2="417"/><circle class="cs" cx="208.3" cy="412" r="5"/><text class="rv" x="208.3" y="403" text-anchor="middle">166.5 s</text></svg></div>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 358" role="img" aria-label="Dot plot on a logarithmic scale of successful pull-request check times, median with minimum to maximum range. Go across four repositories: median 83.5 seconds, range 48 to 471. C# in one solution: median 166.5 seconds, range 149 to 1203. By workflow, Go repositories had medians of 75, 83.5, 170 and 147 seconds. A dashed line marks the 10-second build expectation in the decision record, below every observed run."><line class="ax" x1="330.0" y1="30" x2="330.0" y2="332"/><text class="tk" x="330.0" y="348" text-anchor="middle">5 s</text><line class="ax" x1="404.6" y1="30" x2="404.6" y2="332"/><text class="tk" x="404.6" y="348" text-anchor="middle">10 s</text><line class="ax" x1="522.9" y1="30" x2="522.9" y2="332"/><text class="tk" x="522.9" y="348" text-anchor="middle">30 s</text><line class="ax" x1="652.5" y1="30" x2="652.5" y2="332"/><text class="tk" x="652.5" y="348" text-anchor="middle">100 s</text><line class="ax" x1="770.8" y1="30" x2="770.8" y2="332"/><text class="tk" x="770.8" y="348" text-anchor="middle">300 s</text><line class="ax" x1="900.4" y1="30" x2="900.4" y2="332"/><text class="tk" x="900.4" y="348" text-anchor="middle">1000 s</text><line class="ref" x1="404.6" y1="22" x2="404.6" y2="332"/><text class="reft" x="410.6" y="18">decision record: ~10 s CI build estimate</text><text class="lb" x="0" y="44">ALL SUCCESSFUL PR CHECKS, 6 TO 20 DECEMBER</text><text class="rl" x="0" y="74">Go: 4 repositories, 86 runs</text><line class="wh gol" x1="573.5" y1="70" x2="819.3" y2="70"/><line class="wh gol" x1="573.5" y1="65" x2="573.5" y2="75"/><line class="wh gol" x1="819.3" y1="65" x2="819.3" y2="75"/><circle class="go" cx="633.1" cy="70" r="5.5"/><text class="rv" x="633.1" y="61" text-anchor="middle">83.5 s</text><text class="rl" x="0" y="108">C#: 1 multi-project solution, 44 runs</text><line class="wh csl" x1="695.4" y1="104" x2="920.3" y2="104"/><line class="wh csl" x1="695.4" y1="99" x2="695.4" y2="109"/><line class="wh csl" x1="920.3" y1="99" x2="920.3" y2="109"/><circle class="cs" cx="707.4" cy="104" r="5.5"/><text class="rv" x="707.4" y="95" text-anchor="middle">166.5 s</text><text class="lb" x="0" y="142">BY WORKFLOW</text><text class="rl" x="0" y="172">Go repo 1 (work ledger), 50 runs</text><line class="wh gol" x1="602.8" y1="168" x2="805.7" y2="168"/><line class="wh gol" x1="602.8" y1="163" x2="602.8" y2="173"/><line class="wh gol" x1="805.7" y1="163" x2="805.7" y2="173"/><circle class="go" cx="621.5" cy="168" r="5.5"/><text class="rv" x="621.5" y="159" text-anchor="middle">75 s</text><text class="rl" x="0" y="206">Go repo 2 (knowledge), 6 runs</text><line class="wh gol" x1="617.1" y1="202" x2="688.0" y2="202"/><line class="wh gol" x1="617.1" y1="197" x2="617.1" y2="207"/><line class="wh gol" x1="688.0" y1="197" x2="688.0" y2="207"/><circle class="go" cx="633.1" cy="202" r="5.5"/><text class="rv" x="633.1" y="193" text-anchor="middle">83.5 s</text><text class="rl" x="0" y="240">Go repo 3 (live context), 3 runs</text><line class="wh gol" x1="699.7" y1="236" x2="722.7" y2="236"/><line class="wh gol" x1="699.7" y1="231" x2="699.7" y2="241"/><line class="wh gol" x1="722.7" y1="231" x2="722.7" y2="241"/><circle class="go" cx="709.6" cy="236" r="5.5"/><text class="rv" x="709.6" y="227" text-anchor="middle">170 s</text><text class="rl" x="0" y="274">Go repo 4 (SSH gateway), 27 runs</text><line class="wh gol" x1="573.5" y1="270" x2="819.3" y2="270"/><line class="wh gol" x1="573.5" y1="265" x2="573.5" y2="275"/><line class="wh gol" x1="819.3" y1="265" x2="819.3" y2="275"/><circle class="go" cx="694.0" cy="270" r="5.5"/><text class="rv" x="694.0" y="261" text-anchor="middle">147 s</text><text class="rl" x="0" y="308">C# solution, 44 runs</text><line class="wh csl" x1="695.4" y1="304" x2="920.3" y2="304"/><line class="wh csl" x1="695.4" y1="299" x2="695.4" y2="309"/><line class="wh csl" x1="920.3" y1="299" x2="920.3" y2="309"/><circle class="cs" cx="707.4" cy="304" r="5.5"/><text class="rv" x="707.4" y="295" text-anchor="middle">166.5 s</text></svg></div>
+          <div class="legend" aria-hidden="true"><span><i style="--c:var(--act);--b:var(--act)"></i>Go</span><span><i style="--c:var(--d-t);--b:var(--d-t)"></i>C#</span><span><i class="dash" style="--c:var(--a-t)"></i>Decision-record expectation</span></div>
+        </div>
+      </div>
+      <ul class="pts">
+        <li><strong>Not like for like.</strong> The C# pipeline builds and tests one large solution with serialized tests. The Go pipeline I checked vets, race-tests and builds one smaller service. Queueing, cache state, retries and repeated commits all move these times.</li>
+        <li><strong>One repository dominates.</strong> The largest Go contributor supplied 50 of the 86 successful runs. Two Go workflows had medians of 147 s and 170 s, close to the C# median.</li>
+        <li><strong>Well above the ten-second estimate.</strong> Successful end-to-end PR workflow runs took 48&ndash;471 s for Go and 149&ndash;1,203 s for C#, well above the decision record's CI build estimate of about ten seconds. A workflow run includes runner setup, checkout, dependency restore and tests, so its duration does not isolate bare compile time.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="quality">
+      <div class="eyebrow">First pass and review</div>
+      <h2>Production defects were not measured</h2>
+      <div class="meters">
+        <div class="meter"><h3>First observed CI run on a PR</h3>
+          <div class="mrow"><span>Go: passed, did not pass, cancelled</span><b>38 / 5 / 1 of 44</b><div class="pips" aria-hidden="true"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="c"></i></div></div>
+          <div class="mrow"><span>C#: passed, did not pass</span><b>18 / 2 of 20</b><div class="pips" aria-hidden="true"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="n"></i></div></div>
+        </div>
+        <div class="meter"><h3>Reviewed tasks with a change request</h3>
+          <div class="mrow"><span>Go</span><b>20 of 28</b><div class="pips" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="mrow"><span>C#</span><b>12 of 17</b><div class="pips" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <ul class="pts">
+        <li><strong>Change requests are not bugs.</strong> They include design and scope comments. Neither measure counts production defects or the people involved.</li>
+        <li><strong>Exact review rounds are unknown.</strong> Only 11 Go and 4 C# review records carried both a PR and a commit, and the forge returned empty review lists for all 64 sampled PRs. A CI rerun is not a review.</li>
+        <li><strong>Commit subjects reverse with the period.</strong> In the C# solution, 23.1% of commit subjects since June carried a fix marker, but 0 of 50 did inside the window. Comparing historical ratios alone would flip the ordering.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="delivery">
+      <div class="eyebrow">Delivery time</div>
+      <h2>The sign flips depending on which slice you take</h2>
+      <p class="lead">Median hours from task creation to the task's last update in the work ledger. That span includes backlog, queueing, review, deployment and later edits.</p>
+      <div class="archwrap">
+        <div class="diagram">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 344" role="img" aria-label="Paired bar chart of median hours from task creation to last update. All completed tasks: Go 5.61, C# 1.35. Medium tasks on the same model and harness: Go 0.87, C# 3.58. Paired feature A: Go 9.02, C# 12.82. Paired feature B: Go 1.30, C# 1.24."><text class="rl" x="0" y="20">All completed tasks</text><text class="tk" x="0" y="36">28 Go, 19 C#</text><text class="tk" x="0" y="55">Go</text><rect class="go" x="30" y="44" width="108.2" height="14" rx="3"/><text class="rv" x="144.2" y="55">5.61 h</text><text class="tk" x="0" y="73">C#</text><rect class="cs" x="30" y="62" width="26.0" height="14" rx="3"/><text class="rv" x="62.0" y="73">1.35 h</text><text class="rl" x="0" y="104">Medium tasks, same model and harness</text><text class="tk" x="0" y="120">9 each</text><text class="tk" x="0" y="139">Go</text><rect class="go" x="30" y="128" width="16.8" height="14" rx="3"/><text class="rv" x="52.8" y="139">0.87 h</text><text class="tk" x="0" y="157">C#</text><rect class="cs" x="30" y="146" width="69.0" height="14" rx="3"/><text class="rv" x="105.0" y="157">3.58 h</text><text class="rl" x="0" y="188">Paired feature A</text><text class="tk" x="0" y="204">one Go backend, one C# bridge task</text><text class="tk" x="0" y="223">Go</text><rect class="go" x="30" y="212" width="174.0" height="14" rx="3"/><text class="rv" x="210.0" y="223">9.02 h</text><text class="tk" x="0" y="241">C#</text><rect class="cs" x="30" y="230" width="247.2" height="14" rx="3"/><text class="rv" x="283.2" y="241">12.82 h</text><text class="rl" x="0" y="272">Paired feature B</text><text class="tk" x="0" y="288">one Go backend, one C# bridge task</text><text class="tk" x="0" y="307">Go</text><rect class="go" x="30" y="296" width="25.1" height="14" rx="3"/><text class="rv" x="61.1" y="307">1.30 h</text><text class="tk" x="0" y="325">C#</text><rect class="cs" x="30" y="314" width="23.9" height="14" rx="3"/><text class="rv" x="59.9" y="325">1.24 h</text></svg></div>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 252" role="img" aria-label="Paired bar chart of median hours from task creation to last update. All completed tasks: Go 5.61, C# 1.35. Medium tasks on the same model and harness: Go 0.87, C# 3.58. Paired feature A: Go 9.02, C# 12.82. Paired feature B: Go 1.30, C# 1.24."><line class="ax" x1="380.0" y1="14" x2="380.0" y2="228"/><text class="tk" x="380.0" y="244" text-anchor="middle">0 h</text><line class="ax" x1="462.9" y1="14" x2="462.9" y2="228"/><text class="tk" x="462.9" y="244" text-anchor="middle">2 h</text><line class="ax" x1="545.7" y1="14" x2="545.7" y2="228"/><text class="tk" x="545.7" y="244" text-anchor="middle">4 h</text><line class="ax" x1="628.6" y1="14" x2="628.6" y2="228"/><text class="tk" x="628.6" y="244" text-anchor="middle">6 h</text><line class="ax" x1="711.4" y1="14" x2="711.4" y2="228"/><text class="tk" x="711.4" y="244" text-anchor="middle">8 h</text><line class="ax" x1="794.3" y1="14" x2="794.3" y2="228"/><text class="tk" x="794.3" y="244" text-anchor="middle">10 h</text><line class="ax" x1="877.1" y1="14" x2="877.1" y2="228"/><text class="tk" x="877.1" y="244" text-anchor="middle">12 h</text><line class="ax" x1="960.0" y1="14" x2="960.0" y2="228"/><text class="tk" x="960.0" y="244" text-anchor="middle">14 h</text><text class="rl" x="0" y="38">All completed tasks: 28 Go, 19 C#</text><text class="tk" x="372" y="35" text-anchor="end">Go</text><rect class="go" x="380" y="24" width="232.4" height="14" rx="3"/><text class="rv" x="618.4" y="35">5.61 h</text><text class="tk" x="372" y="53" text-anchor="end">C#</text><rect class="cs" x="380" y="42" width="55.9" height="14" rx="3"/><text class="rv" x="441.9" y="53">1.35 h</text><text class="rl" x="0" y="90">Medium tasks, same model and harness: 9 each</text><text class="tk" x="372" y="87" text-anchor="end">Go</text><rect class="go" x="380" y="76" width="36.0" height="14" rx="3"/><text class="rv" x="422.0" y="87">0.87 h</text><text class="tk" x="372" y="105" text-anchor="end">C#</text><rect class="cs" x="380" y="94" width="148.3" height="14" rx="3"/><text class="rv" x="534.3" y="105">3.58 h</text><text class="rl" x="0" y="142">Paired feature A: one Go backend, one C# bridge task</text><text class="tk" x="372" y="139" text-anchor="end">Go</text><rect class="go" x="380" y="128" width="373.7" height="14" rx="3"/><text class="rv" x="759.7" y="139">9.02 h</text><text class="tk" x="372" y="157" text-anchor="end">C#</text><rect class="cs" x="380" y="146" width="531.1" height="14" rx="3"/><text class="rv" x="917.1" y="157">12.82 h</text><text class="rl" x="0" y="194">Paired feature B: one Go backend, one C# bridge task</text><text class="tk" x="372" y="191" text-anchor="end">Go</text><rect class="go" x="380" y="180" width="53.9" height="14" rx="3"/><text class="rv" x="439.9" y="191">1.30 h</text><text class="tk" x="372" y="209" text-anchor="end">C#</text><rect class="cs" x="380" y="198" width="51.4" height="14" rx="3"/><text class="rv" x="437.4" y="209">1.24 h</text></svg></div>
+          <div class="legend" aria-hidden="true"><span><i style="--c:var(--act);--b:var(--act)"></i>Go</span><span><i style="--c:var(--d-t);--b:var(--d-t)"></i>C#</span></div>
+        </div>
+      </div>
+      <ul class="pts">
+        <li><strong>Overall, Go took longer.</strong> 5.61 h across 28 tasks against 1.35 h across 19. The size mix differed: small, medium and large tasks were 2, 15 and 11 for Go against 3, 14 and 2 for C#.</li>
+        <li><strong>Restricting size and model reverses the order.</strong> Medium tasks on one model and harness: 0.87 h for Go against 3.58 h for C#, nine each. On a second model: 1.70 h against 2.43 h, three each. I cannot tell how much of the reversal size alone explains, and the effort setting was missing on most of one side and specified on most of the other. Elapsed time does not establish a language speed advantage.</li>
+        <li><strong>The two paired features split.</strong> Pairing a new Go backend with the matching C# bridge work, all medium and on the same model, gave 9.02 h against 12.82 h for one feature and 1.30 h against 1.24 h for the other. The roles differ even within a feature.</li>
+        <li><strong>The completion filter favours short jobs.</strong> Open, in-progress and cancelled tasks are excluded: 8 for Go and 7 for C#.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="runtime">
+      <div class="eyebrow">Runtime</div>
+      <h2>Memory: one side measured, the other missing</h2>
+      <p class="lead">A read-only snapshot of container memory on 20 December 2026 around 18:00 UTC, grouped by the role of the C# services sampled. No comparable Go sample exists.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>C# service role</th><th>Podman memory, median</th><th>Local image, median</th></tr></thead>
+          <tbody>
+            <tr><td>Tool servers</td><td class="num">about 56 MB</td><td class="num">about 227 MB</td></tr>
+            <tr><td>Integration bridges</td><td class="num">about 87 MB</td><td class="num">about 230 MB</td></tr>
+            <tr><td>Chat bridge</td><td class="num">about 96 MB</td><td class="num">about 318 MB</td></tr>
+            <tr><td>Recording and enrichment pipeline</td><td class="num">about 456 MB</td><td class="num">about 599 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="pts">
+        <li><strong>These are C#-oriented deployment samples, not a language comparison.</strong> Podman cgroup memory can include page cache and several processes. Process RSS was not measured.</li>
+        <li><strong>Across all four roles</strong>, medians ran from about 56 MB to about 456 MB of memory and from about 227 MB to about 599 MB of local image. A reused image is counted once per container, so these figures say nothing about unique disk use or registry transfer.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="why">
+      <div class="eyebrow">Why Go anyway</div>
+      <h2>The decision was operational, not a benchmark result</h2>
+      <p class="lead">The 6 December 2026 decision record gives maintenance reasons. This study did not re-measure them.</p>
+      <div class="ba">
+        <div class="bacol"><span class="tag">What the record describes</span><h3>Maintenance arriving all at once</h3><ul><li>Many small services sat on .NET 8 and .NET 9, so when their support ended the same upgrade work arrived everywhere at once.</li><li>Nightly scans reported many findings in the shared base images. A finding in a common base turns up in image after image; it is not a count of mistakes in C#.</li><li>A group of services hit the memory cap of the host they shared. The record blames too little room, and there was no equivalent run in Go.</li></ul></div>
+        <div class="bacol"><span class="tag">The trade, both ways</span><h3>Smaller images, still a rebuild</h3><ul><li>Where the dependencies allow it, a static Go binary in a minimal image carries very little operating system with it.</li><li>I still owe a rebuild whenever a library compiled into that binary needs a fix.</li><li>Chiseled or distroless .NET base images narrow the operating system surface too. The choice was about which maintenance to carry, not a measured saving.</li></ul></div>
+      </div>
+      <p class="body">The same record made Go the default for new services, which biases this sample: from then on, being new was itself a reason for a service to be written in Go.</p>
+    </section>
+
+    <section class="sec" id="limits">
+      <div class="eyebrow">Honest labels</div>
+      <h2>What this data cannot show</h2>
+      <div class="limits">
+        <h3>No causal language claim</h3>
+        <ul>
+          <li><strong>Bugs.</strong> Production defects were not measured, so a defect advantage for either language cannot be established. Change requests mix design and scope comments with real catches.</li>
+          <li><strong>Productivity.</strong> Elapsed time includes queueing, review and later edits, and its sign flips between slices. Effort hints, task size and role differ.</li>
+          <li><strong>Human intervention.</strong> The routing records of this window could not be split by language or repository, so interventions by language are unavailable.</li>
+          <li><strong>Memory.</strong> No comparable Go sample under the same load, and process RSS was not available. Only C# Podman cgroup medians across four service roles (about 56&ndash;456 MB) and local image sizes (about 227&ndash;599 MB) were measured.</li>
+          <li><strong>Token and dollar cost.</strong> Of the 16 session logs I sampled, 12 Codex session files carried cumulative token counters and 4 Claude session files carried per-turn usage objects. Inspecting those usage objects found no task identifier and no cost field, so nothing could be summed or priced per language.</li>
+          <li><strong>Design.</strong> Two weeks, one operator, agent-written code, a handful of repositories, and a selection bias built into the decision itself.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="gap">
+      <div class="eyebrow">Closing the measurement gap</div>
+      <h2>Measure the next comparison instead of reconstructing it</h2>
+      <p class="lead">This study had to rebuild most of its numbers after the fact. The fix is additive instrumentation on the work ledger's routing records, so each run can carry its repository, its language and its usage, and the statistics can be grouped by language.</p>
+      <div class="chipsrow"><code>repo</code><code>language</code><code>input_tokens</code><code>output_tokens</code><code>cached_tokens</code><code>cost_usd</code><code>group_by=language</code></div>
+      <p class="small">Status on 20 December 2026. <strong>Deployed:</strong> as a follow-up to this study, the fields were merged into the work ledger and deployed live the same day. <strong>Optional per run:</strong> <code>repo</code>, <code>language</code>, the token counts and <code>cost_usd</code> are optional on each run, and the statistics report how many runs carried token and cost samples separately from the run count, rather than assuming every run carries them. An old run with no price stays unpriced, never zero. <strong>Not yet measured:</strong> no longitudinal window has been measured with them, and no figure on this page uses them.</p>
+    </section>
+
+    <section class="sec" id="related">
+      <div class="eyebrow">Last stop</div>
+      <h2>The essay that argues it</h2>
+      <div class="last">
+        <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/23-go-and-csharp-after-delivery.md"><span>Go and C# After Delivery</span><i>Essay 23</i></a>
+        <a href="evidence.html"><span>What binds, and how I know</span><i>Evidence</i></a>
+        <a href="canon-field-audit.html"><span>Canon vs. machinery: a field audit</span><i>Field study</i></a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More"><a href="evidence.html">&larr; Back to the evidence</a><a href="canon-field-audit.html">Field study: Canon vs. machinery &rarr;</a></nav>
+  </main>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
