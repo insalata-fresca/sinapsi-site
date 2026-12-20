@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects, including a second session without the 95-line role manual.">
+<meta name="description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects, including a second session without the 95-line role manual. The 19 December follow-up examines what survived compaction and what changed in the tools.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects.">
+<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects. The 19 December follow-up examines what survived compaction and what changed in the tools.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -175,7 +175,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
   <main>
     <section class="deephero">
       <a class="crumb" href="canon.html">&larr; Back to the Canon</a>
-      <div class="eyebrow" style="margin-top:14px">Canon field case: v3, updated 20 December 2026</div>
+      <div class="eyebrow" style="margin-top:14px">Canon field case: updated 20 December 2026</div>
       <h1>Canon vs. machinery: a measured field audit</h1>
       <p class="sub">After I approved the one-page Canon, a two-day Lead session still asked avoidable questions, left finished worker threads uncleaned, and fed a stale control room. I had three model families audit that session, plus an overlapping second session running without the 95-line role manual, to separate standing-rule gaps from execution machinery defects.</p>
       <p class="by">By Stefano Ursino. Audited on 19 December 2026 from two overlapping live Lead transcripts (Session 1: 17 December 11:05 UTC to 19 December 08:22 UTC; Session 2: 18 December 21:33 UTC to 19 December 07:24 UTC, thread metadata updated 07:54 UTC), runtime configurations and the work ledger. Reviewer A (the same model family as both Leads) ran the initial analyses, briefed two read-only reviewers from two other families (Reviewers B and C), and helped draft this page. AI agents also helped write the follow-up.</p>
@@ -416,22 +416,22 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
     <section class="sec" id="follow-up">
       <div class="eyebrow">After the morning cut-off</div>
       <h2>Follow-up: what fixing the machinery revealed (19 December, afternoon and evening)</h2>
-      <p class="lead">What did the Lead forget when the conversation was compacted? In transcripts across all three runtimes, the one-page Canon survived in the system prompt. When tool results dropped out of context, the Lead lost sight of active goals, approvals, workers and worktrees in the live work ledger.</p>
+      <p class="lead">What did Leads forget when their conversations were compacted? In transcripts across all three runtimes, the one-page Canon survived in the system prompt. When tool results dropped out of context, Leads lost sight of active goals, approvals, workers and worktrees in the live work ledger.</p>
       <p class="body">The Canon now has one source, served only over the tool protocol. A direct route around it was closed. Changes roll out automatically about 80 seconds after merge. Boot files of about 8.5 KB gave way to the same 1.1 KB stub on all three runtimes, containing the four Laws, the Never list and a pointer to the live text.</p>
-      <p class="body">A shared helper checks for current instructions and work at startup, after compaction and when the agent stops. If the service is unreachable, the session can still start in read-only mode with a prominent warning. The helper blocks writes locally even without a network connection. There is no local cache.</p>
+      <p class="body">A shared helper checks for current instructions and work at startup, after compaction and when the agent stops. One runtime supports only part of this process (see <a href="#limits">Limits</a>). If the service is unreachable, the session can still start in read-only mode with a prominent warning. In that mode the helper blocks writes locally, without needing the network. There is no local cache.</p>
       <div class="notes">
         <article class="note">
           <span class="tag mac">Tool access</span>
           <h3>What it took to create one application user</h3>
-          <p>On 19 December narrow allowlists led to workarounds worse than the risks they were meant to prevent. Creating the user took 35 minutes and a 680-line pull request. A wildcard bypassed a profile. One Lead made the 44 operational delegations counted above. Even deleting obsolete storage snapshots required pull requests through the deployment pipeline.</p>
+          <p>Four episodes showed how narrow allowlists led to workarounds worse than the risks they were meant to prevent. Across Session 1 (17 to 19 December), one reviewer classified 44 of the Lead's 97 delegations as operational (counted above). The other three episodes occurred on 19 December. A wildcard bypassed a profile. Creating one application user took 35 minutes and a 680-line pull request. Even deleting obsolete storage snapshots required pull requests through the deployment pipeline.</p>
           <p>All Lead runtimes now share the same 271 platform tools. A denylist excludes personal backends and destructive operations. The audited remote shell allows writes on 29 application and hypervisor targets. The 21 critical or control hosts and the remote site remain strictly read-only. Even reads are blocked on the off-limits host.</p>
-          <p>Before execution the shell saves a durable record of intent. It logs completion in the audit trail. The previously blocked storage cleanup ran directly through the audited shell. Both storage pools went from above 80% used to about 37%.</p>
+          <p>Before execution the shell saves a durable record of intent. It logs completion in the audit trail. The previously blocked storage cleanup ran directly through the audited shell. Two storage pools went from above 80% used to about 37%.</p>
         </article>
         <article class="note">
           <span class="tag mac">Blind cross-family review</span>
           <h3>Testing the write gate exposed faults in the live read-only gateway</h3>
-          <p>Reviewers from different model families tested the proposed write gate blind, with about 120 probe commands in one round and about 290 in the next. The reviews caught bypasses in the draft, which were closed before rollout.</p>
-          <p>They also found three faults already present in production. An HTTP client option could truncate files. Router configuration dumps exposed private keys for the VPN and Wi-Fi. URL globbing could bypass the guard on the off-limits host. All three faults were fixed. The review found no evidence of prior use.</p>
+          <p>Reviewers from different model families tested the proposed write gate blind, with about 120 probe commands in one round and about 290 in the next. The reviews caught bypasses in the draft, which were closed.</p>
+          <p>They also found three faults already present in production. An HTTP client option could truncate files. Router configuration dumps exposed private keys for the VPN and Wi-Fi. URL globbing could bypass the guard on the off-limits host. All three faults were fixed. No evidence of prior use was found.</p>
         </article>
         <article class="note">
           <span class="tag mix">Rules below the Canon</span>
@@ -460,6 +460,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
           <li>Reviewer A (the same model family as both audited Leads) ran the initial analyses, briefed Reviewers B and C, and helped draft this page; all three reviewers belong to the same three model families whose runtimes were under audit.</li>
           <li>Production console rendering was not verified directly; the console findings come from reading the frontend source and live ledger records.</li>
           <li>External identity and permission limits (such as shared repository identities or restricted API tokens) sit outside both the Canon and local host automation.</li>
+          <li>Stabilisation fixes were still underway when this page was updated; whether enabling thread hygiene, aligning toolsets, retiring extra Lead profiles and enforcing one-shot wakeups plus approval records remove these symptoms remains to be measured on fresh sessions afterwards.</li>
         </ul>
       </div>
       <div class="limits">
@@ -470,7 +471,6 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
           <li>One of the three runtimes receives the live Canon and facts, but its host cannot bind each thread to the work ledger or enforce the stop gate. That limitation is tracked separately.</li>
           <li>One existing tool for reading the secret store still returns plaintext values into the agent's context. This is tracked separately alongside retirement of the legacy gateway.</li>
           <li>The script comparing behaviour before and after the tool change is merged and verified read-only. The aim is to tighten the profile only on measured behaviour. The window for observing what happened afterwards opened at 19:45 UTC on 19 December. Behavioural rates for both periods remain unmeasured pending 24 to 48 hours of normal traffic.</li>
-          <li>Whether aligned toolsets, retirement of extra Lead profiles, thread hygiene, one-shot wakeups and approval records prevent the original symptoms in fresh sessions remains an open question.</li>
         </ul>
       </div>
     </section>
