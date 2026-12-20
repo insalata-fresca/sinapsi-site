@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects, including a second session without the 95-line role manual.">
+<meta name="description" content="Three model families audited two live Lead sessions, one without the 95-line role manual, to separate standing-rule gaps from machinery defects. Includes the 19 December rollout follow-up.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects.">
+<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects. Includes the 19 December rollout follow-up.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -175,10 +175,10 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
   <main>
     <section class="deephero">
       <a class="crumb" href="canon.html">&larr; Back to the Canon</a>
-      <div class="eyebrow" style="margin-top:14px">Canon field case: December 2026</div>
+      <div class="eyebrow" style="margin-top:14px">Canon field case: updated 20 December 2026</div>
       <h1>Canon vs. machinery: a measured field audit</h1>
       <p class="sub">After I approved the one-page Canon, a two-day Lead session still asked avoidable questions, left finished worker threads uncleaned, and fed a stale control room. I had three model families audit that session, plus an overlapping second session running without the 95-line role manual, to separate standing-rule gaps from execution machinery defects.</p>
-      <p class="by">By Stefano Ursino. Audited on 19 December 2026 from two overlapping live Lead transcripts (Session 1: 17 December 11:05 UTC to 19 December 08:22 UTC; Session 2: 18 December 21:33 UTC to 19 December 07:24 UTC, thread metadata updated 07:54 UTC), runtime configurations and the work ledger. Reviewer A (the same model family as both Leads) ran the initial analyses, briefed two read-only reviewers from two other families (Reviewers B and C), and helped draft this page.</p>
+      <p class="by">By Stefano Ursino. Audited on 19 December 2026 from two overlapping live Lead transcripts (Session 1: 17 December 11:05 UTC to 19 December 08:22 UTC; Session 2: 18 December 21:33 UTC to 19 December 07:24 UTC, thread metadata updated 07:54 UTC), runtime configurations and the work ledger. Reviewer A (the same model family as both Leads) ran the initial analyses, briefed two read-only reviewers from two other families (Reviewers B and C), and helped draft this page. AI agents also helped write the follow-up.</p>
     </section>
 
     <section class="sec" id="symptoms">
@@ -413,6 +413,41 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
       </div>
     </section>
 
+    <section class="sec" id="follow-up">
+      <div class="eyebrow">After the morning cut-off</div>
+      <h2>Follow-up: what fixing the machinery revealed (19 December, afternoon and evening)</h2>
+      <p class="lead">What did Leads forget when their conversations were compacted? In transcripts across all three runtimes, the one-page Canon survived in the system prompt. When tool results dropped out of context, Leads lost sight of active goals, approvals, workers and worktrees in the live work ledger.</p>
+      <p class="body">The Canon now has one source, served only over the tool protocol. A direct route around it was closed. Changes roll out automatically about 80 seconds after merge. Boot files of about 8.5 KB gave way to the same 1.1 KB stub on all three runtimes, containing the four Laws, the Never list and a pointer to the live text.</p>
+      <p class="body">A shared helper checks for current instructions and work at startup, after compaction and when the agent stops. One runtime supports only part of this process (see <a href="#limits">Limits</a>). If the service is unreachable, the session can still start in read-only mode with a prominent warning. In that mode the helper blocks writes locally, without needing the network. There is no local cache.</p>
+      <div class="notes">
+        <article class="note">
+          <span class="tag mac">Tool access</span>
+          <h3>What it took to create one application user</h3>
+          <p>In the morning audit, one reviewer had already classified 44 of the Lead's 97 delegations across Session 1 (17 to 19 December) as operational. On 19 December, three other episodes showed how narrow allowlists led to workarounds worse than the risks they were meant to prevent. A wildcard bypassed a profile. Creating one application user took 35 minutes and a 680-line pull request. Even deleting obsolete storage snapshots required pull requests through the deployment pipeline.</p>
+          <p>All Lead runtimes now share the same 271 platform tools. A denylist excludes personal backends and destructive operations. The audited remote shell allows writes on 29 application and hypervisor targets. The 21 critical or control hosts and the remote site remain strictly read-only. Even reads are blocked on the off-limits host.</p>
+          <p>Before execution the shell saves a durable record of intent, and it logs completion in the audit trail. The previously blocked storage cleanup ran directly through the audited shell. Two storage pools went from above 80% used to about 37%.</p>
+        </article>
+        <article class="note">
+          <span class="tag mac">Blind cross-family review</span>
+          <h3>Testing the write gate exposed faults in the live read-only gateway</h3>
+          <p>Reviewers from different model families tested the proposed write gate blind, with about 120 probe commands and then about 290. The reviews caught bypasses in the draft, which were closed.</p>
+          <p>They also found three faults already present in production. An HTTP client option could truncate files. Router configuration dumps exposed private keys for the VPN and Wi-Fi. URL globbing could bypass the guard on the off-limits host. All three faults were fixed, and no evidence of prior use was found.</p>
+        </article>
+        <article class="note">
+          <span class="tag mix">Rules below the Canon</span>
+          <h3>A way back need not be a storage snapshot</h3>
+          <p>The Canon asked for a verified way back. A lower rule required a snapshot and forbade taking one above 80% pool usage. Four times in one day, agents stopped to ask me about stateless changes or configuration edits that already had atomic rollback.</p>
+          <p>The rule now accepts a verified rollback without a snapshot. The snapshot procedure remains a guide for changes that put persistent state, data or the operating system at risk. On the very next production deployment, about 23 minutes after the rules were separated, that halt did not recur.</p>
+        </article>
+        <article class="note">
+          <span class="tag mix">Procedures and facts</span>
+          <h3>A fresh session could not find the working route</h3>
+          <p>I could already supply a secret through a file without an agent seeing its value. Yet a fresh Lead sent me to the secret store's web interface. Both the secret-registration procedure and the platform facts still named an interactive tool that had been removed.</p>
+          <p>Both records now point to the file handoff. A fresh session gets the corrected instructions over the tool protocol.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="sec" id="limits">
       <div class="eyebrow">Limits</div>
       <h2>What this audit does not prove</h2>
@@ -420,12 +455,22 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         <h3>Scope and open gaps</h3>
         <ul>
           <li>Two overlapping sessions, one operator, one lab.</li>
-          <li>Session 2 is a second observation, not a controlled experiment: it worked on a different goal, ran 6 turns with 0 checkpoints (versus 101 runs and 5 checkpoints in Session 1), had not yet reached live deployment, and still loaded the 36-line workspace instruction file alongside the one-page Canon (only the 95-line role manual was absent).</li>
+          <li>Session 2 is a second observation, not a controlled experiment: it worked on a different goal, had 6 runs with 0 checkpoints (versus 101 runs and 5 checkpoints in Session 1), had not yet reached live deployment, and still loaded the 36-line workspace instruction file alongside the one-page Canon (only the 95-line role manual was absent).</li>
           <li>Session 1 remained active while the audit ran; counts taken at different moments during the morning differed slightly (for example, 12 vs. 14 active goals across two reviewers, and earlier vs. final transcript snapshots). Session 1 transcript figures use one cut-off at 08:22 UTC; Session 2 transcript figures cover 18 December 21:33 UTC to 19 December 07:24 UTC (with thread metadata updated at 07:54 UTC); ledger figures are live reads from the same morning.</li>
           <li>Reviewer A (the same model family as both audited Leads) ran the initial analyses, briefed Reviewers B and C, and helped draft this page; all three reviewers belong to the same three model families whose runtimes were under audit.</li>
           <li>Production console rendering was not verified directly; the console findings come from reading the frontend source and live ledger records.</li>
           <li>External identity and permission limits (such as shared repository identities or restricted API tokens) sit outside both the Canon and local host automation.</li>
-          <li>Stabilisation fixes were still underway when this page was updated; whether enabling thread hygiene, aligning toolsets, retiring extra Lead profiles and enforcing one-shot wakeups plus approval records remove these symptoms remains to be measured on fresh sessions afterward.</li>
+          <li>Stabilisation fixes were still underway when this page was updated; whether enabling thread hygiene, aligning toolsets, retiring extra Lead profiles and enforcing one-shot wakeups plus approval records remove these symptoms remains to be measured on fresh sessions afterwards.</li>
+        </ul>
+      </div>
+      <div class="limits">
+        <h3>What remains open as of 20 December 2026</h3>
+        <ul>
+          <li>When a worker in another repository finishes, no completion event wakes the Lead. The Lead still has to arm a one-shot timer. One Lead stalled three times during rollout. A later session still looped on wait calls.</li>
+          <li>Automatic thread hygiene still needs me to sign in interactively via OAuth before scheduling can start. Four older unmerged worktrees remain on disk until I decide what to keep.</li>
+          <li>One of the three runtimes receives the live Canon and facts, but its host cannot bind each thread to the work ledger or enforce the stop gate. That limitation is tracked separately.</li>
+          <li>One existing tool for reading the secret store still returns plaintext values into the agent's context. This is tracked separately alongside retirement of the legacy gateway.</li>
+          <li>The script comparing behaviour before and after the tool change is merged and verified read-only. The aim is to tighten the tool set only on measured behaviour. The window for observing what happened afterwards opened at 19:45 UTC on 19 December. Behavioural rates for both periods remain unmeasured pending 24 to 48 hours of normal traffic.</li>
         </ul>
       </div>
     </section>
