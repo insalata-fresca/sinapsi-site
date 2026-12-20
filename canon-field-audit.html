@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects, including a second session without the 95-line role manual. The 19 December follow-up examines what survived compaction and what changed in the tools.">
+<meta name="description" content="Three model families audited two live Lead sessions, one without the 95-line role manual, to separate standing-rule gaps from machinery defects. Includes the 19 December rollout follow-up.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Canon vs. Machinery: a field audit | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects. The 19 December follow-up examines what survived compaction and what changed in the tools.">
+<meta property="og:description" content="Two live Lead sessions audited across three model families. Separating standing-rule gaps from execution machinery defects. Includes the 19 December rollout follow-up.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/canon-field-audit.html">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -423,15 +423,15 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         <article class="note">
           <span class="tag mac">Tool access</span>
           <h3>What it took to create one application user</h3>
-          <p>Four episodes showed how narrow allowlists led to workarounds worse than the risks they were meant to prevent. Across Session 1 (17 to 19 December), one reviewer classified 44 of the Lead's 97 delegations as operational (counted above). The other three episodes occurred on 19 December. A wildcard bypassed a profile. Creating one application user took 35 minutes and a 680-line pull request. Even deleting obsolete storage snapshots required pull requests through the deployment pipeline.</p>
+          <p>In the morning audit, one reviewer had already classified 44 of the Lead's 97 delegations across Session 1 (17 to 19 December) as operational. On 19 December, three other episodes showed how narrow allowlists led to workarounds worse than the risks they were meant to prevent. A wildcard bypassed a profile. Creating one application user took 35 minutes and a 680-line pull request. Even deleting obsolete storage snapshots required pull requests through the deployment pipeline.</p>
           <p>All Lead runtimes now share the same 271 platform tools. A denylist excludes personal backends and destructive operations. The audited remote shell allows writes on 29 application and hypervisor targets. The 21 critical or control hosts and the remote site remain strictly read-only. Even reads are blocked on the off-limits host.</p>
-          <p>Before execution the shell saves a durable record of intent. It logs completion in the audit trail. The previously blocked storage cleanup ran directly through the audited shell. Two storage pools went from above 80% used to about 37%.</p>
+          <p>Before execution the shell saves a durable record of intent, and it logs completion in the audit trail. The previously blocked storage cleanup ran directly through the audited shell. Two storage pools went from above 80% used to about 37%.</p>
         </article>
         <article class="note">
           <span class="tag mac">Blind cross-family review</span>
           <h3>Testing the write gate exposed faults in the live read-only gateway</h3>
-          <p>Reviewers from different model families tested the proposed write gate blind, with about 120 probe commands in one round and about 290 in the next. The reviews caught bypasses in the draft, which were closed.</p>
-          <p>They also found three faults already present in production. An HTTP client option could truncate files. Router configuration dumps exposed private keys for the VPN and Wi-Fi. URL globbing could bypass the guard on the off-limits host. All three faults were fixed. No evidence of prior use was found.</p>
+          <p>Reviewers from different model families tested the proposed write gate blind, with about 120 probe commands and then about 290. The reviews caught bypasses in the draft, which were closed.</p>
+          <p>They also found three faults already present in production. An HTTP client option could truncate files. Router configuration dumps exposed private keys for the VPN and Wi-Fi. URL globbing could bypass the guard on the off-limits host. All three faults were fixed, and no evidence of prior use was found.</p>
         </article>
         <article class="note">
           <span class="tag mix">Rules below the Canon</span>
@@ -449,10 +449,10 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
     </section>
 
     <section class="sec" id="limits">
-      <div class="eyebrow">Limits as of 20 December 2026</div>
+      <div class="eyebrow">Limits</div>
       <h2>What this audit does not prove</h2>
       <div class="limits">
-        <h3>Scope of the morning audit</h3>
+        <h3>Scope and open gaps</h3>
         <ul>
           <li>Two overlapping sessions, one operator, one lab.</li>
           <li>Session 2 is a second observation, not a controlled experiment: it worked on a different goal, had 6 runs with 0 checkpoints (versus 101 runs and 5 checkpoints in Session 1), had not yet reached live deployment, and still loaded the 36-line workspace instruction file alongside the one-page Canon (only the 95-line role manual was absent).</li>
@@ -464,13 +464,13 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         </ul>
       </div>
       <div class="limits">
-        <h3>What remains open after rollout</h3>
+        <h3>What remains open as of 20 December 2026</h3>
         <ul>
           <li>When a worker in another repository finishes, no completion event wakes the Lead. The Lead still has to arm a one-shot timer. One Lead stalled three times during rollout. A later session still looped on wait calls.</li>
           <li>Automatic thread hygiene still needs me to sign in interactively via OAuth before scheduling can start. Four older unmerged worktrees remain on disk until I decide what to keep.</li>
           <li>One of the three runtimes receives the live Canon and facts, but its host cannot bind each thread to the work ledger or enforce the stop gate. That limitation is tracked separately.</li>
           <li>One existing tool for reading the secret store still returns plaintext values into the agent's context. This is tracked separately alongside retirement of the legacy gateway.</li>
-          <li>The script comparing behaviour before and after the tool change is merged and verified read-only. The aim is to tighten the profile only on measured behaviour. The window for observing what happened afterwards opened at 19:45 UTC on 19 December. Behavioural rates for both periods remain unmeasured pending 24 to 48 hours of normal traffic.</li>
+          <li>The script comparing behaviour before and after the tool change is merged and verified read-only. The aim is to tighten the tool set only on measured behaviour. The window for observing what happened afterwards opened at 19:45 UTC on 19 December. Behavioural rates for both periods remain unmeasured pending 24 to 48 hours of normal traffic.</li>
         </ul>
       </div>
     </section>
