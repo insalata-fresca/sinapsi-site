@@ -234,249 +234,98 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 .tbl td.num { font-family: var(--font-mono); font-size: 13.5px; white-space: nowrap; }
 .tbl.plain td:first-child { width: auto; }
 code { font-family: var(--font-mono); font-size: 0.88em; }
+#boundary-map { padding-top: 14px; }
+#boundary-map > h2 { font-size: clamp(22px, 3vw, 30px); }
 </style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
 </head>
 <body>
 <div class="wrap deep">
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
-    <section class="deephero">
-      <a class="crumb" href="./">&larr; Overview</a>
-      <div class="eyebrow" style="margin-top:14px">Personal memory plane: status as of 20 December 2026</div>
-      <h1>Cervello: a personal memory kept off the shared agent plane</h1>
-      <p class="sub">Sinapsi runs a shared plane where agents read rules, knowledge and events. My personal notes, transcripts and structured recall live somewhere else: a relationship graph with sources, recordings made with the participants' consent, and a catalog of my documents. They sit in one dedicated container that the shared agents do not search.</p>
-      <p class="by">By Stefano Ursino. Written from the design scope, the container record, and the deploy and decision records kept between July and September 2026, at the evidence standard of the essay <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/21-the-private-memory-plane.md">The Private Memory Plane</a>. The status labels follow those records; I did not test the live system again for this page. AI agents helped draft it.</p>
-    </section>
+    <section class="deephero man2"><a class="crumb" href="./">&larr; Overview</a><div class="eyebrow" style="margin-top:14px">Cervello &middot; personal memory plane &middot; status as of 20 December 2026</div><h1>Some questions should stay private.</h1><p class="sub">My notes, consented recordings and personal knowledge live in one dedicated container that the shared agents do not search. Opening it to my assistant remains gated.</p><p class="provline">From deploy and decision records, July to September 2026. Not re-tested live. AI-assisted. <a href="#provenance">Provenance</a></p></section>
 
-    <section class="sec" id="why">
-      <div class="eyebrow">Why a separate plane</div>
-      <h2>Some questions should never reach the shared index</h2>
-      <p class="lead">Even the question of whether I hold a document about someone can be personal. Protecting that with a filter on shared search would mean remembering the filter in every tool that touches the index, the work queue or the logs. I chose to leave the whole class of questions out.</p>
-      <ol class="read" style="margin-top:24px">
-        <li><b>Kept off the shared database.</b><span>The memory plane has its own container and its own Postgres with pgvector, so its tables and vectors never sit in the shared platform database. The host is a container: I make no claim to separate hardware, or to protection from the person who administers it.</span></li>
-        <li><b>Left out of the shared index.</b><span>The memory repository is never added to the shared knowledge index, and the deployment configuration refuses to render a shared indexer configuration that points at the private memory store. Leaving something out is an easy step to forget on the day you are repairing an incomplete index.</span></li>
-        <li><b>Reference by default, pin on cite.</b><span>Mail and documents stay where they live. The memory plane catalogs and queries them, and keeps an immutable copy only of evidence that the graph actually cites.</span></li>
-        <li><b>Discovery confers nothing.</b><span>Knowing that the collection exists grants no access. Reaching it takes an allowlisted workspace, a bound project and a credential scoped to that collection. Depositing material is a separate decision, denied by default.</span></li>
-      </ol>
-    </section>
-
-    <section class="sec" id="consent">
-      <div class="eyebrow">Consent and biometrics</div>
-      <h2>Only what I may keep, used only for my own recall</h2>
-      <div class="ba">
-        <div class="bacol"><span class="tag">What goes in</span><h3>Personal and consented material</h3><ul><li>My own notes, and recordings of conversations whose participants consented to the recording.</li><li>Inputs come only from the folders and labels I set as the boundary.</li></ul></div>
-        <div class="bacol"><span class="tag">Voice matching</span><h3>Local, explicit, assistive</h3><ul><li>Voice enrolment and speaker attribution each require separate, explicit consent from the speaker. Voice embeddings are stored only on the memory plane, never in git, and serve my personal recall only.</li><li>A match is a suggestion for me to listen to. If I cannot tell, the passage stays and the speaker stays open.</li></ul></div>
-      </div>
-    </section>
-
-    <section class="sec" id="architecture">
-      <div class="eyebrow">The drawing</div>
-      <h2>One container, one gated way in, references outward</h2>
-      <p class="lead">Teal boxes run today, according to the deploy records. Dashed amber boxes are gated or still a design.</p>
-      <div class="archwrap">
-        <div class="diagram">
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 950" role="img" aria-label="Vertical architecture diagram. The shared agent plane sits at the top with no read path into the memory plane. A red isolation boundary separates it from the memory plane, one dedicated container holding Postgres with pgvector, ingestion of consented notes and recordings, a private event stream, the git map checked by cervello-lint, deny-by-default egress, and a dashed amber box of gated or designed parts. Below, access for my assistant through an authenticated bridge is gated. The memory plane refers to files in the personal data vault without copying them, except evidence it cites, which it pins."><defs><marker id="cvat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--act)"/></marker><marker id="cvit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--i-t)"/></marker><marker id="cvgt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--a-t)"/></marker></defs>
-<text class="lb" x="4" y="12">SHARED PLANE</text>
-<rect class="shr" x="4" y="20" width="352" height="96" rx="8"/>
-<text class="ti" x="16" y="44">Shared agent plane</text>
-<text class="su" x="16" y="64">Agents, shared index, shared bus and gateway.</text>
-<text class="lb r" x="16" y="84">NO READ PATH INTO THE MEMORY PLANE</text>
-<text class="su" x="16" y="104">Receives an opaque health signal only.</text>
-<line class="wall" x1="4" y1="132" x2="356" y2="132"/>
-<text class="lb r" x="4" y="150">ISOLATION BOUNDARY</text>
-<rect class="zone" x="4" y="160" width="352" height="552" rx="10"/>
-<text class="ti k" x="16" y="186">Memory plane: one container</text>
-<rect class="liv" x="16" y="200" width="328" height="70" rx="6"/>
-<text class="ti2 k" x="28" y="222">Postgres + pgvector</text>
-<text class="su" x="28" y="242">Graph index, catalog, voice embeddings,</text>
-<text class="su" x="28" y="258">job state. Off the shared database.</text>
-<rect class="liv" x="16" y="282" width="328" height="70" rx="6"/>
-<text class="ti2 k" x="28" y="304">Ingest: consented only</text>
-<text class="su" x="28" y="324">My notes; recordings made with consent.</text>
-<text class="su" x="28" y="340">A voice match is only a suggestion.</text>
-<rect class="liv" x="16" y="364" width="328" height="70" rx="6"/>
-<text class="ti2 k" x="28" y="386">Private event stream</text>
-<text class="su" x="28" y="406">Job events stay inside the boundary;</text>
-<text class="su" x="28" y="422">only an opaque health signal leaves.</text>
-<rect class="liv" x="16" y="446" width="328" height="70" rx="6"/>
-<text class="ti2 k" x="28" y="468">Git map + cervello-lint</text>
-<text class="su" x="28" y="488">CI rejects unsourced timeline entries,</text>
-<text class="su" x="28" y="504">dead references, raw mail and binaries.</text>
-<rect class="liv" x="16" y="528" width="328" height="70" rx="6"/>
-<text class="ti2 k" x="28" y="550">Egress: deny by default</text>
-<text class="su" x="28" y="570">Only the destinations the work needs.</text>
-<text class="su" x="28" y="586">It cannot judge message content.</text>
-<rect class="gat" x="16" y="610" width="328" height="90" rx="6"/>
-<text class="ti2 a" x="28" y="632">Gated or designed, not running</text>
-<text class="su" x="28" y="652">Bridge cutover, deposits, batch voice</text>
-<text class="su" x="28" y="668">attribution, full catalog, maintenance</text>
-<text class="su" x="28" y="684">workspace (off by default, read-only).</text>
-<path class="ar a d" d="M110 740 L110 718" marker-end="url(#cvgt)"/>
-<rect class="gat" x="4" y="742" width="200" height="106" rx="8"/>
-<text class="ti2 a" x="16" y="764">My assistant (gated)</text>
-<text class="su" x="16" y="784">Narrow search through an</text>
-<text class="su" x="16" y="800">authenticated bridge, with</text>
-<text class="su" x="16" y="816">a scoped credential.</text>
-<text class="su" x="16" y="832">Deposits denied by default.</text>
-<path class="ar i d" d="M300 712 L300 856" marker-end="url(#cvit)"/>
-<text class="lb" x="214" y="784">REFERENCES</text>
-<text class="lb" x="214" y="800">NOT COPIES</text>
-<rect class="vau" x="4" y="860" width="352" height="82" rx="8"/>
-<text class="ti2 i" x="16" y="882">Personal data vault</text>
-<text class="su" x="16" y="902">Holds the files. The memory plane keeps</text>
-<text class="su" x="16" y="918">references, and pins only evidence it cites.</text>
-</svg></div>
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 470" role="img" aria-label="Wide architecture diagram. On the left, the shared agent plane, with no read path into the memory plane. A red isolation boundary separates it from the memory plane, one dedicated container holding Postgres with pgvector, ingestion of consented notes and recordings, a private event stream, the git map checked by cervello-lint, and deny-by-default egress. A dashed amber box lists what is gated or designed and not running. On the right, access for my assistant through an authenticated bridge is gated. The memory plane refers to files in the personal data vault without copying them, except evidence it cites, which it pins."><defs><marker id="cva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--act)"/></marker><marker id="cvi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--i-t)"/></marker><marker id="cvg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--a-t)"/></marker></defs>
-<text class="lb" x="4" y="24">SHARED PLANE</text>
-<rect class="shr" x="4" y="34" width="196" height="266" rx="8"/>
-<text class="ti" x="16" y="58">Shared agent plane</text>
-<text class="su" x="16" y="82">Agent sessions and tools</text>
-<text class="su" x="16" y="100">Shared knowledge index</text>
-<text class="su" x="16" y="118">Shared event bus and audit</text>
-<text class="su" x="16" y="136">Shared tool gateway</text>
-<text class="lb r" x="16" y="172">NO READ PATH</text>
-<text class="su" x="16" y="192">The memory repository is</text>
-<text class="su" x="16" y="208">never in the shared index;</text>
-<text class="su" x="16" y="224">deployment refuses to aim</text>
-<text class="su" x="16" y="240">the shared indexer at it.</text>
-<text class="su" x="16" y="284">Receives: health only.</text>
-<path class="ar" d="M246 280 L206 280" marker-end="url(#cva)"/>
-<line class="wall" x1="224" y1="14" x2="224" y2="456"/>
-<text class="lb r" x="4" y="326">ISOLATION</text>
-<text class="lb r" x="4" y="342">BOUNDARY</text>
-<rect class="zone" x="240" y="34" width="524" height="422" rx="10"/>
-<text class="ti k" x="256" y="60">Memory plane: one dedicated container</text>
-<rect class="liv" x="256" y="76" width="236" height="96" rx="6"/>
-<text class="ti2 k" x="268" y="98">Postgres + pgvector</text>
-<text class="su" x="268" y="120">Graph index, catalog, voice</text>
-<text class="su" x="268" y="138">embeddings, job state.</text>
-<text class="su" x="268" y="156">Off the shared database.</text>
-<rect class="liv" x="508" y="76" width="240" height="96" rx="6"/>
-<text class="ti2 k" x="520" y="98">Ingest: consented only</text>
-<text class="su" x="520" y="120">My notes, and recordings made</text>
-<text class="su" x="520" y="138">with participants' consent.</text>
-<text class="su" x="520" y="156">A voice match is a suggestion.</text>
-<rect class="liv" x="256" y="184" width="236" height="84" rx="6"/>
-<text class="ti2 k" x="268" y="206">Private event stream</text>
-<text class="su" x="268" y="226">Job events stay inside the</text>
-<text class="su" x="268" y="242">boundary; only an opaque</text>
-<text class="su" x="268" y="258">health signal leaves.</text>
-<rect class="liv" x="508" y="184" width="240" height="84" rx="6"/>
-<text class="ti2 k" x="520" y="206">Git map + cervello-lint</text>
-<text class="su" x="520" y="226">CI rejects unsourced timeline</text>
-<text class="su" x="520" y="242">entries, dead references,</text>
-<text class="su" x="520" y="258">raw mail and binaries.</text>
-<rect class="liv" x="256" y="280" width="492" height="72" rx="6"/>
-<text class="ti2 k" x="268" y="302">Egress: deny by default</text>
-<text class="su" x="268" y="322">Outbound connections only to the destinations the work needs.</text>
-<text class="su" x="268" y="340">A packet filter cannot judge what a message to an allowed one says.</text>
-<rect class="gat" x="256" y="364" width="492" height="80" rx="6"/>
-<text class="ti2 a" x="268" y="386">Gated or designed, not running</text>
-<text class="su" x="268" y="406">Bridge cutover &#183; deposits &#183; batch voice attribution &#183; full catalog</text>
-<text class="su" x="268" y="424">Maintenance workspace: off by default, read-only identities.</text>
-<rect class="gat" x="780" y="34" width="216" height="128" rx="8"/>
-<text class="ti2 a" x="792" y="58">My assistant (gated)</text>
-<text class="su" x="792" y="80">Narrow search through an</text>
-<text class="su" x="792" y="96">authenticated bridge: allowed</text>
-<text class="su" x="792" y="112">workspace, bound project,</text>
-<text class="su" x="792" y="128">scoped credential. Deposits</text>
-<text class="su" x="792" y="144">are denied by default.</text>
-<path class="ar a d" d="M780 110 L768 110" marker-end="url(#cvg)"/>
-<text class="lb a" x="780" y="186">OPENING IT IS A SEPARATE STEP</text>
-<text class="su" x="780" y="210">Gated on the access records</text>
-<text class="su" x="780" y="226">and a tested way to turn it</text>
-<text class="su" x="780" y="242">off. No claim that it is done.</text>
-<text class="lb" x="780" y="288">REFERENCES, NOT COPIES</text>
-<rect class="vau" x="780" y="300" width="216" height="144" rx="8"/>
-<text class="ti2 i" x="792" y="324">Personal data vault</text>
-<text class="su" x="792" y="346">Holds the files: photos,</text>
-<text class="su" x="792" y="362">documents, versions.</text>
-<text class="su" x="792" y="384">The memory plane keeps</text>
-<text class="su" x="792" y="400">references, and pins only</text>
-<text class="su" x="792" y="416">evidence it cites.</text>
-<path class="ar i d" d="M764 400 L777 400" marker-end="url(#cvi)"/>
-</svg></div>
-          <div class="legend" aria-hidden="true"><span><i style="--c:var(--t-t);--b:var(--t-b)"></i>Running</span><span><i class="dash" style="--c:var(--a-t);--b:var(--a-b)"></i>Gated or designed</span><span><i style="--c:var(--r-t)"></i>Isolation boundary</span></div>
+    <section class="sec tight" id="boundary-map" aria-labelledby="map-h"><span id="architecture" aria-hidden="true"></span><h2 id="map-h">One container, one gated way in</h2>
+      <div class="stage wide" id="plane" data-order="memory shared search consent inference bridge vault">
+        <div class="visual">
+          <div class="diagram">
+            <div class="dg-tall"><svg class="dg" viewBox="0 0 400 712" role="group" aria-label="Isolation boundary, tall layout. The shared agent plane sits above a red isolation boundary with no read path into Cervello. Inside one dedicated container: private memory, running; search in shadow; voice matching, held back. In-lab inference runs outside the container. My assistant reaches it only through a gated bridge. The personal data vault is a separate plane the memory refers to. Select a block to read about it."><defs><marker id="cta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+              <g class="hit" data-k="shared" aria-label="Shared agent plane, no read path"><rect class="sh box" x="4" y="8" width="392" height="76" rx="8"/><text class="ti" x="16" y="36">Shared agent plane</text><text class="su" x="16" y="62">Agents, index, event bus</text><text class="tg bad" x="384" y="36" text-anchor="end">NO READ PATH</text></g>
+              <line class="wall" x1="8" y1="100" x2="392" y2="100"/><text class="lb r" x="16" y="118">ISOLATION BOUNDARY</text>
+              <rect class="zone" x="4" y="128" width="392" height="312" rx="10"/><text class="lb k" x="16" y="148">ONE DEDICATED CONTAINER</text>
+              <g class="hit" data-k="memory" aria-label="Private memory, running"><rect class="sh run" x="16" y="160" width="368" height="100" rx="8"/><text class="ti" x="28" y="188">Private memory</text><text class="su" x="28" y="212">Own Postgres + pgvector database</text><text class="su" x="28" y="232">Only my notes and consented recordings</text><text class="tg run" x="372" y="188" text-anchor="end">RUNNING</text></g>
+              <g class="hit" data-k="search" aria-label="Search, in shadow"><rect class="sh shd" x="16" y="272" width="176" height="156" rx="8"/><text class="ti2" x="28" y="298">Search in</text><text class="ti2" x="28" y="316">shadow</text><text class="su" x="28" y="342">Inspectable;</text><text class="su" x="28" y="360">authorises no caller</text><text class="tg shd" x="28" y="412">SHADOW</text></g>
+              <g class="hit" data-k="consent" aria-label="Voice matching and consent, held back"><rect class="sh shd" x="208" y="272" width="176" height="156" rx="8"/><text class="ti2" x="220" y="298">Voice matching</text><text class="su" x="220" y="324">Separate consent:</text><text class="su" x="220" y="342">enrolment,</text><text class="su" x="220" y="360">attribution</text><text class="tg shd" x="220" y="412">HELD BACK</text></g>
+              <g class="hit" data-k="inference" aria-label="In-lab inference, outside the container"><rect class="sh box" x="4" y="456" width="392" height="80" rx="8"/><text class="ti2" x="16" y="482">In-lab inference</text><text class="su" x="16" y="504">Transcription and diarization run</text><text class="su" x="16" y="522">outside the container</text><text class="tg gat" x="384" y="482" text-anchor="end">COMPUTE OUTSIDE</text></g>
+              <path class="lnd" d="M200 456 L200 446" marker-end="url(#cta)"/>
+              <g class="hit" data-k="bridge" aria-label="My assistant via a bridge, gated"><rect class="sh gat" x="4" y="552" width="188" height="150" rx="8"/><text class="ti2" x="16" y="578">My assistant,</text><text class="ti2" x="16" y="596">via a bridge</text><text class="su" x="16" y="622">Cutover not claimed</text><text class="su" x="16" y="640">Deposits denied</text><text class="su" x="16" y="658">by default</text><text class="tg gat" x="16" y="688">GATED</text></g>
+              <g class="hit" data-k="vault" aria-label="Personal data vault, a separate plane"><rect class="sh ops" x="208" y="552" width="188" height="150" rx="8"/><text class="ti2" x="220" y="578">Personal data</text><text class="ti2" x="220" y="596">vault</text><text class="su" x="220" y="622">Holds the files</text><text class="su" x="220" y="640">Memory keeps</text><text class="su" x="220" y="658">references only</text><text class="tg ops" x="220" y="688">SEPARATE PLANE</text></g>
+            </svg></div>
+            <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 340" role="group" aria-label="Isolation boundary, wide layout. On the left, the shared agent plane, with no read path across a red isolation boundary. In the middle, one dedicated container: private memory, running; search in shadow; voice matching, held back. Below it, in-lab inference runs outside the container. On the right, my assistant through a gated bridge, and the personal data vault, a separate plane the memory refers to. Select a block to read about it."><defs><marker id="cwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+              <g class="hit" data-k="shared" aria-label="Shared agent plane, no read path"><rect class="sh box" x="4" y="40" width="188" height="104" rx="8"/><text class="ti" x="16" y="70">Shared agent</text><text class="ti" x="16" y="90">plane</text><text class="su" x="16" y="112">Agents, index, event bus</text><text class="tg bad" x="16" y="132">NO READ PATH</text></g>
+              <path class="no" d="M192 92 L228 92"/><line class="wall" x1="212" y1="24" x2="212" y2="330"/><text class="lb r" x="16" y="178">ISOLATION</text><text class="lb r" x="16" y="194">BOUNDARY</text>
+              <rect class="zone" x="232" y="24" width="488" height="232" rx="10"/><text class="lb k" x="248" y="46">ONE DEDICATED CONTAINER</text>
+              <g class="hit" data-k="memory" aria-label="Private memory, running"><rect class="sh run" x="248" y="56" width="456" height="92" rx="8"/><text class="ti" x="264" y="84">Private memory</text><text class="su" x="264" y="108">Own Postgres + pgvector database</text><text class="su" x="264" y="128">Only my notes and consented recordings</text><text class="tg run" x="690" y="84" text-anchor="end">RUNNING</text></g>
+              <g class="hit" data-k="search" aria-label="Search, in shadow"><rect class="sh shd" x="248" y="160" width="220" height="84" rx="8"/><text class="ti2" x="262" y="186">Search in shadow</text><text class="su" x="262" y="206">Inspectable;</text><text class="su" x="262" y="222">authorises no caller</text><text class="tg shd" x="454" y="186" text-anchor="end">SHADOW</text></g>
+              <g class="hit" data-k="consent" aria-label="Voice matching and consent, held back"><rect class="sh shd" x="484" y="160" width="220" height="84" rx="8"/><text class="ti2" x="498" y="186">Voice matching</text><text class="su" x="498" y="206">Separate consent for</text><text class="su" x="498" y="222">enrolment and attribution</text><text class="tg shd" x="690" y="186" text-anchor="end">HELD BACK</text></g>
+              <path class="lnd" d="M476 270 L476 260" marker-end="url(#cwa)"/>
+              <g class="hit" data-k="inference" aria-label="In-lab inference, outside the container"><rect class="sh box" x="248" y="272" width="456" height="58" rx="8"/><text class="ti2" x="262" y="297">In-lab inference</text><text class="su" x="262" y="318">Transcription and diarization run outside the container</text><text class="tg gat" x="690" y="297" text-anchor="end">COMPUTE OUTSIDE</text></g>
+              <path class="lnd" d="M744 92 L712 92" marker-end="url(#cwa)"/>
+              <g class="hit" data-k="bridge" aria-label="My assistant via a bridge, gated"><rect class="sh gat" x="744" y="40" width="252" height="104" rx="8"/><text class="ti2" x="758" y="66">My assistant, via a bridge</text><text class="su" x="758" y="88">Cutover not claimed</text><text class="su" x="758" y="106">Deposits denied by default</text><text class="tg gat" x="758" y="130">GATED</text></g>
+              <path class="lnd" d="M712 128 C728 128 728 228 740 228" marker-end="url(#cwa)"/>
+              <g class="hit" data-k="vault" aria-label="Personal data vault, a separate plane"><rect class="sh ops" x="744" y="176" width="252" height="104" rx="8"/><text class="ti2" x="758" y="202">Personal data vault</text><text class="su" x="758" y="224">Holds the files</text><text class="su" x="758" y="242">Memory keeps references only</text><text class="tg ops" x="758" y="266">SEPARATE PLANE</text></g>
+            </svg></div>
+          </div>
+          <p class="legend"><span><i style="--c:var(--t-t);--b:var(--t-b)"></i>Running</span><span><i style="--c:var(--a-t);--b:var(--a-b)"></i>Shadow or held back</span><span><i class="dash" style="--c:var(--muted)"></i>Gated</span><span><i style="--c:var(--r-t);--b:var(--r-b)"></i>Isolation boundary</span></p>
         </div>
-        <ol class="read">
-          <li><b>Deny-by-default egress.</b><span>The container refuses outbound connections except to the destinations its work needs. A packet filter answers one question: can this connection be made? It has no opinion about what goes into a message to an allowed destination, which is why the shape of each message still matters.</span></li>
-          <li><b>Events stay inside.</b><span>Elsewhere in the lab I publish events and like being able to replay them. Here a filename alone could reveal who met whom, so job events stay inside the boundary. Only an opaque health signal leaves.</span></li>
-          <li><b>Suggestions, not writes.</b><span>A voice match is a suggestion for a person, and a proposed addition to the graph goes through review. Losing an answer today is cheaper than finding and undoing my own wrong guess tomorrow.</span></li>
-          <li><b>Compute is not storage.</b><span>Speech transcription and speaker diarization call inference services elsewhere in the lab. What stays on the container is the storage: the database, the audio, the embeddings and the pinned evidence.</span></li>
-        </ol>
+        <div class="panels" aria-live="polite">
+          <p class="hint" hidden>Select a block, or step through all seven.</p>
+          <div class="tour" hidden><button type="button" class="tprev">Back</button><span class="tstep"></span><button type="button" class="tnext p">Next</button></div>
+          <section class="pn" data-for="memory" data-default><span class="badge run">Running</span><h3>Private memory</h3><p>One dedicated container with its own Postgres and pgvector: a relationship graph with sources, consented recordings and a catalog of my documents, off the shared platform database.</p><dl><dt>Where it ends</dt><dd class="edge">Per the deploy records, not re-tested. A container, not separate hardware.</dd></dl></section>
+          <section class="pn" data-for="shared"><span class="badge open">No read path</span><h3>Shared agent plane</h3><p>Agents read rules, knowledge and events here. The memory repository is never added to the shared knowledge index, and the deployment configuration refuses to render a shared indexer configuration that points at the private memory store.</p><dl><dt>Where it ends</dt><dd class="edge">That refusal is a deployment-time guard. Leaving something out is an easy step to forget on the day you repair an incomplete index.</dd></dl></section>
+          <section class="pn" data-for="search"><span class="badge shadow">Shadow</span><h3>Search in shadow</h3><p>I can inspect what search would return.</p><dl><dt>Where it ends</dt><dd class="edge">That observation authorises no caller.</dd></dl></section>
+          <section class="pn" data-for="consent"><span class="badge shadow">Held back</span><h3>Voice matching and consent</h3><p>Voice enrolment and speaker attribution each require separate, explicit consent from the speaker. Voice embeddings are stored only on the memory plane, never in git, and serve my personal recall only.</p><dl><dt>Where it ends</dt><dd class="edge">A match is a suggestion for me to listen to. Accuracy at scale is not validated, so every match goes to a person.</dd></dl></section>
+          <section class="pn" data-for="inference"><span class="badge gated">Compute outside</span><h3>In-lab inference</h3><p>Speech transcription and speaker diarization call inference services elsewhere in the lab. What stays on the container is the storage: the database, the audio, the embeddings and the pinned evidence.</p><dl><dt>Where it ends</dt><dd class="edge">Storage is confined; not every compute step is.</dd></dl></section>
+          <section class="pn" data-for="bridge"><span class="badge gated">Gated</span><h3>My assistant, via a bridge</h3><p>Narrow search through an authenticated bridge. Knowing that the collection exists grants no access: it takes an allowlisted workspace, a bound project and a credential scoped to that collection. Deposits are a separate decision, denied by default.</p><dl><dt>Where it ends</dt><dd class="edge">Gated on the access records and a tested way to turn it off. I make no claim that this cutover is complete.</dd></dl></section>
+          <section class="pn" data-for="vault"><span class="badge rule">Separate plane</span><h3>Personal data vault</h3><p>The vault holds bytes; the memory plane holds meaning. Mail and documents stay where they live. The memory catalogs them and keeps an immutable copy only of evidence the graph actually cites.</p><a href="personal-data.html">Deep dive: the personal data vault &rarr;</a></section>
+        </div>
       </div>
     </section>
 
-    <section class="sec" id="status">
-      <div class="eyebrow">Honest labels</div>
-      <h2>What runs, what runs in shadow, what waits</h2>
+    <section class="sec tight" id="status" aria-labelledby="st-h"><div class="eyebrow">Honest labels</div><h2 id="st-h">What runs, what runs in shadow, what waits</h2>
       <div class="board">
-        <div class="bcol" style="--c:var(--t-t)"><h3>Running</h3><p>per the deploy records</p><ul>
-          <li><b>A confined host</b> with its own Postgres and pgvector, off the shared database.</li>
-          <li><b>A deny-by-default outbound filter</b> that lists the destinations the work needs.</li>
-          <li><b>Job events inside the boundary</b>, with only an opaque health signal leaving.</li>
-          <li><b>cervello-lint</b> checking proposed changes to the memory repository.</li>
-        </ul></div>
-        <div class="bcol" style="--c:var(--act)"><h3>In shadow or held back</h3><p>observable, authorising nothing</p><ul>
-          <li><b>Search in shadow</b>: I can inspect what it would return. That observation authorises no caller.</li>
-          <li><b>Voice matching</b>: separate, explicit consent from the speaker for enrolment and for attribution, and every match goes to a person.</li>
-          <li><b>Graph additions</b> go through review before they land.</li>
-        </ul></div>
-        <div class="bcol" style="--c:var(--a-t)"><h3>Gated or designed</h3><p>not running, or not claimed</p><ul>
-          <li><b>Opening the bridge to my assistant</b>, gated on the access records and a tested way to turn it off. I make no claim that this cutover is complete.</li>
-          <li><b>Deposits</b> through the bridge: a separate decision, denied by default.</li>
-          <li><b>Two append-only records per access</b>: one for what was asked, one for what happened. Designed; reconciliation in live use is unproven.</li>
-          <li><b>Maintenance workspace</b>: off by default, with read-only identities for mail and files.</li>
-          <li><b>Batch voice attribution and full catalog coverage</b>: not proven.</li>
-        </ul></div>
+        <div class="bcol" style="--c:var(--t-t)"><h3>Running</h3><p>per the deploy records</p><ul><li>Own Postgres and pgvector</li><li>Deny-by-default egress</li><li>Events inside; health signal out</li><li>cervello-lint in CI</li></ul></div>
+        <div class="bcol" style="--c:var(--a-t)"><h3>In shadow or held back</h3><p>observable, authorising nothing</p><ul><li>Search: authorises no caller</li><li>Voice matching: every match to a person</li><li>Graph additions: reviewed first</li></ul></div>
+        <div class="bcol" style="--c:var(--muted)"><h3>Gated or designed</h3><p>not running, or not claimed</p><ul><li>Assistant bridge: cutover not claimed</li><li>Deposits: denied by default</li><li>Access records: designed, unproven live</li><li>Maintenance workspace: off by default</li><li>Batch attribution, full catalog: unproven</li></ul></div>
       </div>
-      <p class="small">To claim that the whole boundary holds today, I would need fresh tests of the allowed and denied paths. This page does not make that claim.</p>
+      <ul class="takeaways" aria-label="Consent"><li><b>Consent 1</b>the speaker, for voice enrolment</li><li><b>Consent 2</b>separate, for speaker attribution</li></ul>
     </section>
 
-    <section class="sec" id="lint">
-      <div class="eyebrow">The lint check</div>
-      <h2>cervello-lint: useful, mechanical refusals</h2>
-      <p class="lead">I gave the check the rather ambitious name "no fabrication". What it can actually do is narrower, and worth stating exactly.</p>
-      <div class="ba">
-        <div class="bacol"><span class="tag">What it can refuse</span><h3>Rules it enforces in CI</h3><ul><li>A timeline entry with no source.</li><li>A reference that leads nowhere.</li><li>A raw mail body in the notes.</li><li>A binary file in the notes.</li></ul></div>
-        <div class="bacol"><span class="tag">What it cannot see</span><h3>A sourced mistake</h3><ul><li>If the recording exists and the reference points to the right minute, the check passes a sentence that attributes a promise to the wrong person.</li><li>That is why attribution stays a suggestion, and additions to the graph go through review.</li></ul></div>
+    <section class="sec tight" id="lint" aria-labelledby="li-h"><div class="eyebrow">The lint check</div><h2 id="li-h">cervello-lint: useful, mechanical refusals</h2>
+      <div class="vs">
+        <div style="--c:var(--t-t)"><h3>Refuses in CI</h3><ul><li>A timeline entry with no source</li><li>A reference that leads nowhere</li><li>Raw mail or binaries in the notes</li></ul></div>
+        <div style="--c:var(--a-t)"><h3>Cannot see: a sourced mistake</h3><ul><li>Right recording, right minute, promise credited to the wrong person: it passes.</li><li>So attribution stays a suggestion; graph additions are reviewed.</li></ul></div>
+      </div>
+      <p class="status">The <a href="personal-data.html">vault</a> holds bytes; Cervello holds meaning. Never coupled.</p>
+    </section>
+
+    <section class="sec tight" id="limits" aria-labelledby="lm-h"><div class="limits tight"><h3 id="lm-h">What this page does not show</h3><ul><li>Labels from records read on 20 December 2026; the live container was not re-tested.</li><li>One operator, one container, not separate hardware.</li><li>Index exclusion rests on a deployment-time guard.</li><li>Shadow authorises nothing; assistant cutover is not claimed.</li><li>Storage is confined; not every compute step is.</li><li>No fresh test of the allowed and denied paths.</li></ul></div></section>
+
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Rules and detail</h2>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+      <div class="drawers">
+        <details class="drawer" id="why"><summary>Why a separate plane, and the way in <small>4</small></summary><div class="dbody"><p>Even the question of whether I hold a document about someone can be personal. Protecting that with a filter on shared search would mean remembering the filter in every tool that touches the index, the work queue or the logs. I chose to leave the whole class of questions out.</p><ul><li><strong>Kept off the shared database.</strong> The memory plane has its own container and its own Postgres with pgvector, so its tables and vectors never sit in the shared platform database. The host is a container: I make no claim to separate hardware, or to protection from the person who administers it.</li><li><strong>Left out of the shared index.</strong> The memory repository is never added to the shared knowledge index, and the deployment configuration refuses to render a shared indexer configuration that points at the private memory store. Leaving something out is an easy step to forget on the day you are repairing an incomplete index.</li><li><strong>Reference by default, pin on cite.</strong> Mail and documents stay where they live. The memory plane catalogs and queries them, and keeps an immutable copy only of evidence that the graph actually cites.</li><li><strong>Discovery confers nothing.</strong> Knowing that the collection exists grants no access. Reaching it takes an allowlisted workspace, a bound project and a credential scoped to that collection. Depositing material is a separate decision, denied by default.</li></ul><p>Opening the bridge to my assistant is gated on the access records and a tested way to turn it off. Two append-only records per access are designed: one for what was asked, one for what happened. Reconciliation in live use is unproven.</p></div></details>
+        <details class="drawer" id="messages"><summary>Message boundaries <small>4</small></summary><div class="dbody"><ul><li><strong>Deny-by-default egress.</strong> The container refuses outbound connections except to the destinations its work needs. A packet filter answers one question: can this connection be made? It has no opinion about what goes into a message to an allowed destination, which is why the shape of each message still matters.</li><li><strong>Events stay inside.</strong> Elsewhere in the lab I publish events and like being able to replay them. Here a filename alone could reveal who met whom, so job events stay inside the boundary. Only an opaque health signal leaves.</li><li><strong>Suggestions, not writes.</strong> A voice match is a suggestion for a person, and a proposed addition to the graph goes through review. Losing an answer today is cheaper than finding and undoing my own wrong guess tomorrow.</li><li><strong>Compute is not storage.</strong> Speech transcription and speaker diarization call inference services elsewhere in the lab. What stays on the container is the storage: the database, the audio, the embeddings and the pinned evidence.</li></ul></div></details>
+        <details class="drawer" id="consent"><summary>Consent and biometrics <small>4</small></summary><div class="dbody"><h3>What goes in: personal and consented material</h3><ul><li>My own notes, and recordings of conversations whose participants consented to the recording.</li><li>Inputs come only from the folders and labels I set as the boundary.</li></ul><h3>Voice matching: local, explicit, assistive</h3><ul><li>Voice enrolment and speaker attribution each require separate, explicit consent from the speaker. Voice embeddings are stored only on the memory plane, never in git, and serve my personal recall only.</li><li>A match is a suggestion for me to listen to. If I cannot tell, the passage stays and the speaker stays open.</li></ul><p>Voice matching is assistive. Its accuracy at scale has not been validated, which is why every match still goes to a person.</p></div></details>
+        <details class="drawer" id="lint-rules"><summary>The lint check, exactly <small>5</small></summary><div class="dbody"><p>I gave the check the rather ambitious name "no fabrication". What it can actually do is narrower, and worth stating exactly.</p><h3>Rules it enforces in CI</h3><ul><li>A timeline entry with no source.</li><li>A reference that leads nowhere.</li><li>A raw mail body in the notes.</li><li>A binary file in the notes.</li></ul><h3>What it cannot see: a sourced mistake</h3><ul><li>If the recording exists and the reference points to the right minute, the check passes a sentence that attributes a promise to the wrong person.</li><li>That is why attribution stays a suggestion, and additions to the graph go through review.</li></ul></div></details>
+        <details class="drawer" id="vault-boundary"><summary><span id="boundary" aria-hidden="true"></span>The boundary with the vault <small>2</small></summary><div class="dbody"><p>The <a href="personal-data.html">personal data vault</a> keeps photos and documents as files. Cervello keeps notes about them. The two are layered and never coupled.</p><h3>Rule 1: the memory never becomes the vault</h3><ul><li>It refers to files by scheme and path, and copies only evidence it cites.</li><li>If I move a document, I repair the reference in the catalog. If the files move to another store, the memory needs a new adapter and a re-map, not a redesign.</li></ul><h3>Rule 2: the vault never grows notes</h3><ul><li>The vault stores files, versions and the trash. Relationships, attributions and timelines live in the memory plane.</li><li>If I change my mind about who made a promise, I amend a line in the graph and leave the source alone.</li></ul></div></details>
+        <details class="drawer" id="provenance"><summary>Provenance <small>2</small></summary><div class="dbody"><p>By Stefano Ursino. Written from the design scope, the container record, and the deploy and decision records kept between July and September 2026, at the evidence standard of the essay <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/21-the-private-memory-plane.md">The Private Memory Plane</a>.</p><p>The status labels follow those records, read on 20 December 2026; I did not test the live system again for this page. AI agents helped draft it.</p></div></details>
       </div>
     </section>
 
-    <section class="sec" id="boundary">
-      <div class="eyebrow">The boundary with the vault</div>
-      <h2>The vault holds bytes. The memory plane holds meaning.</h2>
-      <p class="lead">The <a href="personal-data.html">personal data vault</a> keeps photos and documents as files. Cervello keeps notes about them. The two are layered and never coupled.</p>
-      <div class="ba">
-        <div class="bacol"><span class="tag">Rule 1</span><h3>The memory never becomes the vault</h3><ul><li>It refers to files by scheme and path, and copies only evidence it cites.</li><li>If I move a document, I repair the reference in the catalog. If the files move to another store, the memory needs a new adapter and a re-map, not a redesign.</li></ul></div>
-        <div class="bacol"><span class="tag">Rule 2</span><h3>The vault never grows notes</h3><ul><li>The vault stores files, versions and the trash. Relationships, attributions and timelines live in the memory plane.</li><li>If I change my mind about who made a promise, I amend a line in the graph and leave the source alone.</li></ul></div>
-      </div>
-    </section>
-
-    <section class="sec" id="limits">
-      <div class="eyebrow">Limits</div>
-      <h2>What this page does not show</h2>
-      <div class="limits">
-        <h3>Scope and open gaps</h3>
-        <ul>
-          <li>One operator and one container, at home scale. The container is not separate hardware.</li>
-          <li>Labels come from the design, deploy and decision records, read on 20 December 2026. I did not test the live container again for this page.</li>
-          <li>Transcription and diarization run on in-lab inference services outside the container. Storage is confined; not every compute step is.</li>
-          <li>Voice matching is assistive. Its accuracy at scale has not been validated, which is why every match still goes to a person.</li>
-          <li>Live access by my assistant is not claimed. Shadow observations are not the same as an authorised caller.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" id="related">
-      <div class="eyebrow">Last stop</div>
-      <h2>The essay that argues it</h2>
-      <div class="last">
-        <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/21-the-private-memory-plane.md"><span>The Private Memory Plane</span><i>Essay 21</i></a>
-        <a href="personal-data.html"><span>The personal data vault: photos and documents</span><i>Next</i></a>
-        <a href="knowledge.html"><span>The knowledge service: one service, many domains</span><i>Deep dive</i></a>
-        <a href="data-platform.html"><span>The data platform (a design study, not this plane)</span><i>Design study</i></a>
-      </div>
+    <section class="sec tight" id="related" aria-labelledby="es-h"><div class="eyebrow">Last stop</div><h2 id="es-h">The essay that argues it</h2>
+      <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/21-the-private-memory-plane.md"><span>The Private Memory Plane</span><i>Essay 21</i></a><a href="personal-data.html"><span>The personal data vault</span><i>Next</i></a><a href="knowledge.html"><span>The knowledge service</span><i>Deep dive</i></a><a href="data-platform.html"><span>The data platform, not this plane</span><i>Design study</i></a></div>
     </section>
 
     <nav class="pager" aria-label="More"><a href="./">&larr; Overview</a><a href="personal-data.html">Next: Personal data &rarr;</a></nav>

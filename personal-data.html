@@ -235,250 +235,96 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 .tbl.plain td:first-child { width: auto; }
 code { font-family: var(--font-mono); font-size: 0.88em; }
 .dg .zone.i { stroke: var(--i-t); }
+/* personal-data: journey stage */
+.journeys { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.journeys button.hit { width: auto; font-weight: 600; background: var(--paper); }
+.journeys button.hit.on { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; }
+.dg .sl { font: 500 11px var(--font-mono); fill: var(--muted); }
+.dg .jp { stroke: var(--muted); stroke-width: 1.5; fill: none; opacity: 0.7; }
+.dg .jp.lit { stroke: var(--act); stroke-width: 3; opacity: 1; }
+.dg g.lit > .sh { stroke: var(--act); stroke-width: 3; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.deephero h1 code { font-size: 0.92em; }
+@media (min-width: 960px) { .stage#vault { grid-template-columns: minmax(0, 1fr); } .stage#vault > .panels { position: static; max-width: 760px; } }
 </style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
 </head>
 <body>
 <div class="wrap deep">
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
-    <section class="deephero">
-      <a class="crumb" href="./">&larr; Overview</a>
-      <div class="eyebrow" style="margin-top:14px">Personal data vault: live since August 2026</div>
-      <h1>Photos and documents I can restore with cp</h1>
-      <p class="sub">A sync failure in my old file tool deleted files. Rebuilding my photo and document storage taught me that the deciding feature of a file platform is not its sync engine. What decides is whether a plain copy of the disk is still a readable archive, and whether an agent can read the corpus without a special integration.</p>
-      <p class="by">By Stefano Ursino. Written from the personal-data scope and the documents architecture record, both measured on my own servers between August and September 2026, at the evidence standard of the essay <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/22-personal-data-vault.md">The Personal Data Vault</a>. AI agents helped draft it.</p>
-    </section>
+    <section class="deephero man2"><a class="crumb" href="./">&larr; Overview</a><div class="eyebrow" style="margin-top:14px">Personal data vault &middot; live since August 2026</div><h1>Can I recover a document with <code>cp</code>?</h1><p class="sub">Yes. After a sync failure deleted my files, I rebuilt the vault so every document stays a plain file on disk. Snapshots hold history, and ingestion never overwrites an original.</p><p class="provline">Measured on my own servers, August to September 2026. AI-assisted. <a href="#provenance">Provenance</a></p></section>
 
-    <section class="sec" id="start">
-      <div class="eyebrow">How it started</div>
-      <h2>Protect first, then deploy, then migrate</h2>
-      <p class="lead">In August 2025 the previous file tool's sync deleted files on two occasions. A year later I found them, still sitting in that tool's own trash. The order of the work became the rule: nothing new is deployed until what exists is protected.</p>
-      <ol class="steps">
-        <li><b>Protect</b><span>A storage snapshot, a full database dump including the trash tables, and the old service stopped so its trash-purge job could not run. Rescue copies were verified by a dry-run recheck that found zero differences.</span></li>
-        <li><b>Deploy</b><span>The photo service and the first document candidate went live with single sign-on, a reboot resilience test and their data in the cold-tier backup set.</span></li>
-        <li><b>Migrate</b><span>Recovered files merged back, and the document tree was reorganised into one taxonomy under a protective snapshot.</span></li>
-        <li><b>Decommission</b><span>The losing tools were retired only after checking that they held nothing unique, with a full backup taken before each was destroyed.</span></li>
-      </ol>
-    </section>
-
-    <section class="sec" id="architecture">
-      <div class="eyebrow">The drawing</div>
-      <h2>Files on disk, notifications on the bus, meaning elsewhere</h2>
-      <div class="archwrap">
-        <div class="diagram">
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 990" role="img" aria-label="Vertical architecture diagram. Phones and desktops sync into the personal data vault: phone photo uploads in Immich, with an archive library still future work, documents in OpenCloud, plain ZFS datasets replicated to a cold tier. Below, a read-only watcher notices document changes and publishes notifications on the event bus. documents-ingest re-reads the changed folders over WebDAV and feeds the documents index in the knowledge service, which my assistant searches. Cervello, the memory plane, refers to vault files without copying them, except evidence it cites, which it pins."><defs><marker id="pdat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--act)"/></marker><marker id="pdkt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--t-t)"/></marker><marker id="pdit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--i-t)"/></marker></defs>
-<text class="lb" x="4" y="10">CLIENTS</text>
-<rect class="shr" x="4" y="16" width="352" height="56" rx="8"/>
-<text class="ti2" x="16" y="38">Phones and desktops</text>
-<text class="su" x="16" y="58">Sync clients and the web, SSO sign-in.</text>
-<path class="ar" d="M180 72 L180 92" marker-end="url(#pdat)"/>
-<rect class="zone i" x="4" y="96" width="352" height="330" rx="10"/>
-<text class="ti i" x="16" y="120">Personal data vault</text>
-<rect class="liv" x="16" y="134" width="328" height="58" rx="6"/>
-<text class="ti2 k" x="28" y="156">Photos: Immich</text>
-<text class="su" x="28" y="176">Phone uploads today; archive library: future.</text>
-<rect class="liv" x="16" y="204" width="328" height="92" rx="6"/>
-<text class="ti2 k" x="28" y="226">Documents: OpenCloud</text>
-<text class="su" x="28" y="246">posix driver: real filenames on disk.</text>
-<text class="su" x="28" y="264">Content changes via WebDAV, versioned;</text>
-<text class="su" x="28" y="282">deletes to trash; stale writes refused.</text>
-<rect class="shr" x="16" y="308" width="328" height="106" rx="6"/>
-<text class="ti2" x="28" y="330">ZFS datasets</text>
-<text class="su" x="28" y="350">Plain files: restore one with cp.</text>
-<text class="su" x="28" y="368">Snapshots replicate to a cold HDD</text>
-<text class="su" x="28" y="386">tier, plus a plain rsync copy.</text>
-<path class="ar" d="M180 426 L180 446" marker-end="url(#pdat)"/>
-<rect class="liv" x="4" y="450" width="352" height="58" rx="8"/>
-<text class="ti2 k" x="16" y="472">documents-watcher</text>
-<text class="su" x="16" y="492">inotify, read-only; notifies, never data.</text>
-<path class="ar" d="M180 508 L180 524" marker-end="url(#pdat)"/>
-<rect class="shr" x="4" y="528" width="352" height="48" rx="8"/>
-<text class="ti2" x="16" y="550">Event bus</text>
-<text class="su" x="16" y="568">change notifications only</text>
-<path class="ar" d="M180 576 L180 592" marker-end="url(#pdat)"/>
-<rect class="liv" x="4" y="596" width="352" height="110" rx="8"/>
-<text class="ti2 k" x="16" y="618">documents-ingest</text>
-<text class="su" x="16" y="638">Re-reads changed folders over WebDAV.</text>
-<text class="su" x="16" y="656">Text layer, or a vision model for scans.</text>
-<text class="su" x="16" y="674">Content-keyed. Its one write: a new file</text>
-<text class="su" x="16" y="692">beside the original, never an overwrite.</text>
-<path class="ar" d="M180 706 L180 722" marker-end="url(#pdat)"/>
-<rect class="liv" x="4" y="726" width="352" height="58" rx="8"/>
-<text class="ti2 k" x="16" y="748">Documents index</text>
-<text class="su" x="16" y="768">Knowledge service domain: search, context.</text>
-<path class="ar" d="M180 784 L180 800" marker-end="url(#pdat)"/>
-<rect class="acc" x="4" y="804" width="352" height="74" rx="8"/>
-<text class="ti2 c" x="16" y="826">My assistant</text>
-<text class="su" x="16" y="846">Searches the index. Its file tools never</text>
-<text class="su" x="16" y="864">overwrite unless told.</text>
-<rect class="zone" x="4" y="900" width="352" height="80" rx="8"/>
-<text class="ti2 k" x="16" y="922">Cervello (memory plane)</text>
-<text class="su" x="16" y="942">Keeps notes. Refers to vault files and</text>
-<text class="su" x="16" y="960">pins only the evidence it cites.</text>
-</svg></div>
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 428" role="img" aria-label="Wide architecture diagram. Phones and desktops sync into the personal data vault, which holds phone photo uploads in Immich, with an archive library still future work, and documents in OpenCloud on plain ZFS datasets, replicated to a cold tier. A read-only watcher notices document changes and publishes notifications on the event bus. documents-ingest re-reads the changed folders over WebDAV, extracts text and feeds the documents index in the knowledge service. My assistant searches that index and has file tools that never overwrite unless told. Cervello, the memory plane, refers to vault files without copying them, except evidence it cites, which it pins."><defs><marker id="pda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--act)"/></marker><marker id="pdk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--t-t)"/></marker><marker id="pdi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--i-t)"/></marker></defs>
-<text class="lb" x="4" y="22">CLIENTS</text>
-<rect class="shr" x="4" y="30" width="200" height="80" rx="8"/>
-<text class="ti2" x="16" y="54">Phones and desktops</text>
-<text class="su" x="16" y="74">Sync clients and the web,</text>
-<text class="su" x="16" y="90">SSO sign-in.</text>
-<path class="ar" d="M204 80 L242 100" marker-end="url(#pda)"/>
-<path class="ar" d="M204 96 L242 196" marker-end="url(#pda)"/>
-<rect class="zone i" x="232" y="30" width="260" height="380" rx="10"/>
-<text class="ti i" x="246" y="54">Personal data vault</text>
-<rect class="liv" x="246" y="68" width="232" height="82" rx="6"/>
-<text class="ti2 k" x="258" y="90">Photos: Immich</text>
-<text class="su" x="258" y="110">Phone uploads today. A read-only</text>
-<text class="su" x="258" y="126">archive library is future work.</text>
-<rect class="liv" x="246" y="162" width="232" height="112" rx="6"/>
-<text class="ti2 k" x="258" y="184">Documents: OpenCloud</text>
-<text class="su" x="258" y="204">posix driver: real names on disk.</text>
-<text class="su" x="258" y="222">Content changes via WebDAV</text>
-<text class="su" x="258" y="240">are versioned; deletes go to</text>
-<text class="su" x="258" y="258">trash; stale writes get 412.</text>
-<rect class="shr" x="246" y="286" width="232" height="110" rx="6"/>
-<text class="ti2" x="258" y="308">ZFS datasets</text>
-<text class="su" x="258" y="328">Plain files: restore one</text>
-<text class="su" x="258" y="344">document with cp.</text>
-<path class="ar k" d="M478 350 L516 350" marker-end="url(#pdk)"/>
-<rect class="shr" x="520" y="320" width="220" height="76" rx="8"/>
-<text class="ti2" x="532" y="342">Cold tier</text>
-<text class="su" x="532" y="362">Snapshot replication to HDD</text>
-<text class="su" x="532" y="378">plus a plain rsync copy.</text>
-<text class="lb k" x="500" y="92">REFERENCES, NOT COPIES</text>
-<path class="ar k d" d="M774 104 L496 104" marker-end="url(#pdk)"/>
-<path class="ar" d="M478 200 L516 200" marker-end="url(#pda)"/>
-<rect class="liv" x="520" y="162" width="220" height="74" rx="8"/>
-<text class="ti2 k" x="532" y="184">documents-watcher</text>
-<text class="su" x="532" y="204">inotify on the space,</text>
-<text class="su" x="532" y="220">read-only, notifies only.</text>
-<path class="ar" d="M630 236 L630 248" marker-end="url(#pda)"/>
-<rect class="shr" x="520" y="252" width="220" height="52" rx="8"/>
-<text class="ti2" x="532" y="274">Event bus</text>
-<text class="su" x="532" y="292">notifications, never the data</text>
-<path class="ar" d="M740 278 L772 278" marker-end="url(#pda)"/>
-<rect class="zone" x="776" y="30" width="220" height="104" rx="8"/>
-<text class="ti2 k" x="788" y="54">Cervello (memory)</text>
-<text class="su" x="788" y="74">Keeps notes. Refers to vault</text>
-<text class="su" x="788" y="90">files; pins only evidence</text>
-<text class="su" x="788" y="106">it cites.</text>
-<rect class="liv" x="776" y="148" width="220" height="146" rx="8"/>
-<text class="ti2 k" x="788" y="170">documents-ingest</text>
-<text class="su" x="788" y="190">Re-reads changed folders</text>
-<text class="su" x="788" y="206">over WebDAV. Text layer, or</text>
-<text class="su" x="788" y="222">a vision model for scans.</text>
-<text class="su" x="788" y="238">Content-keyed. One write: a</text>
-<text class="su" x="788" y="254">new file beside the original,</text>
-<text class="su" x="788" y="270">never an overwrite.</text>
-<path class="ar" d="M886 294 L886 306" marker-end="url(#pda)"/>
-<rect class="liv" x="776" y="310" width="220" height="86" rx="8"/>
-<text class="ti2 k" x="788" y="332">Documents index</text>
-<text class="su" x="788" y="352">A knowledge service domain:</text>
-<text class="su" x="788" y="368">search, sections, context.</text>
-<rect class="acc" x="4" y="290" width="200" height="104" rx="8"/>
-<text class="ti2 c" x="16" y="312">My assistant</text>
-<text class="su" x="16" y="332">Searches the documents</text>
-<text class="su" x="16" y="348">index. File tools never</text>
-<text class="su" x="16" y="364">overwrite unless told.</text>
-<path class="ar d" d="M204 320 L242 262" marker-end="url(#pda)"/>
-<path class="ar" d="M886 396 L886 418 L104 418 L104 400" marker-end="url(#pda)"/>
-<text class="su" x="520" y="412">search through the chat bridge</text>
-</svg></div>
-          <div class="legend" aria-hidden="true"><span><i style="--c:var(--i-t)"></i>Vault</span><span><i style="--c:var(--t-t);--b:var(--t-b)"></i>Live service</span><span><i style="--c:var(--act);--b:var(--act-tint)"></i>Access</span><span><i style="--c:var(--line);--b:var(--g-b)"></i>Storage and plumbing</span></div>
+    <section class="sec tight" id="architecture" aria-labelledby="ar-h"><div class="eyebrow">The vault</div><h2 id="ar-h">Three journeys through plain files</h2>
+      <div class="stage" id="vault" data-order="recover edit index clients docs zfs photos archive cold watcher ingest search assistant">
+        <div class="visual">
+          <div class="journeys" role="group" aria-label="Journeys"><button type="button" class="hit" data-k="recover">Recover a file</button><button type="button" class="hit" data-k="edit">Edit offline</button><button type="button" class="hit" data-k="index">Index a document</button></div>
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 620" role="group" aria-label="Vault diagram. Phones and desktops sync into the vault: documents in OpenCloud and photos in Immich, on plain ZFS datasets replicated to a cold tier. The photo archive library is future work. Below, a read-only watcher notifies documents-ingest, which feeds the documents index my assistant searches. Select a journey or a block."><defs><marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs><g class="hit" data-k="clients" data-also="edit" aria-label="Phones and desktops"><rect class="sh box" x="100" y="4" width="200" height="64" rx="8"/><text class="tg run" x="110" y="21">LIVE</text><text class="ti2" x="110" y="41">Phones and desktops</text><text class="su" x="110" y="59">Sync clients, web, SSO</text></g><rect class="zone i" x="4" y="92" width="392" height="200" rx="10"/><text class="lb" x="16" y="110">PERSONAL DATA VAULT</text><g class="hit" data-k="docs" data-also="edit index recover" aria-label="Documents: OpenCloud"><rect class="sh run" x="12" y="118" width="184" height="80" rx="8"/><text class="tg run" x="22" y="135">LIVE</text><text class="ti2" x="22" y="155">Documents: OpenCloud</text><text class="su" x="22" y="173">Real names on disk</text></g><g class="hit" data-k="zfs" data-also="recover" aria-label="ZFS datasets"><rect class="sh run" x="204" y="118" width="184" height="80" rx="8"/><text class="tg run" x="214" y="135">LIVE</text><text class="ti2" x="214" y="155">ZFS datasets</text><text class="su" x="214" y="173">Restore one file with cp</text></g><g class="hit" data-k="photos" aria-label="Photos: Immich"><rect class="sh run" x="12" y="206" width="184" height="80" rx="8"/><text class="tg run" x="22" y="223">LIVE</text><text class="ti2" x="22" y="243">Photos: Immich</text><text class="su" x="22" y="261">Phone uploads today</text></g><g class="hit" data-k="archive" aria-label="Photo archive"><rect class="sh gat" x="204" y="206" width="184" height="80" rx="8"/><text class="tg gat" x="214" y="223">FUTURE WORK</text><text class="ti2" x="214" y="243">Photo archive</text><text class="su" x="214" y="261">Not mounted yet</text></g><g class="hit" data-k="cold" data-also="recover" aria-label="Cold tier"><rect class="sh run" x="204" y="306" width="184" height="80" rx="8"/><text class="tg run" x="214" y="323">LIVE</text><text class="ti2" x="214" y="343">Cold tier</text><text class="su" x="214" y="361">Snapshots plus a plain copy</text></g><g class="hit" data-k="watcher" data-also="index" aria-label="Watcher"><rect class="sh box" x="12" y="410" width="184" height="80" rx="8"/><text class="tg run" x="22" y="427">LIVE</text><text class="ti2" x="22" y="447">Watcher</text><text class="su" x="22" y="465">Read-only, notifies only</text></g><g class="hit" data-k="ingest" data-also="index" aria-label="documents-ingest"><rect class="sh box" x="204" y="410" width="184" height="80" rx="8"/><text class="tg run" x="214" y="427">LIVE</text><text class="ti2" x="214" y="447">documents-ingest</text><text class="su" x="214" y="465">Writes beside, never over</text></g><g class="hit" data-k="search" data-also="index" aria-label="Documents index"><rect class="sh box" x="12" y="520" width="184" height="80" rx="8"/><text class="tg run" x="22" y="537">LIVE</text><text class="ti2" x="22" y="557">Documents index</text><text class="su" x="22" y="575">Search, outside the vault</text></g><g class="hit" data-k="assistant" data-also="index" aria-label="My assistant"><rect class="sh ops" x="204" y="520" width="184" height="80" rx="8"/><text class="tg ops" x="214" y="537">OWN SCOPE</text><text class="ti2" x="214" y="557">My assistant</text><text class="su" x="214" y="575">Search, guarded file tools</text></g><path class="jp" data-also="edit" d="M150 68 L104 114" marker-end="url(#pt)"/><path class="jp" d="M250 68 L250 88" marker-end="url(#pt)"/><path class="jp" data-also="recover" d="M196 158 L202 158" marker-end="url(#pt)"/><path class="jp" data-also="recover" d="M388 150 L397 150 L397 346 L392 346" marker-end="url(#pt)"/><path class="jp" data-also="index" d="M12 170 L6 170 L6 450 L10 450" marker-end="url(#pt)"/><path class="jp" data-also="index" d="M196 450 L202 450" marker-end="url(#pt)"/><path class="jp" data-also="index" d="M240 490 L150 518" marker-end="url(#pt)"/><path class="jp" data-also="index" d="M196 560 L202 560" marker-end="url(#pt)"/></svg></div><div class="dg-wide"><svg class="dg" viewBox="0 0 1000 340" role="group" aria-label="Vault diagram, wide layout. Phones and desktops sync into the vault: documents in OpenCloud and photos in Immich, on plain ZFS datasets replicated to a cold tier. The photo archive library is future work. Below, a read-only watcher notifies documents-ingest, which feeds the documents index my assistant searches. Select a journey or a block."><defs><marker id="pw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs><rect class="zone i" x="186" y="8" width="420" height="214" rx="10"/><text class="lb" x="200" y="26">PERSONAL DATA VAULT</text><g class="hit" data-k="clients" data-also="edit" aria-label="Phones and desktops"><rect class="sh box" x="4" y="74" width="160" height="78" rx="8"/><text class="tg run" x="14" y="91">LIVE</text><text class="ti2" x="14" y="111">Phones and desktops</text><text class="su" x="14" y="129">Sync clients, web, SSO</text></g><g class="hit" data-k="docs" data-also="edit index recover" aria-label="Documents: OpenCloud"><rect class="sh run" x="200" y="36" width="190" height="82" rx="8"/><text class="tg run" x="210" y="53">LIVE</text><text class="ti2" x="210" y="73">Documents: OpenCloud</text><text class="su" x="210" y="91">Real names on disk</text></g><g class="hit" data-k="zfs" data-also="recover" aria-label="ZFS datasets"><rect class="sh run" x="404" y="36" width="190" height="82" rx="8"/><text class="tg run" x="414" y="53">LIVE</text><text class="ti2" x="414" y="73">ZFS datasets</text><text class="su" x="414" y="91">Restore one file with cp</text></g><g class="hit" data-k="photos" aria-label="Photos: Immich"><rect class="sh run" x="200" y="130" width="190" height="82" rx="8"/><text class="tg run" x="210" y="147">LIVE</text><text class="ti2" x="210" y="167">Photos: Immich</text><text class="su" x="210" y="185">Phone uploads today</text></g><g class="hit" data-k="archive" aria-label="Photo archive"><rect class="sh gat" x="404" y="130" width="190" height="82" rx="8"/><text class="tg gat" x="414" y="147">FUTURE WORK</text><text class="ti2" x="414" y="167">Photo archive</text><text class="su" x="414" y="185">Not mounted yet</text></g><g class="hit" data-k="cold" data-also="recover" aria-label="Cold tier"><rect class="sh run" x="640" y="36" width="200" height="82" rx="8"/><text class="tg run" x="650" y="53">LIVE</text><text class="ti2" x="650" y="73">Cold tier</text><text class="su" x="650" y="91">Snapshots plus a plain copy</text></g><g class="hit" data-k="watcher" data-also="index" aria-label="Watcher"><rect class="sh box" x="200" y="252" width="170" height="82" rx="8"/><text class="tg run" x="210" y="269">LIVE</text><text class="ti2" x="210" y="289">Watcher</text><text class="su" x="210" y="307">Read-only, notifies only</text></g><g class="hit" data-k="ingest" data-also="index" aria-label="documents-ingest"><rect class="sh box" x="420" y="252" width="190" height="82" rx="8"/><text class="tg run" x="430" y="269">LIVE</text><text class="ti2" x="430" y="289">documents-ingest</text><text class="su" x="430" y="307">Writes beside, never over</text></g><g class="hit" data-k="search" data-also="index" aria-label="Documents index"><rect class="sh box" x="640" y="252" width="170" height="82" rx="8"/><text class="tg run" x="650" y="269">LIVE</text><text class="ti2" x="650" y="289">Documents index</text><text class="su" x="650" y="307">Search, outside the vault</text></g><g class="hit" data-k="assistant" data-also="index" aria-label="My assistant"><rect class="sh ops" x="840" y="252" width="156" height="82" rx="8"/><text class="tg ops" x="850" y="269">OWN SCOPE</text><text class="ti2" x="850" y="289">My assistant</text><text class="su" x="850" y="307">Search, guarded file tools</text></g><path class="jp" data-also="edit" d="M164 100 L196 80" marker-end="url(#pw)"/><path class="jp" d="M164 126 L196 165" marker-end="url(#pw)"/><path class="jp" data-also="recover" d="M390 77 L400 77" marker-end="url(#pw)"/><path class="jp" data-also="recover" d="M594 77 L636 77" marker-end="url(#pw)"/><path class="jp" data-also="index" d="M200 100 L178 100 L178 293 L196 293" marker-end="url(#pw)"/><text class="sl jl" x="172" y="236" text-anchor="end">change</text><path class="jp" data-also="index" d="M370 293 L416 293" marker-end="url(#pw)"/><text class="sl jl" x="376" y="286" text-anchor="start">notice</text><path class="jp" data-also="index" d="M610 293 L636 293" marker-end="url(#pw)"/><path class="jp" data-also="index" d="M810 293 L836 293" marker-end="url(#pw)"/></svg></div>
+          <p class="legend"><span><i style="--c:var(--t-t);--b:var(--t-b)"></i>Live</span><span><i class="dash" style="--c:var(--muted)"></i>Future work</span><span><i style="--c:var(--i-t);--b:var(--i-b)"></i>Own scope</span><span><i style="--c:var(--act)"></i>Selected path</span></p>
         </div>
-        <ol class="read">
-          <li><b>Photos.</b><span>Immich runs self-hosted, with sign-in through the lab's identity provider. Today it holds phone uploads. The intended design keeps the existing archive of originals apart from where new uploads arrive, and mounts it as a read-only library: a lost thumbnail is cheap, a changed original is not. Mounting that archive is future work. Video is deliberately out of scope.</span></li>
-          <li><b>Documents.</b><span>OpenCloud keeps documents as real files with real names on a ZFS dataset. Content changes and deletions go through WebDAV, so a change creates a version and a deletion lands in the trash. Moves can happen on the filesystem: the platform adopts the file content, but its folder sizes and index lag until a supported rescan reconciles the metadata.</span></li>
-          <li><b>Originals are never overwritten.</b><span>A watcher with a read-only view notices changes and only publishes notifications. documents-ingest reads the originals over WebDAV and extracts the text. For an old format it writes a converted sibling over WebDAV, with a condition that fails if the destination already exists. The original stays where it was.</span></li>
-          <li><b>Backups are files.</b><span>Snapshots replicate to a cold HDD tier: renames cost nothing, every copy is consistent to a point in time, and extended attributes survive. A periodic plain rsync copy keeps one version readable without ZFS.</span></li>
-        </ol>
+        <div class="panels" aria-live="polite">
+          <p class="hint" hidden>Pick a journey or select a block.</p>
+          <div class="tour" hidden><button type="button" class="tprev">Back</button><span class="tstep"></span><button type="button" class="tnext p">Next</button></div>
+          <section class="pn" data-for="recover" data-name="Journey: recover a file" data-default><h3>Recover a file</h3><p>A document is a plain file on a ZFS dataset. Restoring one is a <code>cp</code>, with no special software.</p><dl><dt>Two layers</dt><dd>Snapshot replication to a cold HDD tier keeps history and extended attributes for a full restore. A periodic plain rsync copy keeps one version readable without ZFS.</dd><dt>Where it ends</dt><dd class="edge">A plain copy returns the bytes, not the edit history or sharing.</dd></dl></section><section class="pn" data-for="edit" data-name="Journey: edit offline"><h3>Edit offline</h3><p>Two devices edit offline. The second to sync keeps its own edit as a conflicted copy, next to the server version. Tested on 30 August 2026 with the real sync client.</p><dl><dt>Nets</dt><dd>A stale conditional write gets HTTP 412 and the remote copy is untouched. A WebDAV overwrite keeps the prior content as a version.</dd><dt>Where it ends</dt><dd class="edge">The losing copy is never uploaded. Only the device that lost the race sees it.</dd></dl></section><section class="pn" data-for="index" data-name="Journey: index a document"><h3>Index a document</h3><p>A read-only watcher notices a change and publishes a notification, never the data. documents-ingest re-reads the folder over WebDAV, extracts the text and feeds the index.</p><dl><dt>Writes</dt><dd>Only a converted sibling, written over WebDAV on condition that the destination does not exist. The original stays where it was.</dd></dl></section><section class="pn" data-for="clients"><h3>Phones and desktops</h3><span class="badge run">Live</span><p>Sync clients and the web read and write like a drive, with sign-in through the lab's identity provider. That sign-in from the phone app was a prerequisite, not a preference.</p></section><section class="pn" data-for="docs"><h3>Documents: OpenCloud</h3><span class="badge run">Live</span><p>Real files with real names on a ZFS dataset. Content changes and deletions go through WebDAV: a change creates a version, a deletion lands in the trash.</p><dl><dt>Where it ends</dt><dd class="edge">Moves can happen on disk. The platform adopts the content, but folder sizes and the index lag until a supported rescan.</dd></dl></section><section class="pn" data-for="zfs"><h3>ZFS datasets</h3><span class="badge run">Live</span><p>Plain datasets: renames cost nothing, every copy is consistent to a point in time, and extended attributes survive.</p></section><section class="pn" data-for="photos"><h3>Photos: Immich</h3><span class="badge run">Live</span><p>Self-hosted, with sign-in through the lab's identity provider. Today it holds phone uploads. Video is deliberately out of scope.</p></section><section class="pn" data-for="archive"><h3>Photo archive</h3><span class="badge gated">Future work</span><p>The intended design keeps the existing archive of originals apart from new uploads and mounts it as a read-only library: a lost thumbnail is cheap, a changed original is not.</p><dl><dt>Status</dt><dd class="edge">Not mounted yet.</dd></dl></section><section class="pn" data-for="cold"><h3>Cold tier</h3><span class="badge run">Live</span><p>Snapshots replicate to a cold HDD tier. A periodic plain rsync copy keeps one version readable without ZFS.</p></section><section class="pn" data-for="watcher"><h3>Watcher</h3><span class="badge run">Live</span><p>inotify on the documents space, with a read-only view. It only publishes notifications, so a lost or duplicated event costs a refresh, never correctness.</p></section><section class="pn" data-for="ingest"><h3>documents-ingest</h3><span class="badge run">Live</span><p>Consumes notifications from a durable queue, re-reads affected folders after ten seconds of quiet, and extracts text on its own timed loop. A periodic full scan covers the watcher's downtime.</p></section><section class="pn" data-for="search"><h3>Documents index</h3><span class="badge run">Live</span><p>A domain of the knowledge service, outside the vault. Records are keyed by content hash, so a rename never forces a re-embedding. A document is searchable seconds after extraction.</p></section><section class="pn" data-for="assistant"><h3>My assistant</h3><span class="badge obs">Own scope</span><p>Since 19 September 2026 it can search the index and use file tools through the chat bridge, under its own scope and switch.</p><dl><dt>Where it ends</dt><dd class="edge">Its file tools are not read-only. They never overwrite unless told to, and a replaced file goes to the trash first.</dd></dl></section>
+        </div>
       </div>
     </section>
 
-    <section class="sec" id="bakeoff">
-      <div class="eyebrow">The bake-off</div>
-      <h2>Four candidates live, one deciding requirement</h2>
-      <p class="lead">I settled the documents tool by testing, not by reading feature lists. Four candidates ran side by side, seeded with documents only: the incumbent, Seafile Community Edition, ownCloud Infinite Scale and OpenCloud. Sign-in through the lab's identity provider from the phone app was a prerequisite, not a preference.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Requirement</th><th>Seafile</th><th>OpenCloud</th></tr></thead>
-          <tbody>
-            <tr><td>Phone and desktop read and write, like a drive</td><td>Yes, with better offline-conflict handling</td><td>Yes</td></tr>
-            <tr><td>Agents can use the corpus directly</td><td>No: the store is content-addressed, with no filenames on disk. The only filesystem view needs a FUSE grant this lab does not make.</td><td>Yes: the posix driver keeps real files with real names, and adopts a tree it did not create.</td></tr>
-            <tr><td>Easy backup to the HDD tier</td><td>No: store plus database, restorable only through Seafile.</td><td>Yes: ordinary files. Restoring one document is a <code>cp</code>.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="figs">
-        <div class="fig"><b>8.4%</b><span>Duplicate files in the cleaned document set: 150 redundant copies in 93 groups, 133 MB. A measure of duplicate files, not of the block-level savings either service would achieve on disk.</span></div>
-        <div class="fig"><b>&lt;20 s</b><span>Time for OpenCloud to pick up a file created directly on disk, with filesystem watching turned on.</span></div>
-        <div class="fig"><b>412</b><span>Answer to a client write carrying a stale version tag: the server refuses it and the remote content stays unchanged.</span></div>
-      </div>
-      <p class="body">What I gave up is real. Seafile can store identical blocks once and puts conflict files on the server, where every device sees them. I traded both for a corpus that an agent can read as plain files and a backup that needs no special software to restore.</p>
+    <section class="sec tight" id="measured" aria-labelledby="me-h"><div class="eyebrow">Measured, August to September 2026</div><h2 id="me-h">Why OpenCloud won</h2>
+      <div class="tiles"><div class="tile"><b>8.4%</b><span>Duplicate files: 150 copies in 93 groups, 133 MB.</span><i>Not block-level savings on disk</i></div><div class="tile"><b>&lt;20 s</b><span>To pick up a file created on disk, watching on.</span></div><div class="tile"><b>412</b><span>Stale write refused; the remote stays unchanged.</span></div></div>
+      <div class="vs"><div style="--c:var(--muted)"><h3>Seafile <span class="badge design">Runner-up</span></h3><ul><li>Better offline-conflict handling</li><li>Stores identical blocks once</li><li>No filenames on disk; restore only through Seafile</li></ul></div><div style="--c:var(--t-t)"><h3>OpenCloud <span class="badge run">Chosen</span></h3><ul><li>Real files with real names</li><li>Agents read the corpus as plain files</li><li>Restoring one document is a <code>cp</code></li></ul></div></div>
     </section>
 
-    <section class="sec" id="conflicts">
-      <div class="eyebrow">The one condition</div>
-      <h2>Offline conflicts: nothing lost silently</h2>
-      <p class="lead">OpenCloud won on the condition that two devices editing offline would not lose a version silently. I ran the test on 30 August 2026 with the real sync client against the live space.</p>
-      <div class="ba">
-        <div class="bacol"><span class="tag">Measured</span><h3>Two independent nets</h3><ul><li>A stale conditional write gets a 412 Precondition Failed, and the remote copy is untouched.</li><li>Two clients edit offline. The second to sync keeps its own edit as a conflicted copy, next to the server version.</li><li>An overwrite through WebDAV keeps the prior content as a version, retrievable byte for byte.</li></ul></div>
-        <div class="bacol"><span class="tag">Accepted limitation</span><h3>The losing copy stays local</h3><ul><li>The conflicted copy is never uploaded: the server does not advertise that capability. Only the device that lost the race sees it.</li><li>Writes made on the filesystem create no version. So every content change and every deletion goes through WebDAV, and only moves happen on disk.</li></ul></div>
-      </div>
+    <section class="sec tight" id="ingestion" aria-labelledby="in-h"><div class="eyebrow">Ingestion</div><h2 id="in-h">It never overwrites an original</h2>
+      <ol class="strip"><li><b>Notice</b>A read-only watcher sends notifications, never data.</li><li><b>Re-read</b>Changed folders, over WebDAV, after ten quiet seconds.</li><li><b>Extract</b>Timed loop. A genuine reader conflict goes to a third, by majority.</li><li><b>Write beside</b>A converted sibling only if none exists yet.</li></ol>
+      <p class="cap"><strong>Lesson, since 10 September 2026:</strong> never trash a document for being a duplicate. Twins stay side by side.</p>
     </section>
 
-    <section class="sec" id="ingest">
-      <div class="eyebrow">Ingestion that never overwrites</div>
-      <h2>From a file change to a searchable document</h2>
-      <p class="lead">File arrival is event-driven. Extraction runs on its own timed loop, at a pace I approved.</p>
-      <ol class="steps">
-        <li><b>Notice</b><span>The watcher uses inotify on the documents space, read-only, and publishes change notifications. A notification never carries the data, so a lost or duplicated event costs a refresh, never correctness.</span></li>
-        <li><b>Re-read</b><span>documents-ingest consumes the notifications from a durable queue and re-reads only the affected folders over WebDAV, after ten seconds of quiet. A periodic full scan covers the watcher's own downtime.</span></li>
-        <li><b>Extract</b><span>On its own timed loop, documents with a text layer are read directly and scans go to a vision model. Handwritten fields get a second reader from another model family. A genuine conflict goes to a third reader and is settled by majority; only an unresolved conflict goes to quarantine.</span></li>
-        <li><b>Index</b><span>Records are keyed by content hash, so a rename never forces a re-embedding. Ingestion publishes an outcome event, the index re-reads its feed after a short debounce, and a document is searchable seconds after extraction.</span></li>
-      </ol>
-      <ul class="pts">
-        <li><strong>What reaches the files.</strong> Ingestion reads originals and writes converted siblings conditionally over WebDAV; it never overwrites an original. Since 19 September 2026 my assistant can also search the index and use file tools through the chat bridge, under its own scope and its own switch. Those tools never overwrite unless told to, and a replaced file goes to the trash first.</li>
-        <li><strong>A field lesson: deduplicating by content is dangerous.</strong> Two documents with the same bytes can belong in two places, like one letter filed with an application and with an appeal. After a tidy-up removed such copies, the rule since 10 September 2026 is: never trash a document for being a duplicate. Twins stay side by side, each with its own date, and the trashed copies were restored.</li>
-      </ul>
-    </section>
+    <section class="sec tight" id="limits" aria-labelledby="li-h"><div class="limits tight"><h3 id="li-h">What this page does not show</h3><ul>
+      <li>The photo archive mount is future work; today Immich holds phone uploads.</li>
+      <li>Filesystem writes create no version; moves on disk need a metadata rescan.</li>
+      <li>The losing copy of an offline conflict stays on one device; recovering it is manual.</li>
+      <li>Scanned pages are read by hosted models; more readers reduce misreads, not eliminate them.</li>
+      <li>A plain copy returns the bytes, not the edit history.</li>
+      <li>The assistant's file tools are guarded, not read-only.</li>
+      <li>One lab; measurements from August and September 2026, not repeated.</li>
+    </ul></div></section>
 
-    <section class="sec" id="boundary">
-      <div class="eyebrow">The boundary with the memory plane</div>
-      <h2>The vault never grows meaning</h2>
-      <p class="lead">The vault keeps files, versions and the trash. Notes about why a document matters belong to <a href="cervello.html">Cervello</a>, which refers to vault files and pins only the evidence it cites. Search over the documents runs in the knowledge service's documents domain, outside the vault.</p>
-      <div class="ba">
-        <div class="bacol"><span class="tag">Kept apart</span><h3>The memory never becomes the vault</h3><ul><li>A move to another store costs the memory plane an adapter and a re-map, not a redesign.</li></ul></div>
-        <div class="bacol"><span class="tag">Kept apart</span><h3>The vault never becomes the memory</h3><ul><li>Full-text search inside the files tool was ruled out early for exactly this reason. Search was built outside the vault.</li></ul></div>
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Method and detail</h2>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+      <div class="drawers">
+        <details class="drawer" id="start"><summary>Protect, deploy, migrate, decommission <small>4 steps</small></summary><div class="dbody">
+          <p>In August 2025 the previous file tool's sync deleted files on two occasions. A year later I found them, still sitting in that tool's own trash. The order of the work became the rule: nothing new is deployed until what exists is protected.</p>
+          <ol><li><strong>Protect.</strong> A storage snapshot, a full database dump including the trash tables, and the old service stopped so its trash-purge job could not run. Rescue copies were verified by a dry-run recheck that found zero differences.</li><li><strong>Deploy.</strong> The photo service and the first document candidate went live with single sign-on, a reboot resilience test and their data in the cold-tier backup set.</li><li><strong>Migrate.</strong> Recovered files merged back, and the document tree was reorganised into one taxonomy under a protective snapshot.</li><li><strong>Decommission.</strong> The losing tools were retired only after checking that they held nothing unique, with a full backup taken before each was destroyed.</li></ol></div></details>
+        <details class="drawer" id="bakeoff"><summary>The bake-off: four candidates <small>3 requirements</small></summary><div class="dbody">
+          <p>I settled the documents tool by testing, not by reading feature lists. Four candidates ran side by side, seeded with documents only: the incumbent, Seafile Community Edition, ownCloud Infinite Scale and OpenCloud. Sign-in through the lab's identity provider from the phone app was a prerequisite, not a preference.</p>
+          <div class="tbl"><table><thead><tr><th>Requirement</th><th>Seafile</th><th>OpenCloud</th></tr></thead><tbody><tr><td>Phone and desktop read and write, like a drive</td><td>Yes, with better offline-conflict handling</td><td>Yes</td></tr><tr><td>Agents can use the corpus directly</td><td>No: the store is content-addressed, with no filenames on disk. The only filesystem view needs a FUSE grant this lab does not make.</td><td>Yes: the posix driver keeps real files with real names, and adopts a tree it did not create.</td></tr><tr><td>Easy backup to the HDD tier</td><td>No: store plus database, restorable only through Seafile.</td><td>Yes: ordinary files. Restoring one document is a <code>cp</code>.</td></tr></tbody></table></div>
+          <p>The 8.4% is a measure of duplicate files in the cleaned document set, not of the block-level savings either service would achieve on disk. The &lt;20 s pickup was measured with filesystem watching turned on. The 412 is the answer to a client write carrying a stale version tag.</p>
+          <p>What I gave up is real. Seafile can store identical blocks once and puts conflict files on the server, where every device sees them. I traded both for a corpus that an agent can read as plain files and a backup that needs no special software to restore.</p></div></details>
+        <details class="drawer" id="conflicts"><summary>Offline conflicts: nothing lost silently <small>tested 30 August 2026</small></summary><div class="dbody">
+          <p>OpenCloud won on the condition that two devices editing offline would not lose a version silently. I ran the test on 30 August 2026 with the real sync client against the live space.</p>
+          <h3>Measured: two independent nets</h3><ul><li>A stale conditional write gets a 412 Precondition Failed, and the remote copy is untouched.</li><li>Two clients edit offline. The second to sync keeps its own edit as a conflicted copy, next to the server version.</li><li>An overwrite through WebDAV keeps the prior content as a version, retrievable byte for byte.</li></ul>
+          <h3>Accepted limitation: the losing copy stays local</h3><ul><li>The conflicted copy is never uploaded: the server does not advertise that capability. Only the device that lost the race sees it. Recovering it is manual.</li><li>Writes made on the filesystem create no version. So every content change and every deletion goes through WebDAV, and only moves happen on disk.</li></ul></div></details>
+        <details class="drawer" id="ingest"><summary>Extraction and what reaches the files <small>4 steps</small></summary><div class="dbody">
+          <p>File arrival is event-driven. Extraction runs on its own timed loop, at a pace I approved.</p>
+          <ol><li><strong>Notice.</strong> The watcher uses inotify on the documents space, read-only, and publishes change notifications. A notification never carries the data, so a lost or duplicated event costs a refresh, never correctness.</li><li><strong>Re-read.</strong> documents-ingest consumes the notifications from a durable queue and re-reads only the affected folders over WebDAV, after ten seconds of quiet. A periodic full scan covers the watcher's own downtime.</li><li><strong>Extract.</strong> On its own timed loop, documents with a text layer are read directly and scans go to a vision model. Handwritten fields get a second reader from another model family. A genuine conflict goes to a third reader and is settled by majority; only an unresolved conflict goes to quarantine.</li><li><strong>Index.</strong> Records are keyed by content hash, so a rename never forces a re-embedding. Ingestion publishes an outcome event, the index re-reads its feed after a short debounce, and a document is searchable seconds after extraction.</li></ol>
+          <p>Extraction of scanned pages relies on hosted models, and the multi-reader rules reduce misreads without eliminating them.</p>
+          <p><strong>What reaches the files.</strong> Ingestion reads originals and writes converted siblings conditionally over WebDAV; it never overwrites an original. Since 19 September 2026 my assistant can also search the index and use file tools through the chat bridge, under its own scope and its own switch. Those tools never overwrite unless told to, and a replaced file goes to the trash first.</p>
+          <p><strong>A field lesson: deduplicating by content is dangerous.</strong> Two documents with the same bytes can belong in two places, like one letter filed with an application and with an appeal. After a tidy-up removed such copies, the rule since 10 September 2026 is: never trash a document for being a duplicate. Twins stay side by side, each with its own date, and the trashed copies were restored.</p></div></details>
+        <details class="drawer" id="backups"><summary>Backups and recovery layers <small>2 layers</small></summary><div class="dbody">
+          <p>Snapshots replicate to a cold HDD tier: renames cost nothing, every copy is consistent to a point in time, and extended attributes survive. A periodic plain rsync copy keeps one version readable without ZFS.</p>
+          <p>Recovery is designed in two layers: snapshot replication keeps history and extended attributes for a full restore, and a plain copy keeps files readable without ZFS. Copying out one file returns its contents, not its edit history or sharing.</p></div></details>
+        <details class="drawer" id="boundary"><summary>The boundary with the memory plane <small>2 rules</small></summary><div class="dbody">
+          <p>The vault keeps files, versions and the trash. Notes about why a document matters belong to <a href="cervello.html">Cervello</a>, which refers to vault files and pins only the evidence it cites. Search over the documents runs in the knowledge service's documents domain, outside the vault.</p>
+          <ul><li><strong>The memory never becomes the vault.</strong> A move to another store costs the memory plane an adapter and a re-map, not a redesign.</li><li><strong>The vault never becomes the memory.</strong> Full-text search inside the files tool was ruled out early for exactly this reason. Search was built outside the vault.</li></ul></div></details>
+        <details class="drawer" id="provenance"><summary>Provenance <small>sources and authorship</small></summary><div class="dbody">
+          <p>By Stefano Ursino. Written from the personal-data scope and the documents architecture record, both measured on my own servers between August and September 2026, at the evidence standard of the essay <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/22-personal-data-vault.md">The Personal Data Vault</a>. AI agents helped draft it. One operator, one lab. Measurements were not repeated for this page.</p></div></details>
       </div>
     </section>
 
-    <section class="sec" id="limits">
-      <div class="eyebrow">Limits</div>
-      <h2>What this page does not show</h2>
-      <div class="limits">
-        <h3>Scope and open gaps</h3>
-        <ul>
-          <li>One operator, one lab. Measurements date from August and September 2026 and were not repeated for this page.</li>
-          <li>The conflicted copy of a lost offline race stays on one device. Recovering it is manual.</li>
-          <li>Recovery is designed in two layers: snapshot replication keeps history and extended attributes for a full restore, and a plain copy keeps files readable without ZFS. Copying out one file returns its contents, not its edit history or sharing.</li>
-          <li>Extraction of scanned pages relies on hosted models, and the multi-reader rules reduce misreads without eliminating them.</li>
-          <li>The assistant's file access is guarded by its scope, its switch and the no-overwrite rule. It is not read-only.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" id="related">
-      <div class="eyebrow">Last stop</div>
-      <h2>The essay that argues it</h2>
-      <div class="last">
-        <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/22-personal-data-vault.md"><span>The Personal Data Vault</span><i>Essay 22</i></a>
-        <a href="cervello.html"><span>Cervello: the personal memory plane</span><i>Previous</i></a>
-        <a href="knowledge.html"><span>The knowledge service: one service, many domains</span><i>Deep dive</i></a>
-        <a href="data-platform.html"><span>The data platform (a design study)</span><i>Design study</i></a>
-      </div>
-    </section>
-
+    <section class="sec tight" id="related" aria-labelledby="re-h"><div class="eyebrow">Last stop</div><h2 id="re-h">The essay that argues it</h2>
+      <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/22-personal-data-vault.md"><span>The Personal Data Vault</span><i>Essay 22</i></a><a href="cervello.html"><span>Cervello: the personal memory plane</span><i>Previous</i></a><a href="knowledge.html"><span>The knowledge service: one service, many domains</span><i>Deep dive</i></a><a href="data-platform.html"><span>The data platform (a design study)</span><i>Design study</i></a></div></section>
     <nav class="pager" aria-label="More"><a href="cervello.html">&larr; Cervello</a><a href="./">Back to the overview &rarr;</a></nav>
   </main>
   <footer>
