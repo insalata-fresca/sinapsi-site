@@ -27,6 +27,9 @@ MAX_SVG_BOX = 15
 
 EM_DASHES = [chr(0x2014)] + ["&" + e for e in ("mdash;", "#8212;", "#x2014;", "#X2014;")]
 SPACED_HYPHEN = re.compile(r"(?<=\S) - (?=\S)")
+# Sinapsi is one person's lab: public text uses "I" or an impersonal voice, never "we".
+# Case-sensitive on "us" so that "US" (United States) is not flagged.
+ROYAL_PLURAL = re.compile(r"\b(?:[Ww]e(?:'(?:re|ve|ll|d))?|[Oo]ur(?:s|selves)?|[Uu]s)\b")
 # Generic patterns that must never appear in public text: private IPv4 addresses,
 # container ids and private key headers.
 OPSEC = [
@@ -212,6 +215,8 @@ def run():
             for line in prose.splitlines():
                 if SPACED_HYPHEN.search(line.lstrip(" -*>")):
                     failures.append(f"{rel}: spaced hyphen in {line.strip()[:70]!r}")
+                for hit in ROYAL_PLURAL.finditer(line):
+                    failures.append(f"{rel}: royal plural {hit.group(0)!r} in {line.strip()[:70]!r}")
         if p.suffix == ".html":
             for label, pattern in OPSEC:
                 if pattern.search(raw):
@@ -220,6 +225,8 @@ def run():
         for t in prose_nodes(m["tree"].root):
             if SPACED_HYPHEN.search(t):
                 failures.append(f"{name}: spaced hyphen in {t.strip()[:70]!r}")
+            for hit in ROYAL_PLURAL.finditer(t):
+                failures.append(f"{name}: royal plural {hit.group(0)!r} in {t.strip()[:70]!r}")
     check_links(pages, failures)
 
     for name, m in sorted(pages.items()):
