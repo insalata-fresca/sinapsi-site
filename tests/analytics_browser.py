@@ -21,10 +21,13 @@ IMAGE = "ghcr.io/umami-software/umami@sha256:3a7d6bc4a873db874c0674fd38cddb2507d
 CAMPAIGN = "utm_source=linkedin&utm_medium=social&utm_campaign=paper-launch"
 GITHUB = "https://github.com/insalata-fresca/"
 ESSAY = "03-the-trust-plane"
-# Measured pages are the ones analytics.js (and the collector) allow; any other page ships without the tracker.
-TRACKED = re.search(r"\^\\/\(\?:([a-z|-]+)\)", (ROOT / "analytics.js").read_text()).group(1).split("|")
+# Every public HTML page except 404.html must be in analytics.js (and the collector's allowlist).
+TRACKED = re.search(
+    r"(?m)^\s*const\s+pages\s*=\s*/\^\\/\(\?:([a-z0-9|-]+)\)\(\?:\\\.html\)\?\$/;",
+    (ROOT / "analytics.js").read_text(),
+).group(1).split("|")
 PAGES = {name + ".html" for name in TRACKED}
-UNTRACKED = {p.name for p in ROOT.glob("*.html")} - PAGES - {"404.html"}
+PUBLIC_PAGES = {p.name for p in ROOT.glob("*.html")} - {"404.html"}
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -104,10 +107,8 @@ def verify(browser, server):
         assert posts() == [{"type": "event", "payload": dict(website=WEBSITE, hostname=HOST, **p)}
                            for p in expected], posts()
 
-    assert len(PAGES) == 9 and "canon.html" in PAGES
-    for name in sorted(UNTRACKED):
-        text = (ROOT / name).read_text()
-        assert "/analytics.js" not in text and "analytics-preference" not in text and COLLECTOR not in text, name
+    assert PAGES == PUBLIC_PAGES, f"analytics.js allowlist mismatch: {sorted(PAGES ^ PUBLIC_PAGES)}"
+    assert len(PAGES) >= 14 and "rattle-corridor-experiment.html" in PAGES
     notices = set()
     for name in sorted(PAGES):
         server.received.clear()
@@ -119,9 +120,18 @@ def verify(browser, server):
         assert tracker.get_attribute("data-website-id") == WEBSITE
         assert tracker.get_attribute("data-domains") == HOST
         notices.add(page.locator("footer details:has(#analytics-preference)").text_content())
+        pref_btn = page.locator("footer details #analytics-preference")
+        assert pref_btn.get_attribute("hidden") is None and pref_btn.is_enabled()
+        assert pref_btn.text_content() == "Turn analytics off in this browser"
         assert all("cookie" not in {k.lower() for k in headers} and "private-marker" not in str((url, headers, raw))
                    for _, url, headers, raw in server.received)
     assert len(notices) == 1
+    for tag, x_referer, x_origin in (("x", "https://x.com/example/status/123", "https://x.com"),
+                                     ("tco", "https://t.co/private-marker", "https://t.co")):
+        server.received.clear()
+        page.goto(SITE + f"/rattle-corridor-experiment.html?private-marker={tag}#frag", referer=x_referer)
+        check_posts([dict(url="/rattle-corridor-experiment.html", referrer=x_origin)])
+        assert all("private-marker" not in str(r) for r in server.received)
     server.received.clear()
     page.goto(SITE + "/?" + CAMPAIGN + "&private-marker=x#private-marker", referer="https://www.linkedin.com/private-marker")
     landing = dict(url="/?" + CAMPAIGN, referrer="https://www.linkedin.com")
@@ -186,6 +196,9 @@ def verify(browser, server):
     assert page.evaluate("localStorage.getItem('umami.disabled')") == "1"
     page.goto(SITE + "/canon.html")
     assert page.locator("#analytics-status").text_content() == "Analytics are off in this browser."
+    page.goto(SITE + "/rattle-corridor-experiment.html")
+    assert page.locator("#analytics-status").text_content() == "Analytics are off in this browser."
+    assert page.locator("#analytics-preference").text_content() == "Turn analytics on in this browser"
     page.goto(SITE + "/")
     page.reload()
     page.locator("#mail").click()

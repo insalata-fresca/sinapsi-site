@@ -42,7 +42,7 @@ Default visible means the view with JavaScript on: closed drawers, inactive insp
 - SVG blocks get `role="button"`, `tabindex="0"`, `aria-pressed` and `aria-controls`; Enter and Space select. Tabs follow the arrow keys. The step counter is an `aria-live` region.
 - Touch targets are at least 44 pixels high. Motion respects `prefers-reduced-motion`.
 - Printing opens every drawer and shows every panel.
-- `analytics.js` and its path and event allowlists stay as they are. A new page does not load it unless the collector's site configuration changes first.
+- Every public HTML page (every root `*.html` page except `404.html`, matching `sitemap.xml`) loads `<meta name="referrer" content="strict-origin">` and `<script defer src="/analytics.js"></script>`, includes the standard `Site analytics` opt-out block (`#analytics-preference` and `#analytics-status`), and belongs to the allowlist in both `analytics.js` and the collector's configuration. Update the collector's allowlist first when adding a new page. `tests/page_budget.py` and `tests/analytics_browser.py` fail if any public page is missing from tracking, `sitemap.xml`, or the `analytics.js` allowlist (they check the site side, not the collector).
 
 ## Text floor
 

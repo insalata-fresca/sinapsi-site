@@ -10,6 +10,7 @@ are left out, and so is SVG text. Nav and footer sit outside <main> and never co
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -191,6 +192,77 @@ def check_links(pages, failures):
                 failures.append(f"{name}: missing fragment {href}")
 
 
+def check_analytics(html, pages, failures):
+    js = ROOT / "analytics.js"
+    if not js.is_file():
+        failures.append("analytics.js: missing tracker script")
+        return
+    m = re.search(
+        r"(?m)^\s*const\s+pages\s*=\s*/\^\\/\(\?:([a-z0-9|-]+)\)\(\?:\\\.html\)\?\$/;",
+        js.read_text(encoding="utf-8"),
+    )
+    if not m:
+        failures.append("analytics.js: could not parse public page allowlist declaration")
+        return
+    allowed = {slug + ".html" for slug in m.group(1).split("|")}
+    public = {p.name for p in html if p.name != "404.html"}
+    for name in sorted(public - allowed):
+        failures.append(f"{name}: missing from analytics.js allowlist")
+    for name in sorted(allowed - public):
+        failures.append(f"analytics.js: allowlist entry {name} has no matching HTML page")
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        failures.append("sitemap.xml: missing")
+    else:
+        try:
+            sm_root = ET.parse(sitemap).getroot()
+        except ET.ParseError as exc:
+            failures.append(f"sitemap.xml: invalid XML ({exc})")
+        else:
+            ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            prefix = "https://sinapsi.insalata-fresca.ch/"
+            mapped = set()
+            for loc in sm_root.findall(f".//{ns}loc"):
+                url = (loc.text or "").strip()
+                if not url.startswith(prefix):
+                    failures.append(f"sitemap.xml: unexpected loc {url!r}")
+                    continue
+                rel = url[len(prefix):]
+                mapped.add("index.html" if rel == "" else rel)
+            for name in sorted(public - mapped):
+                failures.append(f"{name}: missing from sitemap.xml")
+            for name in sorted(mapped - public):
+                failures.append(f"sitemap.xml: entry {name} has no matching HTML page")
+    for name in sorted(public):
+        m_page = pages.get(name)
+        root = m_page["tree"].root if m_page is not None else Tree((ROOT / name).read_text(encoding="utf-8")).root
+        has_script = any(
+            n.tag == "script" and n.attrs.get("src") == "/analytics.js" and "defer" in n.attrs
+            for n in root.walk()
+        )
+        if not has_script:
+            failures.append(f"{name}: does not load <script defer src=\"/analytics.js\"></script>")
+        has_ref = any(
+            n.tag == "meta" and n.attrs.get("name") == "referrer" and n.attrs.get("content") == "strict-origin"
+            for n in root.walk()
+        )
+        if not has_ref:
+            failures.append(f"{name}: missing <meta name=\"referrer\" content=\"strict-origin\">")
+        footer = next((n for n in root.walk() if n.tag == "footer"), None)
+        details = next((n for n in footer.walk() if n.tag == "details"), None) if footer else None
+        controls = {n.attrs.get("id"): n for n in details.walk() if n.attrs.get("id")} if details else {}
+        pref = controls.get("analytics-preference")
+        if pref is None or pref.tag != "button" or pref.attrs.get("type") != "button" or "disabled" in pref.attrs:
+            failures.append(f"{name}: missing usable <button type=\"button\" id=\"analytics-preference\"> in <footer><details>")
+        status = controls.get("analytics-status")
+        if status is None or status.attrs.get("role") != "status":
+            failures.append(f"{name}: missing #analytics-status[role=\"status\"] in <footer><details>")
+    if (ROOT / "404.html").is_file():
+        err_src = (ROOT / "404.html").read_text(encoding="utf-8")
+        if "/analytics.js" in err_src or "analytics-preference" in err_src:
+            failures.append("404.html: error page must not load analytics.js")
+
+
 def run():
     failures, rows = [], []
     html = sorted(p for p in ROOT.glob("*.html"))
@@ -228,6 +300,7 @@ def run():
             for hit in ROYAL_PLURAL.finditer(t):
                 failures.append(f"{name}: royal plural {hit.group(0)!r} in {t.strip()[:70]!r}")
     check_links(pages, failures)
+    check_analytics(html, pages, failures)
 
     for name, m in sorted(pages.items()):
         stem = name[:-5]
