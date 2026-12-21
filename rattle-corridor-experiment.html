@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rattle on the Agent Corridor: a pre-registered benchmark | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="A pre-registered benchmark, not yet run: testing whether one pure step of the agent corridor, the effect classifier, can be written and formally verified in Rattle, and how it would compare on compatibility, security and productivity with a matched control arm. Protocol and stop criteria are published before any result.">
+<title>Can Formal Proofs Scale Agent Code Review? Rattle vs. Rust | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="An empirical benchmark for an AI-native software factory, not a production security upgrade: can agents write a small command classifier in Rattle with formal proofs, and does that beat tested Rust? It decides whether formal proofs earn a place for small critical kernels. Stage 0 passed; no arm results yet.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rattle on the Agent Corridor: a pre-registered benchmark | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="A pre-registered benchmark, not yet run: testing whether one pure step of the agent corridor, the effect classifier, can be written and formally verified in Rattle, and how it would compare on compatibility, security and productivity with a matched control arm. Protocol and stop criteria are published before any result.">
+<meta property="og:title" content="Can Formal Proofs Scale Agent Code Review? Rattle vs. Rust | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="An empirical benchmark for an AI-native software factory, not a production security upgrade: can agents write a small command classifier in Rattle with formal proofs, and does that beat tested Rust? It decides whether formal proofs earn a place for small critical kernels. Stage 0 passed; no arm results yet.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -235,20 +235,38 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 .tbl.plain td:first-child { width: auto; }
 code { font-family: var(--font-mono); font-size: 0.88em; }
 /* rattle-corridor-experiment */
-#scope { padding-top: 10px; }
-#scope .stage { margin-top: 0; }
+#experiment { padding-top: 10px; }
+#experiment .stage { margin-top: 0; }
 .dg .rz { fill: none; stroke: var(--i-t); stroke-width: 2; stroke-dasharray: 6 4; }
 .dg .lb.i { fill: var(--i-t); }
 .dg .ti2.r { fill: var(--r-t); }
-.dg .tg.nx { fill: var(--act); stroke: none; }
-#protocol .dg-tall, #protocol .dg-wide, #next .dg-tall, #next .dg-wide { margin-top: 18px; }
-#next .drawers { margin-top: 12px; }
-.slot { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.dg .bench { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
+.dg .qn { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.deephero .sub.idline { font-weight: 600; color: var(--ink); max-width: 60ch; }
+.deephero .sub.idline + .sub { margin-top: 8px; }
+.ex { margin: 0 0 16px; max-width: 74ch; font-size: 15.5px; color: var(--ink2); border-left: 3px solid var(--i-t); padding-left: 14px; }
+.ex strong { color: var(--ink); }
+.decide { margin-top: 14px; max-width: 860px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 18px 22px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.badge.nx { color: var(--act); background: var(--act-tint); }
+.road { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .road { grid-template-columns: minmax(0, 1fr); } }
+.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 12px 14px; display: grid; gap: 5px; align-content: start; font-size: 14px; line-height: 1.4; color: var(--ink2); }
+.road li.rd-pass { --c: var(--t-t); }
+.road li.rd-next { --c: var(--act); }
+.road li.rd-gated { border-top-style: dashed; }
+.road b { font-family: var(--font-display); font-size: 16px; color: var(--ink); }
+.road .badge { justify-self: start; }
+.road strong { color: var(--ink); font-weight: 600; }
+#corridor-cut .takeaways { margin-top: 14px; }
+#more .drawers { margin-top: 12px; }
+.slot { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; margin-top: 12px; }
 .slot b { font-family: var(--font-display); color: var(--ink); }
 @media (max-width: 480px) {
   .deephero.man2 { padding-top: 22px; }
   .deephero.man2 h1 { font-size: 27px; }
   .deephero.man2 .sub { font-size: 16px; margin-top: 10px; }
+  .decide { font-size: 16.5px; padding: 14px 16px; }
 }
 </style>
 <link rel="stylesheet" href="stage.css">
@@ -258,40 +276,105 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 <div class="wrap deep">
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
-    <section class="deephero man2"><a class="crumb" href="corridor.html">&larr; Back to the corridor</a><div class="eyebrow" style="margin-top:14px">Pre-registered &middot; protocol v2.1 &middot; Stage 0 passed</div><h1>Rattle on the Agent Corridor: Testing Whether Step 2 Can Be Formally Verified</h1><p class="sub">What would proving one pure corridor step to x86-64 bytes cost, and buy?</p><p class="provline">By Stefano Ursino, AI-assisted, December 2026. Stage 0 passed; no arm results yet.</p></section>
+    <section class="deephero man2"><a class="crumb" href="corridor.html">&larr; Back to the corridor</a><div class="eyebrow" style="margin-top:14px">Empirical benchmark</div><h1>Can Formal Proofs Scale Agent Code Review? Rattle vs. Rust</h1><p class="sub idline">An empirical benchmark for an AI-native software factory, not a production security upgrade.</p><p class="sub">When agents write code faster than people can review it, tests only check the cases someone thought to write. Anthropic's Rattle is an experimental Rust-like language where agents write both the code and a machine-checked proof.</p><p class="provline">By Stefano Ursino, AI-assisted, December 2026. Stage 0 passed; no arm results yet.</p></section>
 
-    <section class="sec tight" id="scope" aria-label="Where the experiment cuts the corridor">
-      <div class="stage wide" id="cut" data-order="step1 step2 tcb step3 io remote">
+    <section class="sec tight" id="experiment" aria-label="The experiment at a glance">
+      <div class="stage wide" id="exp" data-order="spec rust rattle go csharp fresh q1 q2 q3">
         <div class="visual">
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 642" role="group" aria-label="Where the experiment cuts the agent corridor, tall layout. An agent call enters the corridor. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits alone inside a dashed box marking the Rattle proof target. Rattle's own trusted base lies outside that box, beneath the proof: trusted, not proved. Step 3, the human gate and Go I/O, stays out of the proof. The gateway's I/O is not ported. The remote host is unmodeled. Rattle's own trusted base is drawn below, outside the proof target. Select a block to read about it."><defs><marker id="rta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+          <p class="ex"><strong>Example:</strong> a small classifier decides whether an agent command reads (<code>ip route show</code>), modifies (<code>ip link set</code>) or touches a secret path (denied). Agents build it twice from one frozen spec: Rust with tests and fuzzing, Rattle with formal proofs. Go is the live behaviour to match; legacy C# supplies 21,047 test cases.</p>
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 716" role="group" aria-label="The experiment at a glance, tall layout. One frozen spec feeds two builds: Arm A in Rust with tests and fuzzing, and Arm B in Rattle with formal proofs. Both are checked against live Go behaviour, 21,047 legacy C# test cases and fresh unseen cases. Three questions come out: does the proof catch bugs tests miss, how much more does building and changing rules cost, and where does the spec miss human intent. Select a block to read about it."><defs><marker id="v1ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <g class="hit" data-k="spec" aria-label="One frozen spec"><rect class="sh box" x="100" y="4" width="200" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">One frozen spec</text><text class="su" x="200" y="50" text-anchor="middle">Same text, model, budget</text></g>
+            <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#v1ta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#v1ta)"/>
+            <g class="hit" data-k="rust" aria-label="Arm A, Rust with tests and fuzzing"><rect class="sh acc" x="4" y="96" width="190" height="92" rx="8"/><text class="lb c" x="16" y="118">ARM A</text><text class="ti2" x="16" y="142">Rust</text><text class="su" x="16" y="164">Tests and fuzzing</text></g>
+            <g class="hit" data-k="rattle" aria-label="Arm B, Rattle with formal proofs"><rect class="sh ops" x="206" y="96" width="190" height="92" rx="8"/><text class="lb i" x="218" y="118">ARM B</text><text class="ti2 i" x="218" y="142">Rattle</text><text class="su" x="218" y="164">Formal proofs</text></g>
+            <path class="ln" d="M100 188 L100 216" marker-end="url(#v1ta)"/><path class="ln" d="M300 188 L300 216" marker-end="url(#v1ta)"/>
+            <rect class="bench" x="4" y="220" width="392" height="230" rx="10"/><text class="lb" x="16" y="242">BOTH CHECKED AGAINST</text>
+            <g class="hit" data-k="go" aria-label="Live Go behaviour"><rect class="sh run" x="16" y="254" width="368" height="56" rx="8"/><text class="ti2" x="28" y="278">Live Go behaviour</text><text class="su" x="28" y="298">The reference to match</text></g>
+            <g class="hit" data-k="csharp" aria-label="21,047 legacy C# cases"><rect class="sh box" x="16" y="318" width="368" height="56" rx="8"/><text class="ti2" x="28" y="342">21,047 legacy C# cases</text><text class="su" x="28" y="362">Recorded by the old version</text></g>
+            <g class="hit" data-k="fresh" aria-label="Fresh unseen cases"><rect class="sh box" x="16" y="382" width="368" height="56" rx="8"/><text class="ti2" x="28" y="406">Fresh unseen cases</text><text class="su" x="28" y="426">Written after the spec froze</text></g>
+            <path class="ln" d="M200 450 L200 480" marker-end="url(#v1ta)"/><text class="lb" x="4" y="498">3 QUESTIONS ANSWERED</text>
+            <g class="hit" data-k="q1" aria-label="Question 1, does the proof catch bugs tests miss"><rect class="sh qn" x="4" y="508" width="392" height="62" rx="8"/><text class="ti2" x="16" y="532">1  Catches more bugs?</text><text class="su" x="16" y="554">Does the proof catch bugs tests miss?</text></g>
+            <g class="hit" data-k="q2" aria-label="Question 2, how much more does building and changing rules cost"><rect class="sh qn" x="4" y="578" width="392" height="62" rx="8"/><text class="ti2" x="16" y="602">2  Costs more?</text><text class="su" x="16" y="624">How much more does building and changing rules cost?</text></g>
+            <g class="hit" data-k="q3" aria-label="Question 3, where does the spec miss human intent"><rect class="sh qn" x="4" y="648" width="392" height="62" rx="8"/><text class="ti2" x="16" y="672">3  Intent gaps?</text><text class="su" x="16" y="694">Where does the spec miss human intent?</text></g>
+          </svg></div>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 380" role="group" aria-label="The experiment at a glance, wide layout. From the left, one frozen spec feeds two builds: Arm A in Rust with tests and fuzzing, and Arm B in Rattle with formal proofs. Both are checked against live Go behaviour, 21,047 legacy C# test cases and fresh unseen cases. On the right, three questions: does the proof catch bugs tests miss, how much more does building and changing rules cost, and where does the spec miss human intent. Select a block to read about it."><defs><marker id="v1wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <g class="hit" data-k="spec" aria-label="One frozen spec"><rect class="sh box" x="4" y="140" width="150" height="100" rx="8"/><text class="ti2" x="16" y="168">One frozen</text><text class="ti2" x="16" y="186">spec</text><text class="su" x="16" y="210">Same text, model,</text><text class="su" x="16" y="226">same budget</text></g>
+            <path class="ln" d="M154 178 C176 178 176 100 196 100" marker-end="url(#v1wa)"/><path class="ln" d="M154 202 C176 202 176 280 196 280" marker-end="url(#v1wa)"/>
+            <g class="hit" data-k="rust" aria-label="Arm A, Rust with tests and fuzzing"><rect class="sh acc" x="200" y="44" width="226" height="112" rx="8"/><text class="lb c" x="212" y="68">ARM A</text><text class="ti2" x="212" y="96">Rust</text><text class="su" x="212" y="120">Tests and fuzzing</text><text class="su" x="212" y="138">The usual way</text></g>
+            <g class="hit" data-k="rattle" aria-label="Arm B, Rattle with formal proofs"><rect class="sh ops" x="200" y="224" width="226" height="112" rx="8"/><text class="lb i" x="212" y="248">ARM B</text><text class="ti2 i" x="212" y="276">Rattle</text><text class="su" x="212" y="300">Formal proofs</text><text class="su" x="212" y="318">Code plus a checked proof</text></g>
+            <path class="ln" d="M426 100 L458 100" marker-end="url(#v1wa)"/><path class="ln" d="M426 280 L458 280" marker-end="url(#v1wa)"/>
+            <rect class="bench" x="462" y="8" width="262" height="364" rx="10"/><text class="lb" x="478" y="32">BOTH CHECKED AGAINST</text>
+            <g class="hit" data-k="go" aria-label="Live Go behaviour"><rect class="sh run" x="474" y="48" width="238" height="92" rx="8"/><text class="ti2" x="486" y="76">Live Go behaviour</text><text class="su" x="486" y="100">The reference to match</text><text class="su" x="486" y="118">Both builds must agree</text></g>
+            <g class="hit" data-k="csharp" aria-label="21,047 legacy C# cases"><rect class="sh box" x="474" y="152" width="238" height="92" rx="8"/><text class="ti2" x="486" y="180">21,047 legacy C# cases</text><text class="su" x="486" y="204">Recorded by the old version</text><text class="su" x="486" y="222">Never looser than C#</text></g>
+            <g class="hit" data-k="fresh" aria-label="Fresh unseen cases"><rect class="sh box" x="474" y="256" width="238" height="104" rx="8"/><text class="ti2" x="486" y="284">Fresh unseen cases</text><text class="su" x="486" y="308">Written after the spec froze</text><text class="su" x="486" y="326">Allow and deny, plus fuzzing</text></g>
+            <path class="ln" d="M724 190 C744 190 744 96 760 96" marker-end="url(#v1wa)"/><path class="ln" d="M724 190 L760 190" marker-end="url(#v1wa)"/><path class="ln" d="M724 190 C744 190 744 304 760 304" marker-end="url(#v1wa)"/>
+            <text class="lb" x="768" y="32">3 QUESTIONS ANSWERED</text>
+            <g class="hit" data-k="q1" aria-label="Question 1, does the proof catch bugs tests miss"><rect class="sh qn" x="764" y="48" width="232" height="96" rx="8"/><text class="ti2" x="776" y="76">1  Catches more bugs?</text><text class="su" x="776" y="100">Does the proof catch bugs</text><text class="su" x="776" y="118">that tests miss?</text></g>
+            <g class="hit" data-k="q2" aria-label="Question 2, how much more does building and changing rules cost"><rect class="sh qn" x="764" y="156" width="232" height="96" rx="8"/><text class="ti2" x="776" y="184">2  Costs more?</text><text class="su" x="776" y="208">How much more does building</text><text class="su" x="776" y="226">and changing rules cost?</text></g>
+            <g class="hit" data-k="q3" aria-label="Question 3, where does the spec miss human intent"><rect class="sh qn" x="764" y="264" width="232" height="96" rx="8"/><text class="ti2" x="776" y="292">3  Intent gaps?</text><text class="su" x="776" y="316">Where does the spec miss</text><text class="su" x="776" y="334">human intent?</text></g>
+          </svg></div>
+        </div>
+        <div class="panels" aria-live="polite">
+          <p class="hint" hidden>Select a block, or step through all 9.</p>
+          <div class="tour" hidden><button type="button" class="tprev">Back</button><span class="tstep"></span><button type="button" class="tnext p">Next</button></div>
+          <section class="pn" data-for="spec"><h3>One frozen spec</h3><p>A written description of what the classifier must do, locked before any agent starts. Both builds get the same text, model and budget.</p></section>
+          <section class="pn" data-for="rust"><h3>Rust: tests and fuzzing</h3><p>The control. An agent writes fresh Rust, checked by example tests and a fuzzer that feeds it random inputs.</p></section>
+          <section class="pn" data-for="rattle" data-default><h3>Rattle: code plus a formal proof</h3><p>The candidate. The agent writes the code and a machine-checked proof that it matches the spec on every input, not just tested ones. Similar in spirit to AWS Cedar.</p></section>
+          <section class="pn" data-for="go"><h3>Live Go behaviour</h3><p>The classifier running today is written in Go. Both new builds must agree with it.</p></section>
+          <section class="pn" data-for="csharp"><h3>21,047 legacy C# cases</h3><p>An older C# version left 21,047 recorded test vectors. Go is deliberately stricter in 12,298 divergences across 5,046 of them, so Go wins there. Neither new build may be looser than C#.</p></section>
+          <section class="pn" data-for="fresh"><h3>Fresh unseen cases</h3><p>Allow and deny cases written after the spec is frozen, plus fuzzing. They include allowed commands, so a classifier that denies everything fails.</p></section>
+          <section class="pn" data-for="q1"><h3>Does the proof catch bugs tests miss?</h3><p>Measured by mutation testing: bugs caught only by proofs. Gated until Stage 1 passes.</p></section>
+          <section class="pn" data-for="q2"><h3>How much more does it cost?</h3><p>Five costs per build: bootstrap, implementation, proof, review, repair. Rule evolution adds five hidden rule changes to measure upkeep.</p></section>
+          <section class="pn" data-for="q3"><h3>Where does the spec miss intent?</h3><p>A blind reviewer from another model family compares the spec with what a human meant. A proof cannot do this.</p></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec tight" id="decision" aria-labelledby="dc-h"><div class="eyebrow">What it decides</div><h2 id="dc-h">The adoption rule</h2>
+      <p class="decide">If Rattle catches defects that tests and fuzzing miss, at an acceptable build and rule-evolution cost, formal proofs earn a slot in our factory for small critical kernels, like AWS Cedar. If not, we stay on tested Rust and Go, and know why.</p>
+    </section>
+
+    <section class="sec tight" id="status" aria-labelledby="st-h"><div class="eyebrow">Where it stands</div><h2 id="st-h">Passed, next, gated</h2>
+      <ol class="road">
+        <li class="rd-pass"><span class="badge run">Passed</span><b>Stage 0 &middot; 21 Dec 2026</b><span>Rattle bootstrapped in a sandbox in <strong>4h 07m 07s</strong>, <strong>7.7 GiB</strong> disk allocated (16.9 GiB apparent, cap 45 GB). Baseline <code>cat</code> and <code>Vec</code> contract tests passed <strong>9/9</strong> in 28.5s. <a href="#checkpoint-log">Receipts</a></span></li>
+        <li class="rd-next"><span class="badge nx">Next</span><b>Stage 1</b><span>Bounded policy spike, Rust vs. Rattle: memory safety (<code>L1</code>), then policy proofs (<code>L3</code>/<code>L4</code>).</span></li>
+        <li class="rd-gated"><span class="badge gated">Gated</span><b>Review</b><span>Blind cross-family audit of Spec vs. Intent.</span></li>
+        <li class="rd-gated"><span class="badge gated">Gated</span><b>Follow-up</b><span><strong>Mutation testing</strong> (bugs caught only by proofs) and <strong>rule evolution</strong> (5 hidden rule changes measuring maintenance cost).</span></li>
+      </ol>
+    </section>
+
+    <section class="sec tight" id="corridor-cut" aria-labelledby="cc-h"><div class="eyebrow">Where it fits</div><h2 id="cc-h">Where this classifier sits in the Agent Corridor</h2>
+      <div class="stage wide" id="cut" data-order="step1 step2 step3 io remote tcb">
+        <div class="visual">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 642" role="group" aria-label="Where the classifier sits in the agent corridor, tall layout. An agent call enters the corridor. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits alone inside a dashed box marking the Rattle proof target. Step 3, the human gate and Go I/O, stays in Go. The gateway's I/O is not ported. The remote host is not modeled. Rattle's own trusted base is drawn below, outside the proof target. Select a block to read about it."><defs><marker id="rta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
             <text class="lb" x="16" y="18">AGENT CALL</text><path class="ln" d="M200 24 L200 38" marker-end="url(#rta)"/>
             <rect class="cor" x="4" y="42" width="392" height="390" rx="10"/><text class="ti c" x="16" y="66">Agent corridor</text>
             <g class="hit" data-k="step1" aria-label="Step 1, identity to tool, enforced"><rect class="sh run" x="16" y="78" width="368" height="64" rx="8"/><text class="ti2" x="28" y="102">1  Identity → tool</text><text class="su" x="28" y="126">Go gateway, before anything runs</text><text class="tg run" x="372" y="102" text-anchor="end">ENFORCED</text></g>
             <path class="ln" d="M200 142 L200 158" marker-end="url(#rta)"/>
             <rect class="rz" x="10" y="162" width="380" height="110" rx="10"/><text class="lb i" x="22" y="180">RATTLE PROOF TARGET</text>
-            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="16" y="190" width="368" height="72" rx="8"/><text class="ti2" x="28" y="214">2  Effect classifier</text><text class="su" x="28" y="240">Pure, no FFI: read, write, secret</text><text class="tg shd" x="372" y="214" text-anchor="end">OBSERVES TODAY</text></g>
+            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="16" y="190" width="368" height="72" rx="8"/><text class="ti2" x="28" y="214">2  Effect classifier</text><text class="su" x="28" y="240">Pure logic: read, modify, secret</text><text class="tg shd" x="372" y="214" text-anchor="end">OBSERVES TODAY</text></g>
             <path class="ln" d="M200 272 L200 288" marker-end="url(#rta)"/>
-            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, out of the proof"><rect class="sh gat" x="16" y="292" width="368" height="56" rx="8"/><text class="ti2" x="28" y="314">3  Human gate + Go I/O</text><text class="su" x="28" y="336">Approval, transport and logs stay in Go</text><text class="tg gat" x="372" y="314" text-anchor="end">OUT OF PROOF</text></g>
+            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, stays in Go"><rect class="sh gat" x="16" y="292" width="368" height="56" rx="8"/><text class="ti2" x="28" y="314">3  Human gate + Go I/O</text><text class="su" x="28" y="336">Approval, transport and logs stay in Go</text><text class="tg gat" x="372" y="314" text-anchor="end">STAYS IN GO</text></g>
             <g class="hit" data-k="io" aria-label="Gateway I/O, not ported"><rect class="sh gat" x="16" y="358" width="368" height="62" rx="8"/><text class="ti2" x="28" y="380">Gateway I/O</text><text class="su" x="28" y="404">SSH, MCP, NATS, HTTP, crypto, processes</text><text class="tg gat" x="372" y="380" text-anchor="end">NOT PORTED</text></g>
             <path class="ln" d="M200 432 L200 450" marker-end="url(#rta)"/>
-            <g class="hit" data-k="remote" aria-label="Remote host, unmodeled"><rect class="sh bad" x="4" y="454" width="392" height="72" rx="8"/><text class="ti2" x="16" y="480">Remote host</text><text class="su" x="16" y="506">Real shells, GNU flags, symlinks</text><text class="tg bad" x="384" y="480" text-anchor="end">UNMODELED</text></g>
+            <g class="hit" data-k="remote" aria-label="Remote host, not modeled"><rect class="sh gat" x="4" y="454" width="392" height="72" rx="8"/><text class="ti2" x="16" y="480">Remote host</text><text class="su" x="16" y="506">Real shells, GNU flags, symlinks</text><text class="tg gat" x="384" y="480" text-anchor="end">NOT MODELED</text></g>
             <text class="lb i" x="4" y="556">BENEATH THE PROOF: TRUSTED, NOT PROVED</text>
-            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, outside the proof target, unaudited"><rect class="sh ops" x="4" y="566" width="392" height="66" rx="8"/><text class="ti2" x="16" y="590">Rattle's own trusted base</text><text class="su" x="16" y="614">Frontend, AnTT kernel, x86-64 model</text><text class="tg ops" x="384" y="590" text-anchor="end">UNAUDITED</text></g>
+            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, outside the proof target"><rect class="sh ops" x="4" y="566" width="392" height="66" rx="8"/><text class="ti2" x="16" y="590">Rattle's own trusted base</text><text class="su" x="16" y="614">Front end, proof kernel, CPU model</text><text class="tg ops" x="384" y="590" text-anchor="end">TRUSTED</text></g>
           </svg></div>
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 404" role="group" aria-label="Where the experiment cuts the agent corridor, wide layout. An agent call enters the corridor from the left. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits alone inside a dashed box marking the Rattle proof target. Rattle's own trusted base lies outside that box, beneath the proof: trusted, not proved. Step 3, the human gate and Go I/O, stays out of the proof, and the gateway's I/O is not ported. On the right, the remote host is unmodeled. Select a block to read about it."><defs><marker id="rwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 404" role="group" aria-label="Where the classifier sits in the agent corridor, wide layout. An agent call enters the corridor from the left. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits alone inside a dashed box marking the Rattle proof target. Rattle's own trusted base lies outside that box, beneath the proof. Step 3, the human gate and Go I/O, stays in Go, and the gateway's I/O is not ported. On the right, the remote host is not modeled. Select a block to read about it."><defs><marker id="rwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
             <rect class="box" x="4" y="96" width="106" height="60" rx="8"/><text class="ti2" x="16" y="122">Agent</text><text class="ti2" x="16" y="140">call</text><path class="ln" d="M110 126 L126 126" marker-end="url(#rwa)"/>
             <rect class="cor" x="130" y="8" width="630" height="290" rx="10"/><text class="ti c" x="146" y="34">Agent corridor</text>
             <g class="hit" data-k="step1" aria-label="Step 1, identity to tool, enforced"><rect class="sh run" x="146" y="56" width="176" height="140" rx="8"/><text class="ti2" x="158" y="82">1  Identity → tool</text><text class="su" x="158" y="106">Go gateway, before</text><text class="su" x="158" y="124">anything runs</text><text class="tg run" x="158" y="182">ENFORCED</text></g>
             <path class="ln" d="M322 126 L334 126" marker-end="url(#rwa)"/>
             <rect class="rz" x="338" y="46" width="234" height="150" rx="10"/><text class="lb i" x="350" y="64">RATTLE PROOF TARGET</text>
-            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="350" y="74" width="210" height="110" rx="8"/><text class="ti2" x="362" y="98">2  Effect classifier</text><text class="su" x="362" y="120">Pure, no FFI: read,</text><text class="su" x="362" y="138">write, secret</text><text class="tg shd" x="362" y="170">OBSERVES TODAY</text></g>
+            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="350" y="74" width="210" height="110" rx="8"/><text class="ti2" x="362" y="98">2  Effect classifier</text><text class="su" x="362" y="120">Pure logic: read,</text><text class="su" x="362" y="138">modify, secret</text><text class="tg shd" x="362" y="170">OBSERVES TODAY</text></g>
             <path class="ln" d="M572 126 L584 126" marker-end="url(#rwa)"/>
-            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, out of the proof"><rect class="sh gat" x="588" y="56" width="160" height="130" rx="8"/><text class="ti2" x="600" y="82">3  Human gate</text><text class="ti2" x="600" y="100">+ Go I/O</text><text class="su" x="600" y="124">Approval, transport</text><text class="su" x="600" y="142">and logs stay in Go</text><text class="tg gat" x="600" y="174">OUT OF PROOF</text></g>
+            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, stays in Go"><rect class="sh gat" x="588" y="56" width="160" height="130" rx="8"/><text class="ti2" x="600" y="82">3  Human gate</text><text class="ti2" x="600" y="100">+ Go I/O</text><text class="su" x="600" y="124">Approval, transport</text><text class="su" x="600" y="142">and logs stay in Go</text><text class="tg gat" x="600" y="174">STAYS IN GO</text></g>
             <g class="hit" data-k="io" aria-label="Gateway I/O, not ported"><rect class="sh gat" x="588" y="194" width="160" height="94" rx="8"/><text class="ti2" x="600" y="216">Gateway I/O</text><text class="tg gat" x="600" y="234">NOT PORTED</text><text class="su" x="600" y="256">SSH, MCP, NATS, HTTP,</text><text class="su" x="600" y="274">crypto, processes</text></g>
             <path class="ln" d="M760 126 L786 126" marker-end="url(#rwa)"/>
-            <g class="hit" data-k="remote" aria-label="Remote host, unmodeled"><rect class="sh bad" x="790" y="56" width="206" height="140" rx="8"/><text class="ti2" x="802" y="82">Remote host</text><text class="su" x="802" y="106">Real shells, GNU flag</text><text class="su" x="802" y="124">parsing, symlinks</text><text class="tg bad" x="802" y="182">UNMODELED</text></g>
+            <g class="hit" data-k="remote" aria-label="Remote host, not modeled"><rect class="sh gat" x="790" y="56" width="206" height="140" rx="8"/><text class="ti2" x="802" y="82">Remote host</text><text class="su" x="802" y="106">Real shells, GNU flag</text><text class="su" x="802" y="124">parsing, symlinks</text><text class="tg gat" x="802" y="182">NOT MODELED</text></g>
             <path class="lnd" d="M455 196 L455 318"/><text class="lb i" x="447" y="246" text-anchor="end">BENEATH THE PROOF:</text><text class="lb i" x="447" y="262" text-anchor="end">TRUSTED, NOT PROVED</text>
-            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, outside the proof target, unaudited"><rect class="sh ops" x="338" y="318" width="234" height="80" rx="8"/><text class="ti2" x="350" y="342">Rattle's own trusted base</text><text class="su" x="350" y="364">Frontend, AnTT kernel,</text><text class="su" x="350" y="384">x86-64 model</text><text class="tg ops" x="560" y="384" text-anchor="end">UNAUDITED</text></g>
+            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, outside the proof target"><rect class="sh ops" x="338" y="318" width="234" height="80" rx="8"/><text class="ti2" x="350" y="342">Rattle's own trusted base</text><text class="su" x="350" y="364">Front end, proof kernel,</text><text class="su" x="350" y="384">CPU model</text><text class="tg ops" x="560" y="384" text-anchor="end">TRUSTED</text></g>
           </svg></div>
           <p class="cap">Only the dashed box would be proved, not the trusted base beneath it.</p>
         </div>
@@ -299,88 +382,29 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <p class="hint" hidden>Select a block, or step through all 6.</p>
           <div class="tour" hidden><button type="button" class="tprev">Back</button><span class="tstep"></span><button type="button" class="tnext p">Next</button></div>
           <section class="pn" data-for="step1"><span class="badge enf">Enforced</span><h3>Step 1: may this identity call this tool?</h3><dl><dt>Today</dt><dd>Enforced by the Go gateway before anything runs.</dd><dt>In this experiment</dt><dd class="edge">Untouched: not ported, not proved.</dd></dl></section>
-          <section class="pn" data-for="step2" data-default><span class="badge obs">Observes</span><h3>Step 2: what does this call do?</h3><dl><dt>Today</dt><dd>In shadow it labels <code>ip route show</code> a read, <code>ip link set</code> a write. It does not block.</dd><dt>Secret paths</dt><dd>A separate heuristic guard enforces denial of reads like <code>/demo/secrets/token.txt</code>.</dd><dt>Why Rattle here</dt><dd>No I/O, no FFI: a proof could reach x86-64 bytes.</dd><dt>Where it ends</dt><dd class="edge">Bytes matching the spec is not the spec matching intent.</dd></dl></section>
-          <section class="pn" data-for="tcb"><span class="badge gated">Trusted, unaudited</span><h3>Rattle's own trusted base</h3><ul><li>A trusted frontend from source to MIR.</li><li>An AnTT kernel that has not been audited.</li><li>An x86-64 Linux model that is tested, not proved.</li><li>Stack overflow aborts the process instead of returning a verdict.</li></ul><dl><dt>Where it ends</dt><dd class="edge">Rattle says it is not security-audited. A proof is only as strong as this base. Source: <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">its threat model</a>.</dd></dl></section>
+          <section class="pn" data-for="step2" data-default><span class="badge obs">Observes</span><h3>Step 2: what does this call do?</h3><dl><dt>Today</dt><dd>In shadow it labels <code>ip route show</code> a read and <code>ip link set</code> a write. It does not block.</dd><dt>Why Rattle here</dt><dd>Pure logic with no outside calls, so a proof can reach the compiled program.</dd><dt>Where it ends</dt><dd class="edge">Code matching the spec is not the spec matching intent.</dd></dl></section>
           <section class="pn" data-for="step3"><span class="badge rule">Written rule</span><h3>Step 3: the human gate and Go I/O</h3><dl><dt>Today</dt><dd>Whether a person must be asked is a written judgement. Approval, transport and logs are Go.</dd><dt>In this experiment</dt><dd class="edge">Outside every proof. A verified verdict still travels through unverified code.</dd></dl></section>
-          <section class="pn" data-for="io"><span class="badge design">Not ported</span><h3>Why not port the whole gateway</h3><ul><li>Rattle has no SSH, crypto, NATS or HTTP ecosystem to build on.</li><li>Its standard library cannot spawn processes, and a gateway must.</li><li>Each FFI call enters as an axiom, which breaks the end-to-end proof to x86-64.</li><li>Rattle is explicitly not security-audited, so it cannot carry the gateway's trust.</li></ul></section>
-          <section class="pn" data-for="remote"><span class="badge open">Unmodeled</span><h3>The remote host</h3><dl><dt>What runs there</dt><dd>Real <code>bash</code> or <code>busybox</code>, GNU flag parsing and a filesystem with symlinks.</dd><dt>Where it ends</dt><dd class="edge">The verdict is about a string. A proved classifier can still misjudge what the host does with it.</dd></dl></section>
+          <section class="pn" data-for="io"><span class="badge design">Not ported</span><h3>Why not port the whole gateway</h3><ul><li>Rattle has no SSH, crypto, NATS or HTTP ecosystem to build on.</li><li>Its standard library cannot spawn processes, and a gateway must.</li><li>Each foreign call enters as an axiom, which breaks the end-to-end proof.</li><li>Rattle is explicitly not security-audited, so it cannot carry the gateway's trust.</li></ul></section>
+          <section class="pn" data-for="remote"><span class="badge design">Not modeled</span><h3>The remote host</h3><dl><dt>What runs there</dt><dd>Real <code>bash</code> or <code>busybox</code>, GNU flag parsing and a filesystem with symlinks.</dd><dt>Where it ends</dt><dd class="edge">The verdict is about a string. A proved classifier can still misjudge what the host does with it.</dd></dl></section>
+          <section class="pn" data-for="tcb"><span class="badge gated">Trusted, unaudited</span><h3>Rattle's own trusted base</h3><ul><li>A trusted frontend from source to MIR.</li><li>An AnTT kernel that has not been audited.</li><li>An x86-64 Linux model that is tested, not proved.</li><li>Stack overflow aborts the process instead of returning a verdict.</li></ul><dl><dt>Where it ends</dt><dd class="edge">Rattle says it is not security-audited. A proof is only as strong as this base. Source: <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">its threat model</a>.</dd></dl></section>
         </div>
       </div>
+      <ul class="takeaways"><li><a href="corridor.html">Corridor</a></li><li><a href="factory.html">Dev Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="evidence.html">Evidence</a></li></ul>
     </section>
 
-    <section class="sec tight" id="sinapsi" aria-labelledby="si-h"><div class="eyebrow">Where it sits in Sinapsi</div><h2 id="si-h">The pages it leans on</h2>
-      <ul class="takeaways"><li><a href="corridor.html">Corridor</a>: Step 2, shadow first</li><li><a href="factory.html">Dev Factory</a>: tracked runs, control arm</li><li><a href="governance.html">Governance</a>: enforced, observed, written</li><li><a href="knowledge.html">Knowledge</a>: Canon, specs</li><li><a href="evidence.html">Evidence</a>: claims, negative results</li><li><a href="./">Overview</a></li></ul>
+    <section class="sec tight" id="limits" aria-labelledby="li-h">
+      <div class="limits tight"><h3 id="li-h">Honest limits</h3><ul>
+        <li><strong>Not a production upgrade.</strong> No arm results yet: Stage 0 only proved the toolchain builds. Corpus counts are historical.</li>
+        <li><strong>Rattle is unaudited</strong> and has known soundness holes, per its <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>.</li>
+        <li><strong>Proofs check code against the spec,</strong> not the spec against intent, and not real remote shells or symlinks.</li>
+        <li><strong>Exploratory case study:</strong> one operator, agent-built code, one Rust control.</li>
+      </ul></div>
     </section>
 
-    <section class="sec tight" id="protocol" aria-labelledby="pt-h"><div class="eyebrow">Protocol v2.1, pre-registered</div><h2 id="pt-h">How the benchmark would run</h2>
-      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="How the benchmark would run, tall layout. One written spec, frozen before any run, feeds two arms: a control arm in fresh Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. Results go to three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="box" x="100" y="4" width="200" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">One written spec</text><text class="su" x="200" y="50" text-anchor="middle">Frozen before any run</text>
-        <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#bta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#bta)"/>
-        <rect class="box" x="4" y="96" width="190" height="88" rx="8"/><text class="lb" x="16" y="118">CONTROL ARM</text><text class="ti2" x="16" y="142">Fresh Rust</text><text class="su" x="16" y="164">Same model and budget</text>
-        <rect class="ops" x="206" y="96" width="190" height="88" rx="8"/><text class="lb i" x="218" y="118">CANDIDATE ARM</text><text class="ti2 i" x="218" y="142">Rattle + AnTT</text><text class="su" x="218" y="164">Proof to x86-64 bytes</text>
-        <path class="ln" d="M100 184 L100 212" marker-end="url(#bta)"/><path class="ln" d="M300 184 L300 212" marker-end="url(#bta)"/>
-        <rect class="cor" x="4" y="218" width="392" height="258" rx="10"/><text class="ti c" x="16" y="242">Test bench</text>
-        <rect class="box" x="16" y="254" width="368" height="64" rx="8"/><text class="ti2" x="28" y="278">Byte-framed Go driver</text><text class="su" x="28" y="302">Raw bytes in; JSON stays outside Rattle</text>
-        <text class="lb" x="16" y="340">AGAINST</text><path class="ln" d="M200 348 L200 324" marker-end="url(#bta)"/>
-        <rect class="run" x="16" y="350" width="116" height="112" rx="8"/><text class="ti2" x="26" y="374">Go reference</text><text class="su" x="26" y="398">Behaviour</text><text class="su" x="26" y="416">to match</text>
-        <rect class="box" x="142" y="350" width="116" height="112" rx="8"/><text class="ti2" x="152" y="374">C# floor</text><text class="su" x="152" y="398">21,047 vectors</text><text class="su" x="152" y="416">12,298 Go</text><text class="su" x="152" y="434">deltas</text>
-        <rect class="box" x="268" y="350" width="116" height="112" rx="8"/><text class="ti2" x="278" y="374">Held-out</text><text class="su" x="278" y="398">Allow and deny</text><text class="su" x="278" y="416">cases, plus</text><text class="su" x="278" y="434">a fuzzer</text>
-        <path class="ln" d="M200 476 L200 504" marker-end="url(#bta)"/><text class="lb" x="4" y="520">3 SEPARATE SCORECARDS</text>
-        <rect class="acc" x="4" y="530" width="392" height="68" rx="8"/><text class="ti2 c" x="16" y="554">1  Compatibility</text><text class="su" x="16" y="578">Match Go on every vector; never looser than C#</text>
-        <rect class="bad" x="4" y="608" width="392" height="68" rx="8"/><text class="ti2 r" x="16" y="632">2  Security + blind spec audit</text><text class="su" x="16" y="656">False allows, missed secret denials, overblocking</text>
-        <rect class="shd" x="4" y="686" width="392" height="68" rx="8"/><text class="ti2 a" x="16" y="710">3  Productivity: 5 costs</text><text class="su" x="16" y="734">Bootstrap, implementation, proof, review, repair</text>
-      </svg></div>
-      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 404" role="img" aria-label="How the benchmark would run, wide layout. From the left, one written spec, frozen first, feeds two arms: a control arm in fresh Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in and verdict out, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. On the right, three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="box" x="4" y="164" width="140" height="80" rx="8"/><text class="ti2" x="16" y="192">One written</text><text class="ti2" x="16" y="210">spec</text><text class="su" x="16" y="232">Frozen first</text>
-        <path class="ln" d="M144 192 C160 192 158 134 172 134" marker-end="url(#bwa)"/><path class="ln" d="M144 216 C160 216 158 270 172 270" marker-end="url(#bwa)"/>
-        <rect class="box" x="176" y="88" width="184" height="92" rx="8"/><text class="lb" x="188" y="110">CONTROL ARM</text><text class="ti2" x="188" y="134">Fresh Rust</text><text class="su" x="188" y="158">Same model, same budget</text>
-        <rect class="ops" x="176" y="224" width="184" height="92" rx="8"/><text class="lb i" x="188" y="246">CANDIDATE ARM</text><text class="ti2 i" x="188" y="270">Rattle + AnTT</text><text class="su" x="188" y="294">Proof to x86-64 bytes</text>
-        <rect class="cor" x="392" y="8" width="240" height="388" rx="10"/><text class="ti c" x="408" y="34">Test bench</text>
-        <path class="ln" d="M360 134 C382 134 380 82 400 82" marker-end="url(#bwa)"/><path class="ln" d="M360 270 C386 270 382 108 400 108" marker-end="url(#bwa)"/>
-        <rect class="box" x="404" y="48" width="216" height="92" rx="8"/><text class="ti2" x="416" y="72">Byte-framed Go driver</text><text class="su" x="416" y="96">Raw bytes in, verdict out</text><text class="su" x="416" y="116">JSON stays outside Rattle</text>
-        <text class="lb" x="416" y="164">AGAINST</text><path class="ln" d="M512 172 L512 146" marker-end="url(#bwa)"/>
-        <rect class="run" x="404" y="174" width="216" height="54" rx="8"/><text class="ti2" x="416" y="198">Go reference</text><text class="su" x="416" y="218">The behaviour to match</text>
-        <rect class="box" x="404" y="238" width="216" height="72" rx="8"/><text class="ti2" x="416" y="262">C# floor</text><text class="su" x="416" y="282">21,047 vectors</text><text class="su" x="416" y="300">12,298 Go deltas</text>
-        <rect class="box" x="404" y="320" width="216" height="64" rx="8"/><text class="ti2" x="416" y="344">Held-out cases + fuzzer</text><text class="su" x="416" y="366">Allow and deny, fresh seed</text>
-        <path class="ln" d="M632 196 C652 196 650 96 668 96" marker-end="url(#bwa)"/><path class="ln" d="M632 204 L668 204" marker-end="url(#bwa)"/><path class="ln" d="M632 212 C652 212 650 312 668 312" marker-end="url(#bwa)"/>
-        <text class="lb" x="672" y="30">3 SEPARATE SCORECARDS</text>
-        <rect class="acc" x="672" y="48" width="324" height="96" rx="8"/><text class="ti2 c" x="686" y="74">1  Compatibility</text><text class="su" x="686" y="98">Match Go on every vector,</text><text class="su" x="686" y="118">never looser than the C# floor</text>
-        <rect class="bad" x="672" y="156" width="324" height="96" rx="8"/><text class="ti2 r" x="686" y="182">2  Security + blind spec audit</text><text class="su" x="686" y="206">False allows, missed secret denials,</text><text class="su" x="686" y="226">overblocking; blind Spec vs. Intent</text>
-        <rect class="shd" x="672" y="264" width="324" height="96" rx="8"/><text class="ti2 a" x="686" y="290">3  Productivity: 5 costs</text><text class="su" x="686" y="314">Bootstrap, implementation, proof,</text><text class="su" x="686" y="334">review and repair, per arm</text>
-      </svg></div>
-      <p class="cap">Stage 1 leaves out output sanitization: it copies .NET quirks, not policy. Byte framing keeps invalid UTF-8 branches testable.</p>
-    </section>
-
-    <section class="sec tight" id="next" aria-labelledby="nx-h"><div class="eyebrow">What is next</div><h2 id="nx-h">Four gated stages</h2>
-      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 472" role="img" aria-label="Four gated stages, tall layout. Stage 0, sandbox bootstrap of Rattle and AnTT on x86-64-v3, passed; its gate was at most 45 GB of disk and the cat test plus a minimal contract passing. Stage 1, the policy spike, is next; its gate is zero Go mismatches on covered vectors and proof within budget. The blind spec review is gated; its gate is zero unresolved Spec vs. Intent gaps. Stage 2, the full gate replay, is gated; its gate is zero false allows and zero missed secret-path denials."><defs><marker id="sta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="run" x="4" y="8" width="220" height="96" rx="8"/><text class="lb" x="14" y="30">STAGE 0</text><text class="tg run" x="214" y="30" text-anchor="end">PASSED</text><text class="ti2" x="14" y="58">Sandbox bootstrap</text><text class="su" x="14" y="82">Rattle + AnTT, 4h 07m</text>
-        <path class="lnd" d="M224 56 L236 56"/><rect class="box" x="236" y="8" width="160" height="96" rx="8"/><text class="lb a" x="246" y="30">GATE · PASS</text><text class="rv" x="246" y="54">7.7 GiB disk,</text><text class="rv" x="246" y="72">cat + vec 9/9</text>
-        <path class="ln" d="M114 104 L114 124" marker-end="url(#sta)"/>
-        <rect class="acc" x="4" y="128" width="220" height="96" rx="8"/><text class="lb" x="14" y="150">STAGE 1</text><text class="tg nx" x="214" y="150" text-anchor="end">NEXT</text><text class="ti2" x="14" y="178">Policy spike</text><text class="su" x="14" y="202">Path policy, verdicts, lexer</text>
-        <path class="lnd" d="M224 176 L236 176"/><rect class="box" x="236" y="128" width="160" height="96" rx="8"/><text class="lb a" x="246" y="150">GATE</text><text class="rv" x="246" y="174">0 covered Go</text><text class="rv" x="246" y="192">mismatches,</text><text class="rv" x="246" y="210">proof in budget</text>
-        <path class="ln" d="M114 224 L114 244" marker-end="url(#sta)"/>
-        <rect class="gat" x="4" y="248" width="220" height="96" rx="8"/><text class="lb" x="14" y="270">REVIEW</text><text class="tg gat" x="214" y="270" text-anchor="end">GATED</text><text class="ti2" x="14" y="298">Blind spec review</text><text class="su" x="14" y="322">Cross-family, Spec vs. Intent</text>
-        <path class="lnd" d="M224 296 L236 296"/><rect class="box" x="236" y="248" width="160" height="96" rx="8"/><text class="lb a" x="246" y="270">GATE</text><text class="rv" x="246" y="294">0 unresolved</text><text class="rv" x="246" y="312">Spec vs. Intent</text><text class="rv" x="246" y="330">gaps</text>
-        <path class="ln" d="M114 344 L114 364" marker-end="url(#sta)"/>
-        <rect class="gat" x="4" y="368" width="220" height="96" rx="8"/><text class="lb" x="14" y="390">STAGE 2</text><text class="tg gat" x="214" y="390" text-anchor="end">GATED</text><text class="ti2" x="14" y="418">Full gate replay</text><text class="su" x="14" y="442">Offline shadow, no enforce</text>
-        <path class="lnd" d="M224 416 L236 416"/><rect class="box" x="236" y="368" width="160" height="96" rx="8"/><text class="lb a" x="246" y="390">GATE</text><text class="rv" x="246" y="414">0 false allows,</text><text class="rv" x="246" y="432">0 missed</text><text class="rv" x="246" y="450">secret-path denials</text>
-      </svg></div>
-      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 220" role="img" aria-label="Four gated stages, wide layout, left to right. Stage 0, sandbox bootstrap of Rattle and AnTT on x86-64-v3, passed; its gate was at most 45 GB of disk and the cat test plus a minimal contract passing. Stage 1, the policy spike, is next; its gate is zero Go mismatches on covered vectors and proof within budget. The blind spec review is gated; its gate is zero unresolved Spec vs. Intent gaps. Stage 2, the full gate replay, is gated; its gate is zero false allows and zero missed secret-path denials."><defs><marker id="swa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="run" x="4" y="20" width="222" height="96" rx="8"/><text class="lb" x="16" y="42">STAGE 0</text><text class="tg run" x="214" y="42" text-anchor="end">PASSED</text><text class="ti2" x="16" y="72">Sandbox bootstrap</text><text class="su" x="16" y="96">Rattle + AnTT, 4h 07m</text>
-        <path class="ln" d="M226 68 L256 68" marker-end="url(#swa)"/>
-        <rect class="acc" x="260" y="20" width="222" height="96" rx="8"/><text class="lb" x="272" y="42">STAGE 1</text><text class="tg nx" x="470" y="42" text-anchor="end">NEXT</text><text class="ti2" x="272" y="72">Policy spike</text><text class="su" x="272" y="96">Path policy, verdicts, lexer</text>
-        <path class="ln" d="M482 68 L512 68" marker-end="url(#swa)"/>
-        <rect class="gat" x="516" y="20" width="222" height="96" rx="8"/><text class="lb" x="528" y="42">REVIEW</text><text class="tg gat" x="726" y="42" text-anchor="end">GATED</text><text class="ti2" x="528" y="72">Blind spec review</text><text class="su" x="528" y="96">Cross-family, Spec vs. Intent</text>
-        <path class="ln" d="M738 68 L768 68" marker-end="url(#swa)"/>
-        <rect class="gat" x="772" y="20" width="222" height="96" rx="8"/><text class="lb" x="784" y="42">STAGE 2</text><text class="tg gat" x="982" y="42" text-anchor="end">GATED</text><text class="ti2" x="784" y="72">Full gate replay</text><text class="su" x="784" y="96">Offline shadow, nothing enforced</text>
-        <path class="lnd" d="M115 116 L115 140"/><rect class="box" x="4" y="140" width="222" height="72" rx="8"/><text class="lb a" x="16" y="160">GATE · PASS</text><text class="rv" x="16" y="182">7.7 GiB disk (≤45 GB),</text><text class="rv" x="16" y="200">cat + vec 9/9 passed</text>
-        <path class="lnd" d="M371 116 L371 140"/><rect class="box" x="260" y="140" width="222" height="72" rx="8"/><text class="lb a" x="272" y="160">GATE</text><text class="rv" x="272" y="182">0 mismatches (covered Go),</text><text class="rv" x="272" y="200">proof within budget</text>
-        <path class="lnd" d="M627 116 L627 140"/><rect class="box" x="516" y="140" width="222" height="72" rx="8"/><text class="lb a" x="528" y="160">GATE</text><text class="rv" x="528" y="182">0 unresolved</text><text class="rv" x="528" y="200">Spec vs. Intent gaps</text>
-        <path class="lnd" d="M883 116 L883 140"/><rect class="box" x="772" y="140" width="222" height="72" rx="8"/><text class="lb a" x="784" y="160">GATE</text><text class="rv" x="784" y="182">0 false allows, 0 missed</text><text class="rv" x="784" y="200">secret-path denials</text>
-      </svg></div>
-      <p class="status">Updates land per milestone, negative results included, not on a fixed schedule.</p>
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Method and detail</h2>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
-        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log <small>4 entries, Stage 0 passed</small></summary><div class="dbody">
+        <details class="drawer" id="checkpoint-log"><summary>Stage 0 receipts and checkpoint log <small>4 entries</small></summary><div class="dbody">
           <div class="tbl"><table><thead><tr><th scope="col">When</th><th scope="col">Checkpoint</th></tr></thead><tbody>
             <tr><td>December 2026</td><td>Protocol v1 drafted: Rattle for the corridor's effect classifier only, not the gateway.</td></tr>
             <tr><td>December 2026</td><td>Protocol v2 after cross-family review: staged scope, Go as reference and C# as floor, held-out Allow cases, byte-framed fuzzing driver, three separate axes.</td></tr>
@@ -390,21 +414,20 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <!-- STAGE0_METRICS_SLOT -->
           <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: passed (2026-12-21)</b><span>Bootstrap (<code>./bootstrap.sh</code>, Stages 0 to 5, Stages 4 and 5 reported equal, <code>build/rattle</code> SHA-256 <code>f33002fbf311…</code>): <strong>4h 07m 07s</strong> wall-clock (Stage 0: 22m 07s; Stage 1: 2h 17m 16s; Stage 2: 1h 07m 57s; Stage 3: 13m 38s; Stage 4: 3m 44s; Stage 5: 2m 24s).</span><span>Memory: <strong>7.28 GiB</strong> peak single-process RSS (<code>/usr/bin/time</code>); ~<strong>20.3 GB</strong> observed container total during Stage 1 survey (spot check, not continuous cgroup peak).</span><span>Disk: <strong>7.7 GiB</strong> allocated on disk (<strong>16.9 GiB</strong> apparent size after tests), well under the 45 GB cap.</span><span>Verified checks: first <code>bazel run //tests/programs/cat</code> echoed input in <strong>6m 10s</strong>; follow-up <code>bazel test //tests/programs/cat:all //tests/programs/vec/app:all</code> (including <code>Vec::at</code> <code>requires</code>/<code>ensures</code> contracts, baseline, O3 and interpreter) passed <strong>9/9 in 28.5s</strong>.</span></div>
         </div></details>
-      </div>
-    </section>
-
-    <section class="sec tight" id="limits" aria-labelledby="li-h">
-      <div class="limits tight"><h3 id="li-h">What this page does not show</h3><ul>
-        <li><strong>No arm results yet.</strong> Stage 0 toolchain bootstrap passed; neither Rust nor Rattle policy arm has run and corpus counts are historical.</li>
-        <li><strong>Rattle's properties</strong> beyond Stage 0 come from its <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>; Stage 1 tests real policy proofs.</li>
-        <li><strong>Scope.</strong> One pure step: not the gateway, the host or the spec's fit to intent.</li>
-        <li><strong>Design.</strong> Exploratory case study: one operator, agent-built code, one Rust control arm.</li>
-      </ul></div>
-    </section>
-
-    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Method and detail</h2>
-      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
-      <div class="drawers">
+        <details class="drawer" id="gates-detail"><summary>Stage gates and scorecards <small>4 gates, 3 scorecards</small></summary><div class="dbody">
+          <div class="tbl"><table><thead><tr><th scope="col">Stage</th><th scope="col">Status</th><th scope="col">Gate</th></tr></thead><tbody>
+            <tr><td>Stage 0</td><td><span class="badge run">Passed</span></td><td>Sandbox bootstrap of Rattle and AnTT on x86-64-v3: at most 45 GB of disk, and the <code>cat</code> test plus a minimal contract passing.</td></tr>
+            <tr><td>Stage 1</td><td><span class="badge nx">Next</span></td><td>Policy spike (path policy, verdicts, lexer): zero Go mismatches on covered vectors, proof within budget.</td></tr>
+            <tr><td>Blind spec review</td><td><span class="badge gated">Gated</span></td><td>Cross-family, Spec vs. Intent: zero unresolved gaps.</td></tr>
+            <tr><td>Stage 2</td><td><span class="badge gated">Gated</span></td><td>Full gate replay, offline shadow, nothing enforced: zero false allows and zero missed secret-path denials.</td></tr>
+          </tbody></table></div>
+          <ul>
+            <li><strong>Compatibility:</strong> match Go on every vector; never looser than the C# floor.</li>
+            <li><strong>Security plus blind spec audit:</strong> false allows, missed secret denials, overblocking, and Spec vs. Intent gaps.</li>
+            <li><strong>Productivity:</strong> five costs per arm (see below).</li>
+          </ul>
+          <p>Updates land per milestone, negative results included, not on a fixed schedule.</p>
+        </div></details>
         <details class="drawer" id="boundary-table"><summary>Honest boundary table <small>5 layers</small></summary><div class="dbody">
       <div class="tbl"><table><thead><tr><th scope="col">Layer</th><th scope="col">Label</th><th scope="col">Trust rests on</th></tr></thead><tbody>
         <tr><td>Step 1</td><td><span class="badge enf">Enforced</span></td><td>Go code: identity &rarr; tool.</td></tr>
@@ -414,11 +437,12 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <tr><td>Rattle itself</td><td><span class="badge gated">Trusted</span></td><td>Frontend to MIR, unaudited AnTT kernel, known cache/axiom soundness holes, tested x86-64 Linux model, stack-overflow abort.</td></tr>
       </tbody></table></div>
         </div></details>
-        <details class="drawer" id="oracle-detail"><summary>Oracle roles and test sources <small>4 notes</small></summary><div class="dbody"><ul>
+        <details class="drawer" id="oracle-detail"><summary>Oracle roles and test sources <small>5 notes</small></summary><div class="dbody"><ul>
           <li><strong>Go is the reference.</strong> The classifier in service today is Go. Rattle must agree with it.</li>
           <li><strong>C# is a floor, not a vote.</strong> The legacy implementation supplies 21,047 recorded vectors. Where Go is deliberately stricter (12,298 divergences across 5,046 vectors), Go wins. Nowhere may the new code be looser than C#.</li>
           <li><strong>Held-out cases</strong> come from a fresh seed after the spec is frozen. They include Allow cases, so a classifier that denies everything fails.</li>
           <li><strong>Fuzzing</strong> feeds raw bytes through a framed Go driver. Rattle never parses JSON, and the framing keeps invalid UTF-8 branches testable.</li>
+          <li><strong>Output sanitization is excluded</strong> from Stage 1: it copies .NET quirks, not policy.</li>
         </ul></div></details>
         <details class="drawer" id="productivity-detail"><summary>Productivity arm: what is counted <small>5 costs, 2 Rattle checkpoints</small></summary><div class="dbody">
           <p>A fresh Rust implementation, written from the same spec with the same model and budget, runs as the control. Rattle is measured at two checkpoints (L1 memory safety, then L3/L4 policy proofs) to separate immature-ecosystem cost from proof cost. Each arm is costed in five parts in the <a href="factory.html">Dev Factory</a>:</p>
@@ -438,7 +462,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Open an issue on sinapsi-site</span><i>GitHub Issues</i></a></div>
     </section>
 
-    <section class="sec tight" id="related" aria-labelledby="re-h"><div class="eyebrow">Last stop</div><h2 id="re-h">The essays that argue it</h2>
+    <section class="sec tight" id="related" aria-labelledby="re-h"><h2 id="re-h">The essays that argue it</h2>
       <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/03-the-trust-plane.md"><span>The Trust Plane</span><i>Read first</i></a><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/18-honest-labels.md"><span>Honest Labels</span><i>Also</i></a></div>
     </section>
     <nav class="pager" aria-label="More"><a href="corridor.html">&larr; Back to the corridor</a><a href="evidence.html">Evidence &rarr;</a></nav>
