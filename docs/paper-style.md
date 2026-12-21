@@ -48,6 +48,7 @@ Default visible means the view with JavaScript on: closed drawers, inactive insp
 
 - No em dashes, in characters or entities, anywhere in HTML or Markdown.
 - No spaced hyphen used as a dash in prose. Use a colon, a comma or a new sentence.
+- No royal plural (`we`, `we're`, `we've`, `we'll`, `we'd`, `our`, `ours`, `ourselves`, `us`) in public text. Sinapsi is one person's lab: write in first-person singular (`I`, `my`) or direct impersonal voice.
 - No operational details of a real system: no host names, addresses, target counts, key material, bypass techniques or open weaknesses. Describe the lesson, not the attack surface.
 
 ## Checks
