@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done.">
+<meta name="description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done, Stage 1 running (4 models x 2 arms).">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done.">
+<meta property="og:description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done, Stage 1 running (4 models x 2 arms).">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -250,6 +250,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 .road li.rd-next { --c: var(--act); }
 .road b { font-family: var(--font-display); font-size: 17px; color: var(--ink); }
 .road .badge { justify-self: start; }
+.road.live { margin-top: 14px; }
+.road.live li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.road.live .badge { flex: none; }
+.road.live b { font-size: inherit; }
 #fits .takeaways { margin-top: 0; }
 #fits .limits { margin-top: 22px; }
 #more .drawers { margin-top: 12px; }
@@ -270,7 +274,8 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 <div class="wrap deep">
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
-    <section class="deephero man2"><div class="eyebrow">Lab experiment &middot; Stage 0 done</div><h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1><p class="sub">AI agents write code faster than people can read it. Tests only check cases someone wrote. Rattle is Anthropic's research language where an agent writes code plus a proof, shifting review from code to the written rules.</p><p class="sub">I test a real piece of Sinapsi: the pure filter that checks secret paths and labels SSH commands safe (<code>ip route show</code>) or risky (<code>ip link set</code>). Agents build it twice: Rust with tests, Rattle with proofs.</p></section>
+    <section class="deephero man2"><div class="eyebrow">Lab experiment &middot; Stage 1 running</div><h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1><p class="sub">AI agents write code faster than people can read it. Tests only check written cases. Anthropic's research language Rattle adds proofs, shifting review to written rules.</p><p class="sub">I test Sinapsi's filter: it checks secret paths, labels SSH commands safe (<code>ip route show</code>) or risky (<code>ip link set</code>). Agents build it twice: Rust with tests, Rattle with proofs.</p>
+      <ul class="road live" aria-label="Live status"><li class="rd-pass"><span class="badge run">Done</span> <span><b>Stage 0:</b> 4h 07m bootstrap, 9/9 checks</span></li> <li class="rd-next"><span class="badge nx">Running</span> <span><b>Stage 1:</b> spec frozen, 4 models x 2 arms (no results yet)</span></li></ul></section>
 
     <section class="sec tight" id="experiment" aria-label="The experiment at a glance">
       <div class="dg-tall"><svg class="dg" viewBox="0 0 400 876" role="img" aria-label="The experiment at a glance, tall layout. The same written rules, agents and budget feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both are tested on live Go behaviour, 21,047 legacy cases from the old C# version, and new unseen cases. Four questions come out: how often does the proof pass while the rule was wrong, does tested Rust fail where proved Rattle holds, how much must a human still read in lines and minutes, and what extra cost to build and update rules."><defs><marker id="v1ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
@@ -318,7 +323,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="status" aria-labelledby="st-h"><h2 id="st-h">Where things stand today</h2>
       <ol class="road">
         <li class="rd-pass"><span class="badge run">Done</span><b>21 Dec 2026: Rattle runs in my sandbox</b><span>Bootstrapped from source in about 4 hours; 9/9 baseline compiler and contract checks passed. <a href="#stage0-receipts">Receipts below</a>.</span></li>
-        <li class="rd-next"><span class="badge nx">Next</span><b>Build Rust vs. Rattle</b><span>Same written rules, same agents, same budget, plus unseen cases and human reading burden (lines and minutes). If Stage 1 stays in budget, I add hidden rule changes and injected-bug tests.</span></li>
+        <li class="rd-next"><span class="badge nx">Running</span><b>Stage 1: 4 models x Rust vs. Rattle</b><span>Frozen spec (564 lines + pinned Unicode table) passed blind review. Opus 5.6, Astra 6.3, Gemini 4 Neon and Grok 4.7 are running at high effort (3h cap per arm; no arm results yet).</span></li>
       </ol>
     </section>
 
@@ -327,7 +332,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <div class="limits tight" id="limits-box"><h3>Honest limits</h3><ul>
         <li><strong>Experimental tool.</strong> Rattle is an unmaintained, unaudited research preview with known soundness holes (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>). Even if proofs win, this evaluates the approach, not putting Rattle in production.</li>
         <li><strong>Proofs shift review, not reality.</strong> A proof moves human reading from code to the written rules (which can still be wrong or hard to read), and does not model real remote shells or symlinks.</li>
-        <li><strong>Scope and sample size.</strong> One operator, one policy filter, one run per arm: an exploratory clue, not statistical proof (3 to 5 runs would be needed to generalize). Rust proof tools like Kani or Verus are a natural future arm.</li>
+        <li><strong>Scope and sample size.</strong> One operator, one policy filter, four model families (Opus 5.6, Astra 6.3, Gemini 4 Neon, Grok 4.7 at high effort, 3h cap per arm): one run per model-arm pair, not repeated trials per model. Rust proof tools like Kani or Verus remain a natural future arm.</li>
       </ul></div>
     </section>
 
@@ -352,7 +357,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Five costs per arm,</strong> tracked in the <a href="factory.html">Dev Factory</a>: bootstrap (toolchain builds anything), implementation (code passes the corpus), proof (contracts and proof effort, Rattle L3/L4 only), review (cross-family reading of spec and code), repair (fixes after review and replay). Review also records human lines read and review minutes, for the spec and for the code separately.</li>
           <li><strong>Three defect classes:</strong> Specification defect (spec misses intent), Implementation defect (code misses spec, the class formal proofs target under the stated trusted base and zero-FFI scope) or Environmental defect (remote host differs from model).</li>
           <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. If Stage 1 reaches L3/L4 within budget, two follow-ups open: mutation testing (defects caught only by formal proofs) and policy evolution (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects are injected into both arms while the spec stays frozen, which separates real misses from edits that merely invalidate a proof.</li>
-          <li><strong>Gates:</strong> Stage 0 (passed): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (next, path policy, verdicts, lexer): zero Go mismatches on covered vectors, proof within budget. Blind cross-family Spec vs. Intent review (gated): zero unresolved gaps. Stage 2 (gated, full gate replay, offline shadow, nothing enforced): zero false allows and zero missed secret-path denials.</li>
+          <li><strong>Gates:</strong> Stage 0 (passed): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (running, path policy, verdicts, lexer): zero Go mismatches on covered vectors, proof within budget. Blind cross-family Spec vs. Intent review (gated): zero unresolved gaps. Stage 2 (gated, full gate replay, offline shadow, nothing enforced): zero false allows and zero missed secret-path denials.</li>
           <li><strong>Three scorecards:</strong> compatibility (match Go on every vector, never looser than the C# floor); security with a blind spec audit (false allows, missed secret denials, overblocking, Spec vs. Intent gaps); productivity (the five costs).</li>
           <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Updates land per milestone, negative results included.</li>
         </ul></div></details>
