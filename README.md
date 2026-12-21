@@ -8,6 +8,7 @@ Sinapsi is a personal engineering lab for agentic software delivery. The site is
 - `factory.html`, `governance.html`, `canon.html`, `knowledge.html`, `corridor.html`, `data-platform.html`, `control-room.html`, `evidence.html`: one deep dive each, built around a larger diagram and ending at the essay that argues it. `data-platform.html` is a design study, not a running system.
 - `cervello.html`, `personal-data.html`: the two personal planes, the private memory plane and the photo and document vault, with status labels for what runs and what is gated.
 - `canon-field-audit.html`, `go-vs-csharp.html`: measured field studies, each with its dates, samples and limits.
+- `rattle-corridor-experiment.html`: a pre-registered experiment on the corridor's effect classifier, with its protocol and stop rules published before any result.
 
 ## Analytics and tests
 
