@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rattle on the Agent Corridor | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="A pre-registered experiment: one pure step of the agent corridor, the effect classifier, written in Rattle and measured for compatibility, security and productivity against a matched control arm. Protocol and stop criteria before any result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rattle on the Agent Corridor | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="A pre-registered experiment: one pure step of the agent corridor, the effect classifier, written in Rattle and measured for compatibility, security and productivity against a matched control arm. Protocol and stop criteria before any result.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* sections */
+.sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 26ch; }
+.lead { margin-top: 14px; max-width: 66ch; color: var(--ink2); font-size: 17px; }
+.body { margin-top: 10px; color: var(--ink2); max-width: 66ch; }
+
+.deephero { padding-block: 44px 8px; }
+.deephero h1 { font-size: clamp(30px, 5.4vw, 52px); margin-top: 10px; max-width: 21ch; }
+.deephero .sub { margin-top: 16px; font-size: 18px; color: var(--ink2); max-width: 60ch; }
+.deephero .by { margin-top: 18px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); max-width: 72ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* figures */
+.figs { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 820px; }
+@media (max-width: 640px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fig { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.fig b { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; }
+.fig span { font-size: 14px; color: var(--ink2); line-height: 1.4; }
+
+/* diagrams */
+.archwrap { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .can { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .mac { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
+.dg .cor { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .ti { font: 600 16px var(--font-display); fill: var(--ink); }
+.dg .ti.k { fill: var(--t-t); } .dg .ti.a { fill: var(--a-t); } .dg .ti.c { fill: var(--act); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.08em; }
+.dg .cn { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+.dg-wide { display: none; }
+@media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+.read { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 760px) { .read { grid-template-columns: minmax(0, 1fr); } }
+.read li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 3px; }
+.read li:first-child, .read li:nth-child(2) { border-top: 0; padding-top: 0; }
+@media (max-width: 760px) { .read li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
+.read b { font-family: var(--font-display); font-size: 17.5px; font-weight: 600; }
+.read span { color: var(--ink2); font-size: 14.5px; }
+
+/* cards & seams */
+.seams { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .seams { grid-template-columns: minmax(0, 1fr); } }
+.seam { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--i-t); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.seam.a { border-top-color: var(--a-t); }
+.seam h3 { font-size: 18px; } .seam p { font-size: 14.5px; color: var(--ink2); }
+.seam .tag, .bacol .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+.ba { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 860px; }
+@media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); } }
+.bacol { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.bacol h3 { font-size: 18px; }
+.bacol ul { list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: var(--ink2); }
+.bacol li { padding-left: 16px; position: relative; }
+.bacol li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink2); }
+
+/* tables */
+.tbl { margin-top: 22px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14.5px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; color: var(--ink); width: 22%; }
+
+/* notes */
+.notes { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+.note { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.note h3 { font-size: 18px; }
+.note p { font-size: 14.5px; color: var(--ink2); }
+.note .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--t-t); text-transform: uppercase; letter-spacing: 0.04em; }
+.note .tag.mac { color: var(--a-t); }
+.note .tag.mix { color: var(--i-t); }
+.note strong { color: var(--ink); font-weight: 600; }
+
+.limits { margin-top: 20px; background: var(--a-b); border: 1px solid var(--a-t); border-radius: 8px; padding: 22px; max-width: 780px; }
+.limits h3 { font-size: 19px; color: var(--a-t); }
+.limits ul { list-style: none; display: grid; gap: 8px; margin-top: 12px; color: var(--ink2); font-size: 15px; }
+.limits li { padding-left: 16px; position: relative; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--a-t); }
+
+.last { margin-top: 18px; display: grid; gap: 10px; max-width: 640px; }
+.last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.last a:hover { border-color: var(--act); } .last i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--act); white-space: nowrap; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+
+/* additions for the personal-plane and field-study pages */
+.dg .liv { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .gat { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.dg .acc { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .shr { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
+.dg .vau { fill: var(--i-b); stroke: var(--i-t); stroke-width: 1.5; }
+.dg .zone { fill: none; stroke: var(--t-t); stroke-width: 2; }
+.dg .wall { stroke: var(--r-t); stroke-width: 3; stroke-linecap: round; }
+.dg .ti.i { fill: var(--i-t); } .dg .ti.r { fill: var(--r-t); }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .ti2.k { fill: var(--t-t); } .dg .ti2.a { fill: var(--a-t); } .dg .ti2.c { fill: var(--act); } .dg .ti2.i { fill: var(--i-t); }
+.dg .lb.r { fill: var(--r-t); } .dg .lb.k { fill: var(--t-t); } .dg .lb.a { fill: var(--a-t); } .dg .lb.c { fill: var(--act); }
+.dg .ar { stroke: var(--act); stroke-width: 1.7; fill: none; }
+.dg .ar.i { stroke: var(--i-t); } .dg .ar.k { stroke: var(--t-t); } .dg .ar.a { stroke: var(--a-t); }
+.dg .ar.d { stroke-dasharray: 5 4; }
+.dg .no { stroke: var(--r-t); stroke-width: 1.7; fill: none; stroke-dasharray: 4 4; }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .wh { stroke-width: 2; }
+.dg .go { fill: var(--act); stroke: var(--act); } .dg .cs { fill: var(--d-t); stroke: var(--d-t); }
+.dg .gol { stroke: var(--act); } .dg .csl { stroke: var(--d-t); }
+.dg .ref { stroke: var(--a-t); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.dg .reft { font: 500 10.5px var(--font-mono); fill: var(--a-t); }
+.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+.legend i.dash { border-style: dashed; }
+.board { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.bcol { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 8px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.bcol h3 { font-size: 17px; } .bcol > p { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+.bcol ul { list-style: none; display: grid; gap: 6px; }
+.bcol li { font-size: 14px; line-height: 1.4; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink2); }
+.bcol li b { color: var(--ink); font-weight: 600; }
+.meters { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .meters { grid-template-columns: minmax(0, 1fr); } }
+.meter { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.meter h3 { font-size: 18px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 14.5px; color: var(--ink2); }
+.mrow b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink); }
+.pips { grid-column: 1 / -1; display: flex; gap: 2px; }
+.pips i { height: 10px; flex: 1; min-width: 2px; border-radius: 2px; background: var(--g-b); border: 1px solid var(--line); }
+.pips i.y { background: var(--t-t); border-color: var(--t-t); } .pips i.n { background: var(--a-b); border-color: var(--a-t); }
+.pips i.c { background: var(--ink2); border-color: var(--ink2); }
+.pts { list-style: none; display: grid; gap: 12px; margin-top: 16px; max-width: 70ch; }
+.pts li { padding-left: 18px; position: relative; color: var(--ink2); }
+.pts li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--act); }
+.pts strong { color: var(--ink); font-weight: 600; }
+.steps { list-style: none; counter-reset: s; margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.steps b { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; }
+.steps span { color: var(--ink2); font-size: 14.5px; }
+.fig.go { border-top-color: var(--act); } .fig.cs { border-top-color: var(--d-t); } .fig.rec { border-top-color: var(--a-t); } .fig.gap { border-top-color: var(--muted); }
+.fig small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.small { margin-top: 18px; color: var(--muted); font-size: 14.5px; max-width: 66ch; }
+.chipsrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chipsrow code, .chipsrow span { font-family: var(--font-mono); font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink2); }
+.tbl td.num { font-family: var(--font-mono); font-size: 13.5px; white-space: nowrap; }
+.tbl.plain td:first-child { width: auto; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+/* rattle-corridor-experiment */
+#scope { padding-top: 10px; }
+#scope .stage { margin-top: 0; }
+.dg .rz { fill: none; stroke: var(--i-t); stroke-width: 2; stroke-dasharray: 6 4; }
+.dg .lb.i { fill: var(--i-t); }
+.vs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+@media (max-width: 860px) { .vs.three { grid-template-columns: minmax(0, 1fr); } }
+.tbl.ms td:first-child { width: 26%; }
+.tbl.ms td .badge { margin-top: 4px; }
+.slot { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.slot b { font-family: var(--font-display); color: var(--ink); }
+@media (max-width: 480px) {
+  .deephero.man2 { padding-top: 22px; }
+  .deephero.man2 h1 { font-size: 27px; }
+  .deephero.man2 .sub { font-size: 16px; margin-top: 10px; }
+}
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
+  <main>
+    <section class="deephero man2"><a class="crumb" href="corridor.html">&larr; Back to the corridor</a><div class="eyebrow" style="margin-top:14px">Pre-registered experiment &middot; protocol v2 &middot; no results yet</div><h1>Rattle on the Agent Corridor: Benchmarking a Formally Verified Effect Classifier</h1><p class="sub">Porting a whole SSH and MCP gateway to Rattle would trade tested I/O for unproved foreign calls. So the experiment isolates one pure step, the effect classifier, and asks what a proof to x86-64 bytes costs and buys.</p><p class="provline">By Stefano Ursino. Drafted with AI agents, revised after cross-family review, December 2026. Nothing has run.</p></section>
+
+    <section class="sec tight" id="scope" aria-label="Where the experiment cuts the corridor">
+      <div class="stage wide" id="cut" data-order="step1 step2 tcb step3 io remote">
+        <div class="visual">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 632" role="group" aria-label="Where the experiment cuts the agent corridor, tall layout. An agent call enters the corridor. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits inside a dashed box marking the Rattle proof target, together with Rattle's own trusted base. Step 3, the human gate and Go I/O, stays out of the proof. The gateway's I/O is not ported. The remote host is unmodeled. Select a block to read about it."><defs><marker id="rta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <text class="lb" x="16" y="18">AGENT CALL</text><path class="ln" d="M200 24 L200 38" marker-end="url(#rta)"/>
+            <rect class="cor" x="4" y="42" width="392" height="476" rx="10"/><text class="ti c" x="16" y="66">Agent corridor</text>
+            <g class="hit" data-k="step1" aria-label="Step 1, identity to tool, enforced"><rect class="sh run" x="16" y="78" width="368" height="64" rx="8"/><text class="ti2" x="28" y="102">1  Identity → tool</text><text class="su" x="28" y="126">Go gateway, before anything runs</text><text class="tg run" x="372" y="102" text-anchor="end">ENFORCED</text></g>
+            <path class="ln" d="M200 142 L200 158" marker-end="url(#rta)"/>
+            <rect class="rz" x="10" y="162" width="380" height="196" rx="10"/><text class="lb i" x="22" y="180">RATTLE PROOF TARGET</text>
+            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="16" y="190" width="368" height="72" rx="8"/><text class="ti2" x="28" y="214">2  Effect classifier</text><text class="su" x="28" y="240">Pure, no FFI: read, write, secret</text><text class="tg shd" x="372" y="214" text-anchor="end">OBSERVES TODAY</text></g>
+            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, unaudited"><rect class="sh ops" x="16" y="272" width="368" height="74" rx="8"/><text class="ti2" x="28" y="296">Rattle's own trusted base</text><text class="su" x="28" y="322">Frontend, AnTT kernel, x86-64 model</text><text class="tg ops" x="372" y="296" text-anchor="end">UNAUDITED</text></g>
+            <path class="ln" d="M200 358 L200 374" marker-end="url(#rta)"/>
+            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, out of the proof"><rect class="sh gat" x="16" y="378" width="368" height="56" rx="8"/><text class="ti2" x="28" y="400">3  Human gate + Go I/O</text><text class="su" x="28" y="422">Approval, transport and logs stay in Go</text><text class="tg gat" x="372" y="400" text-anchor="end">OUT OF PROOF</text></g>
+            <g class="hit" data-k="io" aria-label="Gateway I/O, not ported"><rect class="sh gat" x="16" y="444" width="368" height="62" rx="8"/><text class="ti2" x="28" y="466">Gateway I/O</text><text class="su" x="28" y="490">SSH, MCP, NATS, HTTP, crypto, processes</text><text class="tg gat" x="372" y="466" text-anchor="end">NOT PORTED</text></g>
+            <path class="ln" d="M200 518 L200 536" marker-end="url(#rta)"/>
+            <g class="hit" data-k="remote" aria-label="Remote host, unmodeled"><rect class="sh bad" x="4" y="540" width="392" height="72" rx="8"/><text class="ti2" x="16" y="566">Remote host</text><text class="su" x="16" y="592">Real shells, GNU flags, symlinks</text><text class="tg bad" x="384" y="566" text-anchor="end">UNMODELED</text></g>
+          </svg></div>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 306" role="group" aria-label="Where the experiment cuts the agent corridor, wide layout. An agent call enters the corridor from the left. Step 1, identity to tool, is enforced in Go. Step 2, the effect classifier, observes today and sits inside a dashed box marking the Rattle proof target, together with Rattle's own trusted base. Step 3, the human gate and Go I/O, stays out of the proof, and the gateway's I/O is not ported. On the right, the remote host is unmodeled. Select a block to read about it."><defs><marker id="rwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <rect class="box" x="4" y="96" width="106" height="60" rx="8"/><text class="ti2" x="16" y="122">Agent</text><text class="ti2" x="16" y="140">call</text><path class="ln" d="M110 126 L126 126" marker-end="url(#rwa)"/>
+            <rect class="cor" x="130" y="8" width="630" height="290" rx="10"/><text class="ti c" x="146" y="34">Agent corridor</text>
+            <g class="hit" data-k="step1" aria-label="Step 1, identity to tool, enforced"><rect class="sh run" x="146" y="56" width="176" height="140" rx="8"/><text class="ti2" x="158" y="82">1  Identity → tool</text><text class="su" x="158" y="106">Go gateway, before</text><text class="su" x="158" y="124">anything runs</text><text class="tg run" x="158" y="182">ENFORCED</text></g>
+            <path class="ln" d="M322 126 L334 126" marker-end="url(#rwa)"/>
+            <rect class="rz" x="338" y="46" width="234" height="234" rx="10"/><text class="lb i" x="350" y="64">RATTLE PROOF TARGET</text>
+            <g class="hit" data-k="step2" aria-label="Step 2, effect classifier, observes today"><rect class="sh shd" x="350" y="74" width="210" height="96" rx="8"/><text class="ti2" x="362" y="98">2  Effect classifier</text><text class="su" x="362" y="120">Pure, no FFI: read,</text><text class="su" x="362" y="138">write, secret</text><text class="tg shd" x="362" y="160">OBSERVES TODAY</text></g>
+            <g class="hit" data-k="tcb" aria-label="Rattle's own trusted base, unaudited"><rect class="sh ops" x="350" y="180" width="210" height="90" rx="8"/><text class="ti2" x="362" y="204">Rattle's own trusted base</text><text class="su" x="362" y="226">Frontend, AnTT kernel,</text><text class="su" x="362" y="244">x86-64 model</text><text class="tg ops" x="362" y="262">UNAUDITED</text></g>
+            <path class="ln" d="M572 126 L584 126" marker-end="url(#rwa)"/>
+            <g class="hit" data-k="step3" aria-label="Step 3, human gate and Go I/O, out of the proof"><rect class="sh gat" x="588" y="56" width="160" height="130" rx="8"/><text class="ti2" x="600" y="82">3  Human gate</text><text class="ti2" x="600" y="100">+ Go I/O</text><text class="su" x="600" y="124">Approval, transport</text><text class="su" x="600" y="142">and logs stay in Go</text><text class="tg gat" x="600" y="174">OUT OF PROOF</text></g>
+            <g class="hit" data-k="io" aria-label="Gateway I/O, not ported"><rect class="sh gat" x="588" y="194" width="160" height="94" rx="8"/><text class="ti2" x="600" y="216">Gateway I/O</text><text class="tg gat" x="600" y="234">NOT PORTED</text><text class="su" x="600" y="256">SSH, MCP, NATS, HTTP,</text><text class="su" x="600" y="274">crypto, processes</text></g>
+            <path class="ln" d="M760 126 L786 126" marker-end="url(#rwa)"/>
+            <g class="hit" data-k="remote" aria-label="Remote host, unmodeled"><rect class="sh bad" x="790" y="56" width="206" height="140" rx="8"/><text class="ti2" x="802" y="82">Remote host</text><text class="su" x="802" y="106">Real shells, GNU flag</text><text class="su" x="802" y="124">parsing, symlinks</text><text class="tg bad" x="802" y="182">UNMODELED</text></g>
+          </svg></div>
+          <p class="cap">Only the dashed box is the proof target; other labels match the <a href="corridor.html">corridor page</a>.</p>
+        </div>
+        <div class="panels" aria-live="polite">
+          <p class="hint" hidden>Select a block, or step through all 6.</p>
+          <div class="tour" hidden><button type="button" class="tprev">Back</button><span class="tstep"></span><button type="button" class="tnext p">Next</button></div>
+          <section class="pn" data-for="step1"><span class="badge enf">Enforced</span><h3>Step 1: may this identity call this tool?</h3><dl><dt>Today</dt><dd>Enforced by the Go gateway before anything runs.</dd><dt>In this experiment</dt><dd class="edge">Untouched: not ported, not proved.</dd></dl></section>
+          <section class="pn" data-for="step2" data-default><span class="badge obs">Observes</span><h3>Step 2: what does this call do?</h3><dl><dt>Today</dt><dd>A pure function: <code>ip route show</code> reads, <code>ip link set</code> writes, <code>/etc/shadow</code> or <code>~/.ssh/*</code> is denied. It records, it does not block.</dd><dt>Why Rattle here</dt><dd>No I/O, no FFI: a proof could reach x86-64 bytes.</dd><dt>Where it ends</dt><dd class="edge">Bytes matching the spec is not the spec matching intent.</dd></dl></section>
+          <section class="pn" data-for="tcb"><span class="badge gated">Trusted, unaudited</span><h3>Rattle's own trusted base</h3><ul><li>A trusted frontend from source to MIR.</li><li>An AnTT kernel that has not been audited.</li><li>An x86-64 Linux model that is tested, not proved.</li><li>Stack overflow aborts the process instead of returning a verdict.</li></ul><dl><dt>Where it ends</dt><dd class="edge">Rattle says it is not security-audited. A proof is only as strong as this base.</dd></dl></section>
+          <section class="pn" data-for="step3"><span class="badge rule">Written rule</span><h3>Step 3: the human gate and Go I/O</h3><dl><dt>Today</dt><dd>Whether a person must be asked is a written judgement. Approval, transport and logs are Go.</dd><dt>In this experiment</dt><dd class="edge">Outside every proof. A verified verdict still travels through unverified code.</dd></dl></section>
+          <section class="pn" data-for="io"><span class="badge design">Not ported</span><h3>Why not port the whole gateway</h3><ul><li>Rattle has no SSH, crypto, NATS or HTTP ecosystem to build on.</li><li>Its standard library cannot spawn processes, and a gateway must.</li><li>Each FFI call enters as an axiom, which breaks the end-to-end proof to x86-64.</li><li>Rattle is explicitly not security-audited, so it cannot carry the gateway's trust.</li></ul></section>
+          <section class="pn" data-for="remote"><span class="badge open">Unmodeled</span><h3>The remote host</h3><dl><dt>What runs there</dt><dd>Real <code>bash</code> or <code>busybox</code>, GNU flag parsing and a filesystem with symlinks.</dd><dt>Where it ends</dt><dd class="edge">The verdict is about a string. A proved classifier can still misjudge what the host does with it.</dd></dl></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec tight" id="sinapsi" aria-labelledby="si-h"><div class="eyebrow">Where it sits in Sinapsi</div><h2 id="si-h">The pages it leans on</h2>
+      <ul class="takeaways"><li><a href="corridor.html">Corridor</a>: Step 2, shadow before enforce</li><li><a href="factory.html">Dev Factory</a>: tracked runs, control arm</li><li><a href="governance.html">Governance</a>: enforced, observed, written</li><li><a href="knowledge.html">Knowledge</a>: Canon, specs</li><li><a href="evidence.html">Evidence</a>: claims, negative results</li><li><a href="./">Overview</a></li></ul>
+    </section>
+
+    <section class="sec tight" id="protocol" aria-labelledby="pt-h"><div class="eyebrow">Protocol v2, pre-registered</div><h2 id="pt-h">Shaped by cross-family review before any run</h2>
+      <div class="tabs" role="tablist" aria-label="Protocol" hidden><button type="button" role="tab" id="t-stages" aria-controls="stages">Staged scope</button><button type="button" role="tab" id="t-oracle" aria-controls="oracle">Oracle and corpus</button><button type="button" role="tab" id="t-axes" aria-controls="axes">Three axes</button></div>
+      <div role="tabpanel" id="stages" aria-labelledby="t-stages" data-default><h3 class="tabh">Staged scope: fail fast, stop early</h3>
+        <ol class="strip"><li style="--c:var(--act)"><b>Stage 0: sandbox bootstrap</b><span>Build <code>anthropics/rattle</code> and AnTT, isolated, on x86-64-v3 Linux.</span></li><li style="--c:var(--i-t)"><b>Stage 1: bounded spike</b><span>Path policy, verdict aggregator and a lexer. Output sanitization excluded.</span></li><li style="--c:var(--muted)"><b>Stage 2: full gate</b><span>Whole classifier, offline shadow replay. Gated on Stage 1.</span></li></ol>
+        <p class="cap">Sanitization waits: it copies legacy .NET runtime quirks, not policy, and runs after the verdict. Porting it would measure quirk copying, not verified classification.</p>
+      </div>
+      <div role="tabpanel" id="oracle" aria-labelledby="t-oracle"><h3 class="tabh">Oracle and corpus: one reference, one floor</h3>
+        <div class="tiles"><div class="tile"><b>21,047</b><span>Differential vectors from the legacy C# oracle.</span><i>Recorded behaviour, not ground truth.</i></div><div class="tile"><b>12,298</b><span>Intentional Go hardening divergences, across 5,046 of those vectors.</span><i>Go is stricter on purpose.</i></div><div class="tile"><b>Go</b><span>The behavioural reference. Legacy C# is a strictness floor.</span><i>Not a three-way vote.</i></div></div>
+        <ul class="pts"><li><strong>Fresh-seed held-out security cases,</strong> written after the spec and never shown to the builder, with positive Allow cases so an always-deny implementation fails.</li><li><strong>Coverage-guided differential fuzzing</strong> through a byte-framed Go driver: invalid UTF-8 branches stay testable, and JSON parsing stays outside Rattle's trusted base.</li></ul>
+      </div>
+      <div role="tabpanel" id="axes" aria-labelledby="t-axes"><h3 class="tabh">Three axes, reported separately</h3>
+        <div class="vs three"><div style="--c:var(--act)"><h3>1. Compatibility</h3><ul><li>Agreement with Go on every vector.</li><li>Never looser than the C# floor.</li></ul></div><div style="--c:var(--r-t)"><h3>2. Security</h3><ul><li>False allows.</li><li>Missed secret-path denials.</li><li>Overblocking.</li><li>Blind cross-family Spec vs. Intent review.</li></ul></div><div style="--c:var(--i-t)"><h3>3. Productivity</h3><ul><li>A fresh control arm in Go or Rust, from the same written spec.</li><li>Matched model and budget.</li><li>Bootstrap, implementation, proof, review and repair costed apart.</li></ul></div></div>
+        <p class="cap">No single score. A fast build that allows one secret read is a failure on axis 2, whatever axis 3 says.</p>
+      </div>
+    </section>
+
+    <section class="sec tight" id="boundary" aria-labelledby="bd-h"><div class="eyebrow">Honest boundary</div><h2 id="bd-h">What a proof would cover</h2>
+      <div class="tbl"><table><thead><tr><th scope="col">Layer</th><th scope="col">Label</th><th scope="col">Trust rests on</th></tr></thead><tbody>
+        <tr><td>Step 1</td><td><span class="badge enf">Enforced</span></td><td>Go code: identity &rarr; tool.</td></tr>
+        <tr><td>Step 2</td><td><span class="badge obs">Observes today</span></td><td>Target of the Rattle proof: pure classifier to x86-64 bytes.</td></tr>
+        <tr><td>Step 3</td><td><span class="badge rule">Written rule</span></td><td>A human gate plus Go I/O.</td></tr>
+        <tr><td>Remote host</td><td><span class="badge open">Unmodeled</span></td><td>Real <code>bash</code>, <code>busybox</code>, GNU flags, symlinks.</td></tr>
+        <tr><td>Rattle itself</td><td><span class="badge gated">Trusted</span></td><td>Frontend to MIR, unaudited AnTT kernel, tested x86-64 Linux model, stack-overflow abort.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="sec tight" id="limits" aria-labelledby="li-h">
+      <div class="limits tight"><h3 id="li-h">What this page does not show</h3><ul>
+        <li><strong>No results.</strong> Nothing built, proved or run. The numbers describe the test corpus.</li>
+        <li><strong>Rattle's properties</strong> come from its documentation; Stage 0 is the first check.</li>
+        <li><strong>Scope.</strong> One pure step: not the gateway, the host or the spec's fit to intent.</li>
+        <li><strong>Design.</strong> One operator, agent-built code, one control arm.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec tight" id="next" aria-labelledby="nx-h"><div class="eyebrow">What is next</div><h2 id="nx-h">Four milestones, four stop rules</h2>
+      <div class="tbl ms"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Stop if</th></tr></thead><tbody>
+        <tr><td>Stage 0: Sandbox Bootstrap<br><span class="badge design">Next</span></td><td><code>//tests/programs/cat</code> plus a minimal contract fails in the sandbox within budget.</td></tr>
+        <tr><td>Stage 1: Bounded Policy Spike<br><span class="badge gated">Gated</span></td><td>Disagrees with Go on covered vectors, or proof exceeds budget.</td></tr>
+        <tr><td>Blind Cross-Family Spec Review<br><span class="badge gated">Gated</span></td><td>A Spec vs. Intent gap the spec cannot close.</td></tr>
+        <tr><td>Stage 2: Full Gate &amp; Offline Replay<br><span class="badge gated">Gated</span></td><td>Any false allow or missed secret-path denial. Nothing is enforced.</td></tr>
+      </tbody></table></div>
+      <p class="status">Updates land per milestone, negative results included, not on a fixed schedule. <a href="#checkpoint-log">Checkpoint log</a></p>
+    </section>
+
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Method and detail</h2>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+      <div class="drawers">
+        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log <small>2 entries, 1 open slot</small></summary><div class="dbody">
+          <div class="tbl"><table><thead><tr><th scope="col">When</th><th scope="col">Checkpoint</th></tr></thead><tbody>
+            <tr><td>December 2026</td><td>Protocol v1 drafted: Rattle for the corridor's effect classifier only, not the gateway.</td></tr>
+            <tr><td>December 2026</td><td>Protocol v2 after a cross-family review: staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver, three separate axes.</td></tr>
+          </tbody></table></div>
+          <!-- STAGE0_METRICS_SLOT: replace this block with verified Stage 0 numbers before publication. Fields: wall-clock time, peak RAM, disk usage, //tests/programs/cat result, minimal contract result. -->
+          <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: pending</b><span>Wall-clock time: not yet measured.</span><span>Peak RAM: not yet measured.</span><span>Disk usage: not yet measured.</span><span><code>//tests/programs/cat</code> and a minimal contract: not yet run.</span></div>
+        </div></details>
+        <details class="drawer" id="oracle-detail"><summary>Oracle roles and test sources <small>4 notes</small></summary><div class="dbody"><ul>
+          <li><strong>Go is the reference.</strong> The classifier in service today is Go. Rattle must agree with it.</li>
+          <li><strong>C# is a floor, not a vote.</strong> The legacy implementation supplies 21,047 recorded vectors. Where Go is deliberately stricter (12,298 divergences across 5,046 vectors), Go wins. Nowhere may the new code be looser than C#.</li>
+          <li><strong>Held-out cases</strong> come from a fresh seed after the spec is frozen. They include Allow cases, so a classifier that denies everything fails.</li>
+          <li><strong>Fuzzing</strong> feeds raw bytes through a framed Go driver. Rattle never parses JSON, and malformed UTF-8 still reaches every branch.</li>
+        </ul></div></details>
+        <details class="drawer" id="productivity-detail"><summary>Productivity arm: what is counted <small>5 costs</small></summary><div class="dbody">
+          <p>A fresh implementation in Go or Rust, written from the same spec with the same model and budget, runs as the control. Each arm is costed in five parts, tracked as separate runs in the <a href="factory.html">Dev Factory</a>:</p>
+          <ul><li>Bootstrap: getting the toolchain to build anything.</li><li>Implementation: code that passes the corpus.</li><li>Proof: contracts and proof effort, Rattle arm only.</li><li>Review: cross-family reading of spec and code.</li><li>Repair: fixes after review and replay.</li></ul>
+          <p>The control arm is pre-registered so that a slow proof cannot be compared against a remembered estimate.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="sec tight" id="cobuild" aria-labelledby="cb-h"><div class="eyebrow">Co-build</div><h2 id="cb-h">Challenge the protocol</h2>
+      <p class="body">Engineers and formal-methods practitioners: attack this before it runs. A Spec vs. Intent counterexample, a trusted-base gap, a wrong oracle vector, a soft stop rule.</p>
+      <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Open an issue on sinapsi-site</span><i>GitHub Issues</i></a></div>
+    </section>
+
+    <section class="sec tight" id="related" aria-labelledby="re-h"><div class="eyebrow">Last stop</div><h2 id="re-h">The essays that argue it</h2>
+      <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/03-the-trust-plane.md"><span>The Trust Plane</span><i>Read first</i></a><a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/18-honest-labels.md"><span>Honest Labels</span><i>Also</i></a></div>
+    </section>
+    <nav class="pager" aria-label="More"><a href="corridor.html">&larr; Back to the corridor</a><a href="evidence.html">Evidence &rarr;</a></nav>
+  </main>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
