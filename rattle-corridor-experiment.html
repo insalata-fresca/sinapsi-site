@@ -313,10 +313,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     </section>
 
     <section class="sec tight" id="protocol" aria-labelledby="pt-h"><div class="eyebrow">Protocol v2, pre-registered</div><h2 id="pt-h">How the benchmark would run</h2>
-      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="How the benchmark would run, tall layout. One written spec, frozen before any run, feeds two arms: a control arm in fresh Go or Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. Results go to three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="How the benchmark would run, tall layout. One written spec, frozen before any run, feeds two arms: a control arm in fresh Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. Results go to three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
         <rect class="box" x="100" y="4" width="200" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">One written spec</text><text class="su" x="200" y="50" text-anchor="middle">Frozen before any run</text>
         <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#bta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#bta)"/>
-        <rect class="box" x="4" y="96" width="190" height="88" rx="8"/><text class="lb" x="16" y="118">CONTROL ARM</text><text class="ti2" x="16" y="142">Fresh Go or Rust</text><text class="su" x="16" y="164">Same model and budget</text>
+        <rect class="box" x="4" y="96" width="190" height="88" rx="8"/><text class="lb" x="16" y="118">CONTROL ARM</text><text class="ti2" x="16" y="142">Fresh Rust</text><text class="su" x="16" y="164">Same model and budget</text>
         <rect class="ops" x="206" y="96" width="190" height="88" rx="8"/><text class="lb i" x="218" y="118">CANDIDATE ARM</text><text class="ti2 i" x="218" y="142">Rattle + AnTT</text><text class="su" x="218" y="164">Proof to x86-64 bytes</text>
         <path class="ln" d="M100 184 L100 212" marker-end="url(#bta)"/><path class="ln" d="M300 184 L300 212" marker-end="url(#bta)"/>
         <rect class="cor" x="4" y="218" width="392" height="258" rx="10"/><text class="ti c" x="16" y="242">Test bench</text>
@@ -330,10 +330,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <rect class="bad" x="4" y="608" width="392" height="68" rx="8"/><text class="ti2 r" x="16" y="632">2  Security + blind spec audit</text><text class="su" x="16" y="656">False allows, missed secret denials, overblocking</text>
         <rect class="shd" x="4" y="686" width="392" height="68" rx="8"/><text class="ti2 a" x="16" y="710">3  Productivity: 5 costs</text><text class="su" x="16" y="734">Bootstrap, implementation, proof, review, repair</text>
       </svg></div>
-      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 404" role="img" aria-label="How the benchmark would run, wide layout. From the left, one written spec, frozen first, feeds two arms: a control arm in fresh Go or Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in and verdict out, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. On the right, three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 404" role="img" aria-label="How the benchmark would run, wide layout. From the left, one written spec, frozen first, feeds two arms: a control arm in fresh Rust with the same model and budget, and a candidate arm in Rattle with AnTT, targeting a proof to x86-64 bytes. Both run on a test bench: a byte-framed Go driver, raw bytes in and verdict out, with JSON kept outside Rattle, tested against the Go reference, the C# floor of 21,047 vectors with 12,298 Go deltas, and held-out allow and deny cases plus a fuzzer. On the right, three separate scorecards: compatibility, security with a blind spec audit, and productivity in five costs."><defs><marker id="bwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
         <rect class="box" x="4" y="164" width="140" height="80" rx="8"/><text class="ti2" x="16" y="192">One written</text><text class="ti2" x="16" y="210">spec</text><text class="su" x="16" y="232">Frozen first</text>
         <path class="ln" d="M144 192 C160 192 158 134 172 134" marker-end="url(#bwa)"/><path class="ln" d="M144 216 C160 216 158 270 172 270" marker-end="url(#bwa)"/>
-        <rect class="box" x="176" y="88" width="184" height="92" rx="8"/><text class="lb" x="188" y="110">CONTROL ARM</text><text class="ti2" x="188" y="134">Fresh Go or Rust</text><text class="su" x="188" y="158">Same model, same budget</text>
+        <rect class="box" x="176" y="88" width="184" height="92" rx="8"/><text class="lb" x="188" y="110">CONTROL ARM</text><text class="ti2" x="188" y="134">Fresh Rust</text><text class="su" x="188" y="158">Same model, same budget</text>
         <rect class="ops" x="176" y="224" width="184" height="92" rx="8"/><text class="lb i" x="188" y="246">CANDIDATE ARM</text><text class="ti2 i" x="188" y="270">Rattle + AnTT</text><text class="su" x="188" y="294">Proof to x86-64 bytes</text>
         <rect class="cor" x="392" y="8" width="240" height="388" rx="10"/><text class="ti c" x="408" y="34">Test bench</text>
         <path class="ln" d="M360 134 C382 134 380 82 400 82" marker-end="url(#bwa)"/><path class="ln" d="M360 270 C386 270 382 108 400 108" marker-end="url(#bwa)"/>
@@ -380,14 +380,15 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </svg></div>
       <p class="status">Updates land per milestone, negative results included, not on a fixed schedule.</p>
       <div class="drawers">
-        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log <small>2 entries, 1 open slot</small></summary><div class="dbody">
+        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log <small>3 entries, 1 open slot</small></summary><div class="dbody">
           <div class="tbl"><table><thead><tr><th scope="col">When</th><th scope="col">Checkpoint</th></tr></thead><tbody>
             <tr><td>December 2026</td><td>Protocol v1 drafted: Rattle for the corridor's effect classifier only, not the gateway.</td></tr>
             <tr><td>December 2026</td><td>Protocol v2 after a cross-family review: staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver, three separate axes.</td></tr>
+            <tr><td>December 2026</td><td>Protocol v2.1: Rust fixed as control arm, L0 to L4 guarantee scale (two Rattle checkpoints: L1 and L3/L4), three defect classes, AWS Cedar reference, mutation and policy evolution gated after Stage 1.</td></tr>
           </tbody></table></div>
           <!-- STAGE0_METRICS_SLOT -->
-          <!-- Replace the block below with verified Stage 0 numbers before publication. Fields: wall-clock time, peak RAM, disk usage, //tests/programs/cat result, minimal contract result. -->
-          <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: pending</b><span>Wall-clock time: not yet measured.</span><span>Peak RAM: not yet measured.</span><span>Disk usage: not yet measured.</span><span><code>//tests/programs/cat</code> and a minimal contract: not yet run.</span></div>
+          <!-- Replace the block below with verified Stage 0 numbers once bootstrap completes. Fields: wall-clock time, peak RAM, disk usage, //tests/programs/cat result, minimal contract result. -->
+          <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: in progress</b><span>Sandbox bootstrap running; verified wall-clock time, peak RAM, disk usage, <code>//tests/programs/cat</code> and minimal contract results land here at Stage 0 close.</span></div>
         </div></details>
       </div>
     </section>
@@ -397,7 +398,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <li><strong>No results.</strong> Nothing built, proved or run; numbers describe the corpus.</li>
         <li><strong>Rattle's properties</strong> come from its <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>; Stage 0 is the first check.</li>
         <li><strong>Scope.</strong> One pure step: not the gateway, the host or the spec's fit to intent.</li>
-        <li><strong>Design.</strong> One operator, agent-built code, one control arm.</li>
+        <li><strong>Design.</strong> Exploratory case study: one operator, agent-built code, one Rust control arm.</li>
       </ul></div>
     </section>
 
@@ -410,7 +411,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <tr><td>Step 2</td><td><span class="badge obs">Observes today</span></td><td>Proof target: pure classifier to x86-64 bytes.</td></tr>
         <tr><td>Step 3</td><td><span class="badge rule">Written rule</span></td><td>A human gate plus Go I/O.</td></tr>
         <tr><td>Remote host</td><td><span class="badge open">Unmodeled</span></td><td>Real <code>bash</code>, <code>busybox</code>, GNU flags, symlinks.</td></tr>
-        <tr><td>Rattle itself</td><td><span class="badge gated">Trusted</span></td><td>Frontend to MIR, unaudited AnTT kernel, tested x86-64 Linux model, stack-overflow abort.</td></tr>
+        <tr><td>Rattle itself</td><td><span class="badge gated">Trusted</span></td><td>Frontend to MIR, unaudited AnTT kernel, known cache/axiom soundness holes, tested x86-64 Linux model, stack-overflow abort.</td></tr>
       </tbody></table></div>
         </div></details>
         <details class="drawer" id="oracle-detail"><summary>Oracle roles and test sources <small>4 notes</small></summary><div class="dbody"><ul>
@@ -419,11 +420,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Held-out cases</strong> come from a fresh seed after the spec is frozen. They include Allow cases, so a classifier that denies everything fails.</li>
           <li><strong>Fuzzing</strong> feeds raw bytes through a framed Go driver. Rattle never parses JSON, and the framing keeps invalid UTF-8 branches testable.</li>
         </ul></div></details>
-        <details class="drawer" id="productivity-detail"><summary>Productivity arm: what is counted <small>5 costs</small></summary><div class="dbody">
-          <p>A fresh implementation in Go or Rust, written from the same spec with the same model and budget, runs as the control. Each arm is costed in five parts, tracked as separate runs in the <a href="factory.html">Dev Factory</a>:</p>
-          <ul><li>Bootstrap: getting the toolchain to build anything.</li><li>Implementation: code that passes the corpus.</li><li>Proof: contracts and proof effort, Rattle arm only.</li><li>Review: cross-family reading of spec and code.</li><li>Repair: fixes after review and replay.</li></ul>
+        <details class="drawer" id="productivity-detail"><summary>Productivity arm: what is counted <small>5 costs, 2 Rattle checkpoints</small></summary><div class="dbody">
+          <p>A fresh Rust implementation, written from the same spec with the same model and budget, runs as the control. Rattle is measured at two checkpoints (L1 memory safety, then L3/L4 policy proofs) to separate immature-ecosystem cost from proof cost. Each arm is costed in five parts in the <a href="factory.html">Dev Factory</a>:</p>
+          <ul><li>Bootstrap: getting the toolchain to build anything.</li><li>Implementation: code that passes the corpus.</li><li>Proof: contracts and proof effort, Rattle L3/L4 checkpoint only.</li><li>Review: cross-family reading of spec and code.</li><li>Repair: fixes after review and replay.</li></ul>
           <p>The control arm is pre-registered so that a slow proof cannot be compared against a remembered estimate.</p>
         </div></details>
+        <details class="drawer" id="proof-scale"><summary>Guarantee scale (L0 to L4), defect classes and follow-ups <small>3 notes</small></summary><div class="dbody"><ul>
+          <li><strong>Guarantee scale:</strong> L0 compiles and runs; L1 memory safety; L2 termination and no panic under stated assumptions; L3 functional equivalence to the formalized spec; L4 independent policy invariants (a secret path never yields Allow; adding a deny never widens Allow). Stage 1 targets L3 plus L4 invariants on the linked executable, with <code>NAME.verdict.axioms</code> audited and aborts counted.</li>
+          <li><strong>Three defect classes:</strong> every failure is classified as a Specification defect (spec misses intent), Implementation defect (code misses spec, the only class proofs eliminate) or Environmental defect (remote host differs from model).</li>
+          <li><strong>Precedent and gated follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. If Stage 1 reaches L3/L4 within budget, two follow-ups open: mutation testing (measuring defects caught only by formal proofs) and policy evolution (five hidden rule changes measuring maintenance cost).</li>
+        </ul></div></details>
       </div>
     </section>
 
