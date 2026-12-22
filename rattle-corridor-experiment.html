@@ -432,7 +432,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict</h2>
       <p class="decide">Stage 1 alone does not justify adopting Rattle: tested Rust had 0 misses in 206,493 checks, proofs took 2.34x to 6.74x as long, human reading lines did not consistently shrink (0.85x to 1.26x), and every proof carried audit caveats. Mutation testing and five hidden rule changes decide next.</p>
-      <p class="body">Both arms ran offline. Next, I am preparing a public release of the frozen spec, evaluation harness, and all six builds.</p>
+      <p class="body">Both arms ran offline. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
@@ -489,7 +489,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Unarchived test scripts on Neon:</strong> External Python test scripts used during <code>rattle-neon</code> development (778 test lines reported) were not archived in the build tree; the binary was scored on the independent 206,493-check evaluation harness.</li>
           <li><strong>C# floor exclusions:</strong> 42 over-cap cases were excluded from the legacy C# floor comparison; all comparable C# checks had 0 loosenings.</li>
           <li><strong>Runtime and toolchain trust base:</strong> Stack and heap exhaustion remain outside Rattle's verification verdict, and Rattle remains an unmaintained, unaudited research preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>).</li>
-          <li><strong>Artefact release status:</strong> Next, I am preparing a public release of the frozen 564-line spec, 1,172-row Unicode 15 lowercase table, evaluation harness, and all six builds; repository links will be added once published.</li>
+          <li><strong>Published artefacts:</strong> The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen 564-line spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-unicode15-lower.tsv">1,172-row Unicode 15 lowercase table</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds, scorecards, and Stage 1 report</a> are published in <code>insalata-fresca/sinapsi-sshgw</code>.</li>
         </ul></div></details>
 
         <details class="drawer" id="stage0-receipts"><summary>Stage 0 receipts (21 Dec 2026)</summary><div class="dbody">
