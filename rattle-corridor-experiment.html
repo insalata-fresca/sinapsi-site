@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen 564-line spec, in Rust with tests and in Rattle with compiler-checked proofs. All 6/6 builds passed 206,493/206,493 checks; all 3 Rattle builds verified with 0 user axioms and 0 FFI at 2.34x-6.74x wall-clock, 0.85x-1.26x reading lines, and audit caveats in every proof.">
+<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks at 2.34x-6.74x wall-clock. Stage 1.5: a 33/33 tie on neutral planted bugs, then five synthetic rule changes at 2.14x-2.84x with 0/186,588 mismatches. Audit caveats in every proof.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen 564-line spec, in Rust with tests and in Rattle with compiler-checked proofs. All 6/6 builds passed 206,493/206,493 checks; all 3 Rattle builds verified with 0 user axioms and 0 FFI at 2.34x-6.74x wall-clock, 0.85x-1.26x reading lines, and audit caveats in every proof.">
+<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks at 2.34x-6.74x wall-clock. Stage 1.5: a 33/33 tie on neutral planted bugs, then five synthetic rule changes at 2.14x-2.84x with 0/186,588 mismatches. Audit caveats in every proof.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -146,6 +146,11 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 .dg .bar-rust { fill: var(--act); }
 .dg .bar-l1 { fill: var(--t-t); }
 .dg .bar-l4 { fill: var(--i-t); }
+.dg .ev-rust, .dg .ev-rattle { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.dg .ev-rust { stroke: var(--act); stroke-dasharray: 5 3; } .dg .ev-rattle { stroke: var(--i-t); }
+.dg .evd-rust, .dg .evd-rattle { stroke: var(--paper); stroke-width: 1.5; }
+.dg .evd-rust { fill: var(--act); } .dg .evd-rattle { fill: var(--i-t); }
+.dg .tk.one { fill: var(--act); }
 .legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
@@ -191,23 +196,442 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
     <section class="deephero man2">
-      <div class="eyebrow">Stage 1 done &middot; 22 Dec 2026</div>
+      <div class="eyebrow">Stages 0, 1 and 1.5 done &middot; 22 Dec 2026</div>
       <h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1>
-      <p class="sub">Three AI families built one pure policy filter twice from a frozen 564-line spec: Rust with tests and Rattle with whole-program proofs. All six passed 206,493 checks, but Rattle took 2.34x-6.74x as long, gave no consistent reading reduction, and drew audit caveats in every proof, so Stage 1 alone does not justify adoption.</p>
+      <p class="sub">Three AI families built one policy filter twice from a frozen spec: Rust with tests, Rattle with whole-program proofs. All six passed every check, neutral planted bugs ended in a tie, and five later rule changes took Rattle 2.14x-2.84x as long. Every proof drew audit caveats, so adoption is still not justified.</p>
       <ul class="road" aria-label="Experiment status">
-        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 0:</b> 4h 07m, <code>3237c1496bb7</code></span></li>
-        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1:</b> 3x2 blind (Opus 5.6, Astra 6.3, Gemini 4 Neon, high effort, 3h cap; Grok dropped)</span></li>
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 0:</b> toolchain</span></li>
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1:</b> six blind builds</span></li>
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1.5:</b> planted bugs, rule changes</span></li>
+        <li><span class="badge gated">Not started</span><span><b>Stage 2:</b> offline shadow replay</span></li>
       </ul>
     </section>
 
-    <section class="sec tight" id="results" aria-label="Stage 1 empirical benchmark results">
+    <section class="sec tight" id="results" aria-label="Stage 1 and Stage 1.5 benchmark results">
       <div class="stage wide" data-tabscope>
         <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-stage15" aria-controls="p-stage15">Stage 1.5 follow-ups</button>
           <button type="button" role="tab" id="t-stage1" aria-controls="p-stage1">Stage 1 results (3x2)</button>
           <button type="button" role="tab" id="t-design" aria-controls="p-design">Experiment design</button>
         </div>
 
-        <div role="tabpanel" id="p-stage1" aria-labelledby="t-stage1" data-default>
+        <div role="tabpanel" id="p-stage15" aria-labelledby="t-stage15" data-default>
+          <h3 class="tabh">Stage 1.5 follow-ups</h3>
+
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="Stage 1.5 results, wide layout. Follow-up A, 12 planted bugs in 6 builds, 72 cells. Neutral bugs 01 to 11: Rust tests caught 33/33, 7 of them through a single failing test (Opus 02; Astra 10; Neon 02, 03, 04, 09, 10), and Rattle contracts forbade 33/33. Targeted bug 12: Rust tests caught 3/3, archived Rattle proofs refused 3/3, but only 2/3 contracts forbade it; the Neon contract permits it. Follow-up B, five synthetic rule changes D1 to D5, cumulative wall-clock seconds, Rattle against Rust: Opus 5.6 1,211s vs 426s (2.84x, 2.34x in Stage 1); Astra 6.3 1,141s vs 534s (2.14x, 4.67x in Stage 1); Gemini 4 Neon 2,094s vs 744s (2.81x, 6.74x in Stage 1). 0 of 186,588 oracle checks mismatched. D5 audits: Opus credited with L3 plus model invariants, strict L4 withheld; Astra caveats, L4 rests on L3; Neon caveats, L4 holds without L3 but a wrapper gap remains.">
+            <text class="lb" x="4" y="18">STAGE 1.5 · BOTH FOLLOW-UPS (OFFLINE)</text>
+            <rect class="box" x="4" y="30" width="392" height="418" rx="10"/>
+            <text class="lb" x="18" y="56">A · 12 PLANTED BUGS X 6 BUILDS</text>
+            <text class="tk" x="18" y="82">Mutant</text>
+            <text class="tk" x="124" y="82" text-anchor="middle">01</text>
+            <text class="tk" x="145" y="82" text-anchor="middle">02</text>
+            <text class="tk" x="166" y="82" text-anchor="middle">03</text>
+            <text class="tk" x="187" y="82" text-anchor="middle">04</text>
+            <text class="tk" x="208" y="82" text-anchor="middle">05</text>
+            <text class="tk" x="229" y="82" text-anchor="middle">06</text>
+            <text class="tk" x="250" y="82" text-anchor="middle">07</text>
+            <text class="tk" x="271" y="82" text-anchor="middle">08</text>
+            <text class="tk" x="292" y="82" text-anchor="middle">09</text>
+            <text class="tk" x="313" y="82" text-anchor="middle">10</text>
+            <text class="tk" x="334" y="82" text-anchor="middle">11</text>
+            <text class="tk" x="363" y="82" text-anchor="middle">12</text>
+            <text class="rl" x="18" y="105">Rust Opus</text>
+            <rect class="bar-rust" x="116" y="92" width="16" height="16" rx="3"/>
+            <rect class="cor" x="137" y="92" width="16" height="16" rx="3"/><text class="tk one" x="145" y="104" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="158" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="179" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="200" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="284" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="305" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="326" y="92" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="92" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="127">Rust Astra</text>
+            <rect class="bar-rust" x="116" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="137" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="158" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="179" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="200" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="284" y="114" width="16" height="16" rx="3"/>
+            <rect class="cor" x="305" y="114" width="16" height="16" rx="3"/><text class="tk one" x="313" y="126" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="326" y="114" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="114" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="149">Rust Neon</text>
+            <rect class="bar-rust" x="116" y="136" width="16" height="16" rx="3"/>
+            <rect class="cor" x="137" y="136" width="16" height="16" rx="3"/><text class="tk one" x="145" y="148" text-anchor="middle">1</text>
+            <rect class="cor" x="158" y="136" width="16" height="16" rx="3"/><text class="tk one" x="166" y="148" text-anchor="middle">1</text>
+            <rect class="cor" x="179" y="136" width="16" height="16" rx="3"/><text class="tk one" x="187" y="148" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="200" y="136" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="136" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="136" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="136" width="16" height="16" rx="3"/>
+            <rect class="cor" x="284" y="136" width="16" height="16" rx="3"/><text class="tk one" x="292" y="148" text-anchor="middle">1</text>
+            <rect class="cor" x="305" y="136" width="16" height="16" rx="3"/><text class="tk one" x="313" y="148" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="326" y="136" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="136" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="179">Rattle Opus</text>
+            <rect class="bar-l4" x="116" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="166" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="355" y="166" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="201">Rattle Astra</text>
+            <rect class="bar-l4" x="116" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="188" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="355" y="188" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="223">Rattle Neon</text>
+            <rect class="bar-l4" x="116" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="210" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="210" width="16" height="16" rx="3"/>
+            <rect class="bad" x="355" y="210" width="16" height="16" rx="3"/><text class="tg bad" x="363" y="222" text-anchor="middle">!</text>
+            <rect class="bar-rust" x="18" y="248" width="12" height="12" rx="3"/><text class="su" x="36" y="258">Tests caught it</text>
+            <rect class="cor" x="200" y="248" width="12" height="12" rx="3"/><text class="su" x="218" y="258">Caught by one test only</text>
+            <rect class="bar-l4" x="18" y="268" width="12" height="12" rx="3"/><text class="su" x="36" y="278">Contract forbids it</text>
+            <rect class="bad" x="200" y="268" width="12" height="12" rx="3"/><text class="su" x="218" y="278">Contract permits it</text>
+            <line class="ax" x1="18" y1="296" x2="382" y2="296"/>
+            <text class="ti2" x="18" y="320">01 to 11, neutral: 33/33 vs 33/33, a tie</text>
+            <text class="ti2" x="18" y="342">12, targeted: 3/3 tests vs 2/3 contracts</text>
+            <text class="su" x="18" y="364">Archived proofs refused 36/36, even where a contract</text>
+            <text class="su" x="18" y="380">permits the bug: refusal alone proves little.</text>
+            <text class="tk" x="18" y="400">0 bugs caught by contracts but missed by tests</text>
+            <rect class="box" x="408" y="30" width="588" height="418" rx="10"/>
+            <text class="lb" x="424" y="56">B · 5 SYNTHETIC RULE CHANGES, CUMULATIVE SECONDS</text>
+            <text class="ti2" x="466" y="84">Opus 5.6</text>
+            <text class="big" x="466" y="112">2.84x</text><text class="su" x="542" y="110">Stage 1: 2.34x</text>
+            <line class="ln" x1="466" y1="304.0" x2="578" y2="304.0"/>
+            <text class="tk" x="460" y="308.0" text-anchor="end">0</text>
+            <line class="ax" x1="466" y1="262.1" x2="578" y2="262.1"/>
+            <text class="tk" x="460" y="266.1" text-anchor="end">500s</text>
+            <line class="ax" x1="466" y1="220.2" x2="578" y2="220.2"/>
+            <text class="tk" x="460" y="224.2" text-anchor="end">1,000s</text>
+            <line class="ax" x1="466" y1="178.3" x2="578" y2="178.3"/>
+            <text class="tk" x="460" y="182.3" text-anchor="end">1,500s</text>
+            <line class="ax" x1="466" y1="136.4" x2="578" y2="136.4"/>
+            <text class="tk" x="460" y="140.4" text-anchor="end">2,000s</text>
+            <text class="tk" x="488.4" y="320" text-anchor="middle">D1</text>
+            <text class="tk" x="510.8" y="320" text-anchor="middle">D2</text>
+            <text class="tk" x="533.2" y="320" text-anchor="middle">D3</text>
+            <text class="tk" x="555.6" y="320" text-anchor="middle">D4</text>
+            <text class="tk" x="578.0" y="320" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="466.0,304.0 488.4,296.0 510.8,290.5 533.2,283.0 555.6,276.8 578.0,268.3"/>
+            <circle class="evd-rust" cx="488.4" cy="296.0" r="4"/>
+            <circle class="evd-rust" cx="510.8" cy="290.5" r="4"/>
+            <circle class="evd-rust" cx="533.2" cy="283.0" r="4"/>
+            <circle class="evd-rust" cx="555.6" cy="276.8" r="4"/>
+            <circle class="evd-rust" cx="578.0" cy="268.3" r="4"/>
+            <text class="rl" x="587" y="268.3">Rust</text><text class="rv" x="587" y="282.3">426s</text>
+            <polyline class="ev-rattle" points="466.0,304.0 488.4,275.8 510.8,254.7 533.2,244.3 555.6,220.0 578.0,202.5"/>
+            <circle class="evd-rattle" cx="488.4" cy="275.8" r="4"/>
+            <circle class="evd-rattle" cx="510.8" cy="254.7" r="4"/>
+            <circle class="evd-rattle" cx="533.2" cy="244.3" r="4"/>
+            <circle class="evd-rattle" cx="555.6" cy="220.0" r="4"/>
+            <circle class="evd-rattle" cx="578.0" cy="202.5" r="4"/>
+            <text class="rl" x="587" y="202.5">Rattle</text><text class="rv" x="587" y="216.5">1,211s</text>
+            <rect class="shd" x="466" y="336" width="124" height="24" rx="5"/><text class="tg shd" x="528" y="352" text-anchor="middle">L3 + MODEL INV.</text>
+            <text class="su" x="466" y="378">Strict L4 withheld</text><text class="su" x="466" y="394">D1 glob declarative</text><text class="tk" x="466" y="411">4,995 lines</text>
+            <text class="ti2" x="644" y="84">Astra 6.3</text>
+            <text class="big" x="644" y="112">2.14x</text><text class="su" x="720" y="110">Stage 1: 4.67x</text>
+            <line class="ln" x1="644" y1="304.0" x2="756" y2="304.0"/>
+            <line class="ax" x1="644" y1="262.1" x2="756" y2="262.1"/>
+            <line class="ax" x1="644" y1="220.2" x2="756" y2="220.2"/>
+            <line class="ax" x1="644" y1="178.3" x2="756" y2="178.3"/>
+            <line class="ax" x1="644" y1="136.4" x2="756" y2="136.4"/>
+            <text class="tk" x="666.4" y="320" text-anchor="middle">D1</text>
+            <text class="tk" x="688.8" y="320" text-anchor="middle">D2</text>
+            <text class="tk" x="711.2" y="320" text-anchor="middle">D3</text>
+            <text class="tk" x="733.6" y="320" text-anchor="middle">D4</text>
+            <text class="tk" x="756.0" y="320" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="644.0,304.0 666.4,293.9 688.8,287.1 711.2,277.0 733.6,267.0 756.0,259.2"/>
+            <circle class="evd-rust" cx="666.4" cy="293.9" r="4"/>
+            <circle class="evd-rust" cx="688.8" cy="287.1" r="4"/>
+            <circle class="evd-rust" cx="711.2" cy="277.0" r="4"/>
+            <circle class="evd-rust" cx="733.6" cy="267.0" r="4"/>
+            <circle class="evd-rust" cx="756.0" cy="259.2" r="4"/>
+            <text class="rl" x="765" y="259.2">Rust</text><text class="rv" x="765" y="273.2">534s</text>
+            <polyline class="ev-rattle" points="644.0,304.0 666.4,270.0 688.8,253.0 711.2,235.3 733.6,223.0 756.0,208.4"/>
+            <circle class="evd-rattle" cx="666.4" cy="270.0" r="4"/>
+            <circle class="evd-rattle" cx="688.8" cy="253.0" r="4"/>
+            <circle class="evd-rattle" cx="711.2" cy="235.3" r="4"/>
+            <circle class="evd-rattle" cx="733.6" cy="223.0" r="4"/>
+            <circle class="evd-rattle" cx="756.0" cy="208.4" r="4"/>
+            <text class="rl" x="765" y="208.4">Rattle</text><text class="rv" x="765" y="222.4">1,141s</text>
+            <rect class="shd" x="644" y="336" width="66" height="24" rx="5"/><text class="tg shd" x="677" y="352" text-anchor="middle">CAVEATS</text>
+            <text class="su" x="644" y="378">L4 rests on L3</text><text class="su" x="644" y="394">D1 glob algorithmic</text><text class="tk" x="644" y="411">2,125 lines</text>
+            <text class="ti2" x="822" y="84">Neon</text>
+            <text class="big" x="822" y="112">2.81x</text><text class="su" x="898" y="110">Stage 1: 6.74x</text>
+            <line class="ln" x1="822" y1="304.0" x2="934" y2="304.0"/>
+            <line class="ax" x1="822" y1="262.1" x2="934" y2="262.1"/>
+            <line class="ax" x1="822" y1="220.2" x2="934" y2="220.2"/>
+            <line class="ax" x1="822" y1="178.3" x2="934" y2="178.3"/>
+            <line class="ax" x1="822" y1="136.4" x2="934" y2="136.4"/>
+            <text class="tk" x="844.4" y="320" text-anchor="middle">D1</text>
+            <text class="tk" x="866.8" y="320" text-anchor="middle">D2</text>
+            <text class="tk" x="889.2" y="320" text-anchor="middle">D3</text>
+            <text class="tk" x="911.6" y="320" text-anchor="middle">D4</text>
+            <text class="tk" x="934.0" y="320" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="822.0,304.0 844.4,287.1 866.8,279.2 889.2,266.3 911.6,253.3 934.0,241.6"/>
+            <circle class="evd-rust" cx="844.4" cy="287.1" r="4"/>
+            <circle class="evd-rust" cx="866.8" cy="279.2" r="4"/>
+            <circle class="evd-rust" cx="889.2" cy="266.3" r="4"/>
+            <circle class="evd-rust" cx="911.6" cy="253.3" r="4"/>
+            <circle class="evd-rust" cx="934.0" cy="241.6" r="4"/>
+            <text class="rl" x="943" y="241.6">Rust</text><text class="rv" x="943" y="255.6">744s</text>
+            <polyline class="ev-rattle" points="822.0,304.0 844.4,254.6 866.8,236.8 889.2,218.0 911.6,166.8 934.0,128.5"/>
+            <circle class="evd-rattle" cx="844.4" cy="254.6" r="4"/>
+            <circle class="evd-rattle" cx="866.8" cy="236.8" r="4"/>
+            <circle class="evd-rattle" cx="889.2" cy="218.0" r="4"/>
+            <circle class="evd-rattle" cx="911.6" cy="166.8" r="4"/>
+            <circle class="evd-rattle" cx="934.0" cy="128.5" r="4"/>
+            <text class="rl" x="943" y="128.5">Rattle</text><text class="rv" x="943" y="142.5">2,094s</text>
+            <rect class="shd" x="822" y="336" width="66" height="24" rx="5"/><text class="tg shd" x="855" y="352" text-anchor="middle">CAVEATS</text>
+            <text class="su" x="822" y="378">L4 holds without L3</text><text class="su" x="822" y="394">W2/W4 wrapper gap</text><text class="tk" x="822" y="411">7,340 lines</text>
+            <text class="tk" x="424" y="436">0 / 186,588 oracle mismatches, 30 cells</text><text class="tk" x="980" y="436" text-anchor="end">0 user axioms, 0 FFI, 0 holes</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 1058" role="img" aria-label="Stage 1.5 results, tall layout. Follow-up A, 12 planted bugs in 6 builds, 72 cells. Neutral bugs 01 to 11: Rust tests caught 33/33, 7 of them through a single failing test (Opus 02; Astra 10; Neon 02, 03, 04, 09, 10), and Rattle contracts forbade 33/33. Targeted bug 12: Rust tests caught 3/3, archived Rattle proofs refused 3/3, but only 2/3 contracts forbade it; the Neon contract permits it. Follow-up B, five synthetic rule changes D1 to D5, cumulative wall-clock seconds, Rattle against Rust: Opus 5.6 1,211s vs 426s (2.84x, 2.34x in Stage 1); Astra 6.3 1,141s vs 534s (2.14x, 4.67x in Stage 1); Gemini 4 Neon 2,094s vs 744s (2.81x, 6.74x in Stage 1). 0 of 186,588 oracle checks mismatched. D5 audits: Opus credited with L3 plus model invariants, strict L4 withheld; Astra caveats, L4 rests on L3; Neon caveats, L4 holds without L3 but a wrapper gap remains.">
+            <text class="lb" x="4" y="16">STAGE 1.5 · BOTH FOLLOW-UPS (OFFLINE)</text>
+            <rect class="box" x="4" y="28" width="392" height="384" rx="10"/>
+            <text class="lb" x="18" y="54">A · 12 PLANTED BUGS X 6 BUILDS</text>
+            <text class="tk" x="18" y="80">Mutant</text>
+            <text class="tk" x="124" y="80" text-anchor="middle">01</text>
+            <text class="tk" x="145" y="80" text-anchor="middle">02</text>
+            <text class="tk" x="166" y="80" text-anchor="middle">03</text>
+            <text class="tk" x="187" y="80" text-anchor="middle">04</text>
+            <text class="tk" x="208" y="80" text-anchor="middle">05</text>
+            <text class="tk" x="229" y="80" text-anchor="middle">06</text>
+            <text class="tk" x="250" y="80" text-anchor="middle">07</text>
+            <text class="tk" x="271" y="80" text-anchor="middle">08</text>
+            <text class="tk" x="292" y="80" text-anchor="middle">09</text>
+            <text class="tk" x="313" y="80" text-anchor="middle">10</text>
+            <text class="tk" x="334" y="80" text-anchor="middle">11</text>
+            <text class="tk" x="363" y="80" text-anchor="middle">12</text>
+            <text class="rl" x="18" y="103">Rust Opus</text>
+            <rect class="bar-rust" x="116" y="90" width="16" height="16" rx="3"/>
+            <rect class="cor" x="137" y="90" width="16" height="16" rx="3"/><text class="tk one" x="145" y="102" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="158" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="179" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="200" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="284" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="305" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="326" y="90" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="90" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="125">Rust Astra</text>
+            <rect class="bar-rust" x="116" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="137" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="158" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="179" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="200" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="284" y="112" width="16" height="16" rx="3"/>
+            <rect class="cor" x="305" y="112" width="16" height="16" rx="3"/><text class="tk one" x="313" y="124" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="326" y="112" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="112" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="147">Rust Neon</text>
+            <rect class="bar-rust" x="116" y="134" width="16" height="16" rx="3"/>
+            <rect class="cor" x="137" y="134" width="16" height="16" rx="3"/><text class="tk one" x="145" y="146" text-anchor="middle">1</text>
+            <rect class="cor" x="158" y="134" width="16" height="16" rx="3"/><text class="tk one" x="166" y="146" text-anchor="middle">1</text>
+            <rect class="cor" x="179" y="134" width="16" height="16" rx="3"/><text class="tk one" x="187" y="146" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="200" y="134" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="221" y="134" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="242" y="134" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="263" y="134" width="16" height="16" rx="3"/>
+            <rect class="cor" x="284" y="134" width="16" height="16" rx="3"/><text class="tk one" x="292" y="146" text-anchor="middle">1</text>
+            <rect class="cor" x="305" y="134" width="16" height="16" rx="3"/><text class="tk one" x="313" y="146" text-anchor="middle">1</text>
+            <rect class="bar-rust" x="326" y="134" width="16" height="16" rx="3"/>
+            <rect class="bar-rust" x="355" y="134" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="177">Rattle Opus</text>
+            <rect class="bar-l4" x="116" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="164" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="355" y="164" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="199">Rattle Astra</text>
+            <rect class="bar-l4" x="116" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="186" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="355" y="186" width="16" height="16" rx="3"/>
+            <text class="rl" x="18" y="221">Rattle Neon</text>
+            <rect class="bar-l4" x="116" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="137" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="158" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="179" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="200" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="221" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="242" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="263" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="284" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="305" y="208" width="16" height="16" rx="3"/>
+            <rect class="bar-l4" x="326" y="208" width="16" height="16" rx="3"/>
+            <rect class="bad" x="355" y="208" width="16" height="16" rx="3"/><text class="tg bad" x="363" y="220" text-anchor="middle">!</text>
+            <rect class="bar-rust" x="18" y="246" width="12" height="12" rx="3"/><text class="su" x="36" y="256">Tests caught it</text>
+            <rect class="cor" x="200" y="246" width="12" height="12" rx="3"/><text class="su" x="218" y="256">Caught by one test only</text>
+            <rect class="bar-l4" x="18" y="266" width="12" height="12" rx="3"/><text class="su" x="36" y="276">Contract forbids it</text>
+            <rect class="bad" x="200" y="266" width="12" height="12" rx="3"/><text class="su" x="218" y="276">Contract permits it</text>
+            <line class="ax" x1="18" y1="294" x2="382" y2="294"/>
+            <text class="ti2" x="18" y="318">01 to 11, neutral: 33/33 vs 33/33, a tie</text>
+            <text class="ti2" x="18" y="340">12, targeted: 3/3 tests vs 2/3 contracts</text>
+            <text class="su" x="18" y="362">Archived proofs refused 36/36, even where a contract</text>
+            <text class="su" x="18" y="378">permits the bug: refusal alone proves little.</text>
+            <text class="tk" x="18" y="398">0 bugs caught by contracts but missed by tests</text>
+            <rect class="box" x="4" y="424" width="392" height="630" rx="10"/>
+            <text class="lb" x="18" y="450">B · 5 RULE CHANGES, CUMULATIVE SECONDS</text>
+            <text class="ti2" x="18" y="482">Claude Opus 5.6</text>
+            <line class="ln" x1="60" y1="612.0" x2="180" y2="612.0"/>
+            <text class="tk" x="54" y="616.0" text-anchor="end">0</text>
+            <line class="ax" x1="60" y1="583.9" x2="180" y2="583.9"/>
+            <text class="tk" x="54" y="587.9" text-anchor="end">500s</text>
+            <line class="ax" x1="60" y1="555.8" x2="180" y2="555.8"/>
+            <text class="tk" x="54" y="559.8" text-anchor="end">1,000s</text>
+            <line class="ax" x1="60" y1="527.7" x2="180" y2="527.7"/>
+            <text class="tk" x="54" y="531.7" text-anchor="end">1,500s</text>
+            <line class="ax" x1="60" y1="499.6" x2="180" y2="499.6"/>
+            <text class="tk" x="54" y="503.6" text-anchor="end">2,000s</text>
+            <text class="tk" x="84.0" y="628" text-anchor="middle">D1</text>
+            <text class="tk" x="108.0" y="628" text-anchor="middle">D2</text>
+            <text class="tk" x="132.0" y="628" text-anchor="middle">D3</text>
+            <text class="tk" x="156.0" y="628" text-anchor="middle">D4</text>
+            <text class="tk" x="180.0" y="628" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="60.0,612.0 84.0,606.6 108.0,603.0 132.0,598.0 156.0,593.7 180.0,588.1"/>
+            <circle class="evd-rust" cx="84.0" cy="606.6" r="4"/>
+            <circle class="evd-rust" cx="108.0" cy="603.0" r="4"/>
+            <circle class="evd-rust" cx="132.0" cy="598.0" r="4"/>
+            <circle class="evd-rust" cx="156.0" cy="593.7" r="4"/>
+            <circle class="evd-rust" cx="180.0" cy="588.1" r="4"/>
+            <text class="rl" x="189" y="588.1">Rust</text><text class="rv" x="189" y="602.1">426s</text>
+            <polyline class="ev-rattle" points="60.0,612.0 84.0,593.1 108.0,579.0 132.0,572.0 156.0,555.7 180.0,544.0"/>
+            <circle class="evd-rattle" cx="84.0" cy="593.1" r="4"/>
+            <circle class="evd-rattle" cx="108.0" cy="579.0" r="4"/>
+            <circle class="evd-rattle" cx="132.0" cy="572.0" r="4"/>
+            <circle class="evd-rattle" cx="156.0" cy="555.7" r="4"/>
+            <circle class="evd-rattle" cx="180.0" cy="544.0" r="4"/>
+            <text class="rl" x="189" y="544.0">Rattle</text><text class="rv" x="189" y="558.0">1,211s</text>
+            <text class="big" x="246" y="516">2.84x</text><text class="su" x="246" y="534">Stage 1: 2.34x</text>
+            <rect class="shd" x="246" y="546" width="124" height="24" rx="5"/><text class="tg shd" x="308" y="562" text-anchor="middle">L3 + MODEL INV.</text>
+            <text class="su" x="246" y="588">Strict L4 withheld</text><text class="su" x="246" y="604">D1 glob declarative</text><text class="tk" x="246" y="621">4,995 lines</text>
+            <line class="ax" x1="18" y1="644" x2="382" y2="644"/>
+            <text class="ti2" x="18" y="664">GPT-6.3 Astra</text>
+            <line class="ln" x1="60" y1="794.0" x2="180" y2="794.0"/>
+            <text class="tk" x="54" y="798.0" text-anchor="end">0</text>
+            <line class="ax" x1="60" y1="765.9" x2="180" y2="765.9"/>
+            <text class="tk" x="54" y="769.9" text-anchor="end">500s</text>
+            <line class="ax" x1="60" y1="737.8" x2="180" y2="737.8"/>
+            <text class="tk" x="54" y="741.8" text-anchor="end">1,000s</text>
+            <line class="ax" x1="60" y1="709.7" x2="180" y2="709.7"/>
+            <text class="tk" x="54" y="713.7" text-anchor="end">1,500s</text>
+            <line class="ax" x1="60" y1="681.6" x2="180" y2="681.6"/>
+            <text class="tk" x="54" y="685.6" text-anchor="end">2,000s</text>
+            <text class="tk" x="84.0" y="810" text-anchor="middle">D1</text>
+            <text class="tk" x="108.0" y="810" text-anchor="middle">D2</text>
+            <text class="tk" x="132.0" y="810" text-anchor="middle">D3</text>
+            <text class="tk" x="156.0" y="810" text-anchor="middle">D4</text>
+            <text class="tk" x="180.0" y="810" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="60.0,794.0 84.0,787.3 108.0,782.6 132.0,775.9 156.0,769.2 180.0,764.0"/>
+            <circle class="evd-rust" cx="84.0" cy="787.3" r="4"/>
+            <circle class="evd-rust" cx="108.0" cy="782.6" r="4"/>
+            <circle class="evd-rust" cx="132.0" cy="775.9" r="4"/>
+            <circle class="evd-rust" cx="156.0" cy="769.2" r="4"/>
+            <circle class="evd-rust" cx="180.0" cy="764.0" r="4"/>
+            <text class="rl" x="189" y="764.0">Rust</text><text class="rv" x="189" y="778.0">534s</text>
+            <polyline class="ev-rattle" points="60.0,794.0 84.0,771.2 108.0,759.8 132.0,747.9 156.0,739.7 180.0,729.9"/>
+            <circle class="evd-rattle" cx="84.0" cy="771.2" r="4"/>
+            <circle class="evd-rattle" cx="108.0" cy="759.8" r="4"/>
+            <circle class="evd-rattle" cx="132.0" cy="747.9" r="4"/>
+            <circle class="evd-rattle" cx="156.0" cy="739.7" r="4"/>
+            <circle class="evd-rattle" cx="180.0" cy="729.9" r="4"/>
+            <text class="rl" x="189" y="729.9">Rattle</text><text class="rv" x="189" y="743.9">1,141s</text>
+            <text class="big" x="246" y="698">2.14x</text><text class="su" x="246" y="716">Stage 1: 4.67x</text>
+            <rect class="shd" x="246" y="728" width="66" height="24" rx="5"/><text class="tg shd" x="279" y="744" text-anchor="middle">CAVEATS</text>
+            <text class="su" x="246" y="770">L4 rests on L3</text><text class="su" x="246" y="786">D1 glob algorithmic</text><text class="tk" x="246" y="803">2,125 lines</text>
+            <line class="ax" x1="18" y1="826" x2="382" y2="826"/>
+            <text class="ti2" x="18" y="846">Gemini 4 Neon</text>
+            <line class="ln" x1="60" y1="976.0" x2="180" y2="976.0"/>
+            <text class="tk" x="54" y="980.0" text-anchor="end">0</text>
+            <line class="ax" x1="60" y1="947.9" x2="180" y2="947.9"/>
+            <text class="tk" x="54" y="951.9" text-anchor="end">500s</text>
+            <line class="ax" x1="60" y1="919.8" x2="180" y2="919.8"/>
+            <text class="tk" x="54" y="923.8" text-anchor="end">1,000s</text>
+            <line class="ax" x1="60" y1="891.7" x2="180" y2="891.7"/>
+            <text class="tk" x="54" y="895.7" text-anchor="end">1,500s</text>
+            <line class="ax" x1="60" y1="863.6" x2="180" y2="863.6"/>
+            <text class="tk" x="54" y="867.6" text-anchor="end">2,000s</text>
+            <text class="tk" x="84.0" y="992" text-anchor="middle">D1</text>
+            <text class="tk" x="108.0" y="992" text-anchor="middle">D2</text>
+            <text class="tk" x="132.0" y="992" text-anchor="middle">D3</text>
+            <text class="tk" x="156.0" y="992" text-anchor="middle">D4</text>
+            <text class="tk" x="180.0" y="992" text-anchor="middle">D5</text>
+            <polyline class="ev-rust" points="60.0,976.0 84.0,964.6 108.0,959.4 132.0,950.7 156.0,942.0 180.0,934.2"/>
+            <circle class="evd-rust" cx="84.0" cy="964.6" r="4"/>
+            <circle class="evd-rust" cx="108.0" cy="959.4" r="4"/>
+            <circle class="evd-rust" cx="132.0" cy="950.7" r="4"/>
+            <circle class="evd-rust" cx="156.0" cy="942.0" r="4"/>
+            <circle class="evd-rust" cx="180.0" cy="934.2" r="4"/>
+            <text class="rl" x="189" y="934.2">Rust</text><text class="rv" x="189" y="948.2">744s</text>
+            <polyline class="ev-rattle" points="60.0,976.0 84.0,942.8 108.0,930.9 132.0,918.3 156.0,884.0 180.0,858.3"/>
+            <circle class="evd-rattle" cx="84.0" cy="942.8" r="4"/>
+            <circle class="evd-rattle" cx="108.0" cy="930.9" r="4"/>
+            <circle class="evd-rattle" cx="132.0" cy="918.3" r="4"/>
+            <circle class="evd-rattle" cx="156.0" cy="884.0" r="4"/>
+            <circle class="evd-rattle" cx="180.0" cy="858.3" r="4"/>
+            <text class="rl" x="189" y="858.3">Rattle</text><text class="rv" x="189" y="872.3">2,094s</text>
+            <text class="big" x="246" y="880">2.81x</text><text class="su" x="246" y="898">Stage 1: 6.74x</text>
+            <rect class="shd" x="246" y="910" width="66" height="24" rx="5"/><text class="tg shd" x="279" y="926" text-anchor="middle">CAVEATS</text>
+            <text class="su" x="246" y="952">L4 holds without L3</text><text class="su" x="246" y="968">W2/W4 wrapper gap</text><text class="tk" x="246" y="985">7,340 lines</text>
+            <text class="tk" x="18" y="1024">0 / 186,588 oracle mismatches, 30 cells</text>
+            <text class="tk" x="18" y="1040">0 user axioms, 0 FFI, 0 holes</text>
+          </svg></div>
+          <p class="cap">One run per cell. Bug 12 was aimed at a known gap, so it is not a neutral sample. Receipts: <a href="#stage15-mutation">mutation</a>, <a href="#stage15-evolution">evolution</a>, <a href="#stage15-audits">audits</a>.</p>
+        </div>
+
+        <div role="tabpanel" id="p-stage1" aria-labelledby="t-stage1">
           <h3 class="tabh">Stage 1 results</h3>
 
           <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 412" role="img" aria-label="Stage 1 3x2 benchmark results, wide layout. Left panel shows wall-clock build time in minutes: Claude Opus 5.6 took 16m 39s in Rust, 15m 46s in Rattle L1, and 38m 58s (2.34x) in Rattle final (L4); GPT-6.3 Astra took 6m 59s in Rust, 5m 42s in Rattle L1, and 32m 37s (4.67x) in Rattle final (L3/L4, I1-I4 via L3); Gemini 4 Neon took 8m 34s in Rust, 9m 26s in Rattle L1+L2, and 57m 46s (6.74x) in Rattle final (L4). Right panel compares binary sizes (171 vs 1,152 KB, 151 vs 608 KB, 160 vs 390 KB), formal-to-Rust reading line ratios (0.85x-1.03x, 1.26x, 1.04x), and independent blind audit verdicts: L4 with caveats for Opus (weak flush rule, 108/113 cached), L3/L4 with caveats for Astra (DP glob and binary search, I1-I4 via L3), and L4 with caveats for Neon (hollow exit-2 rule). All 3 Rattle builds had 0 user axioms and 0 FFI; all 6 builds passed 206,493 checks.">
@@ -395,9 +819,9 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </div>
 
       <div class="tiles">
-        <div class="tile" style="border-top:3px solid var(--t-t)"><b>206,493 / 206,493</b><span>6/6 builds (1,238,958 checks).</span><i>0 mismatches, crashes, timeouts.</i></div>
-        <div class="tile" style="border-top:3px solid var(--i-t)"><b>3/3 whole-program</b><span>0 user axioms, 0 FFI on Rattle builds (32m 37s to 57m 46s); all 3 drew audit caveats.</span></div>
-        <div class="tile" style="border-top:3px solid var(--act)"><b>151-171 KB</b><span>Static-PIE ELFs vs 390-1,152 KB Rust.</span><i>Baseline harness runtime: 42.1-44.1s vs 38.4-41.1s Rust.</i></div>
+        <div class="tile" style="border-top:3px solid var(--t-t)"><b>206,493 / 206,493</b><span>Stage 1: 6/6 builds, 0 mismatches.</span></div>
+        <div class="tile" style="border-top:3px solid var(--act)"><b>0 / 186,588</b><span>Stage 1.5: oracle mismatches, all 30 cells.</span></div>
+        <div class="tile" style="border-top:3px solid var(--i-t)"><b>3/3 bit-identical</b><span>Final Rattle binaries rebuilt offline: 0 user axioms, 0 FFI, 0 holes.</span><i>All 3 drew audit caveats.</i></div>
       </div>
       <p class="provline">By Stefano Ursino, 22 Dec 2026. Offline AI-assisted blind builds and cross-family audits.</p>
     </section>
@@ -408,37 +832,38 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="note">
           <span class="tag mac">Q1</span>
           <h3>Spec vs. intent</h3>
-          <p>An independent security audit found places where the frozen spec missed my intent on legacy compatibility quirks, while shell semantics sat outside the pure-function boundary; all six builds reproduced those spec rules and every proof stayed green.</p>
-          <p>In Gemini 4 Neon's build, a hollow error-handling rule let a trivial program that ignores all input and exits 2 pass the whole-program proof. <a href="#stage1-audits">Receipts</a>.</p>
+          <p>An independent security audit found places where the frozen spec missed my intent; all six builds reproduced them and every proof stayed green. <a href="#stage1-audits">Receipts</a>.</p>
+          <p>Bug 12 showed a second trap: Neon's archived proof refused it, but its contract allowed it. A two-line proof edit plus one import, and the buggy binary verified.</p>
         </div>
         <div class="note">
           <span class="tag act">Q2</span>
           <h3>Tested Rust vs. proved Rattle</h3>
-          <p>All three Rust builds matched Go and Rattle across 206,493 checks once the 564-line spec froze. During the build, Rattle's checker caught a real whitespace bug in Astra. In the later audit, it rejected a planted bug that removed a secret-path check in Astra and Neon.</p>
+          <p>A dead tie on 11 neutral bugs: 33/33 caught by Rust tests, 33/33 forbidden by Rattle contracts. No bug escaped the tests while a contract caught it, though 7 of the 33 catches rested on a single failing test.</p>
         </div>
         <div class="note">
           <span class="tag mac">Q3</span>
           <h3>Human reading burden</h3>
-          <p>Each model's formal specs were roughly as long as its Rust source: 0.85x to 1.03x (Opus), 1.26x (Astra), and 1.04x (Neon). Trusting prose comments hid Neon's hollow exit-2 rule. Proofs trade reading code for auditing formal specs of similar size.</p>
+          <p>Formal specs ran about as long as the same model's Rust: 0.85x to 1.03x (Opus), 1.26x (Astra), 1.04x (Neon). Proofs trade reading code for auditing specs of similar size.</p>
         </div>
         <div class="note">
           <span class="tag">Q4</span>
-          <h3>Cost &amp; portability</h3>
-          <p>Anthropic, OpenAI, and Google passed whole-program verification inside 3h (32m 37s to 57m 46s; 0 user axioms, 0 FFI on Rattle builds): Opus and Neon at L4 with caveats, Astra with I1-I4 via L3. L1 was close to Rust (5m 42s to 15m 46s).</p>
+          <h3>Cost &amp; upkeep</h3>
+          <p>First builds took 2.34x to 6.74x as long as Rust. Five rule changes took 2.14x to 2.84x: roughly linear growth, no proof blowup. The ratio fell for Astra and Neon but rose for Opus.</p>
         </div>
       </div>
     </section>
 
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict</h2>
-      <p class="decide">Stage 1 alone does not justify adopting Rattle: tested Rust had 0 misses in 206,493 checks, proofs took 2.34x to 6.74x as long, human reading lines did not consistently shrink (0.85x to 1.26x), and every proof carried audit caveats. Mutation testing and five hidden rule changes decide next.</p>
-      <p class="body">Both arms ran offline. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub.</p>
+      <p class="decide">The evidence still does not justify adopting Rattle: tested Rust had 0 mismatches in both stages and tied on neutral bugs, upkeep in Rattle took 2.14x to 2.84x as long, and every proof carried audit caveats. On the plus side, five rule changes caused no proof blowup.</p>
+      <p class="body">Both arms ran offline. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas, evolved builds and scorecards</a> are published there too.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
         <li><strong>Sample:</strong> 3x2, n=1 (<code>grok-4.7</code> quota-dropped); one operator, one filter.</li>
-        <li><strong>Toolchain:</strong> Unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict; Opus 108/113 cached (Astra, Neon rebuilt byte-identically).</li>
+        <li><strong>Stage 1.5:</strong> 12 small single-site bugs, not chosen blind to the builds; five synthetic changes.</li>
+        <li><strong>Toolchain:</strong> Unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict.</li>
         <li><strong>Scope:</strong> Formal specs only, not shells or intent; Kani/Verus untested. <a href="#stage1-limits">All caveats</a>.</li>
       </ul></div>
       <ul class="takeaways" style="margin-top:16px"><li><a href="corridor.html">Corridor</a></li><li><a href="factory.html">Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="./">Overview</a></li></ul>
@@ -447,8 +872,59 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
-        <details class="drawer" id="stage1-scorecard"><summary>3x2 scorecard and reading burden</summary><div class="dbody">
-          <p>All six blind builds ran offline at <code>high</code> effort with a 3h wall-clock cap against the frozen 564-line spec v1.2 (5,321 words) and 1,172-row Unicode 15 lowercase table. Every binary passed <strong>206,493 / 206,493</strong> checks: 160 spec/caps/framing, 147,330 golden C# checks across 21,047 vectors (14,117 pinned Go divergences applied, 42 over-cap excluded from C# comparison), 4,001 fresh-seed held-out (including <code>Allow</code>), and 55,002 differential fuzz (5,001 baseline + 50,001 heavy). All 3 Rattle L1 checkpoints also passed 156,492 / 156,492 baseline cases.</p>
+        <details class="drawer" id="stage15-mutation"><summary>Stage 1.5: mutation testing (72 cells)</summary><div class="dbody">
+          <p>I had 12 semantic bugs planted, one at a time, in all six Stage 1 builds, offline and with the spec frozen. One model family designed the set, another reviewed it blind, and the results were blind-audited too. Each Rattle cell was judged twice: did the archived proof refuse the bug, and does the contract itself forbid it?</p>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Arm</th><th scope="col">Neutral M01 to M11</th><th scope="col">With targeted M12</th><th scope="col">Catches resting on one failing test</th></tr></thead><tbody>
+            <tr><td>Rust Opus</td><td>11/11 caught</td><td>12/12 caught</td><td>M02</td></tr>
+            <tr><td>Rust Astra</td><td>11/11 caught</td><td>12/12 caught</td><td>M10</td></tr>
+            <tr><td>Rust Neon</td><td>11/11 caught</td><td>12/12 caught</td><td>M02, M03, M04, M09, M10</td></tr>
+            <tr><td>Rattle Opus</td><td>11/11 refused, 11/11 forbidden</td><td>12/12 refused, 12/12 forbidden</td><td>n/a</td></tr>
+            <tr><td>Rattle Astra</td><td>11/11 refused, 11/11 forbidden</td><td>12/12 refused, 12/12 forbidden</td><td>n/a</td></tr>
+            <tr><td>Rattle Neon</td><td>11/11 refused, 11/11 forbidden</td><td>12/12 refused, <strong>11/12 forbidden</strong></td><td>n/a</td></tr>
+          </tbody></table></div>
+          <ul>
+            <li><strong>The reverse case, M12:</strong> a disclosed wrapper probe that makes a clean end of input exit 2 instead of 0. Rust tests caught it 3/3, including <code>rust-neon</code>. All 3 archived Rattle proofs refused it, but only 2/3 contracts forbade it.</li>
+            <li><strong>Why Neon let it through:</strong> its contract defines <code>FailedNoResponse = ReadingState</code>, which permits that exit. Rewriting one proof line as two and adding one import made the mutated binary pass whole-program verification, with every spec file and the contract of <code>main</code> untouched.</li>
+            <li><strong>Lesson:</strong> an archived proof that refuses a bug shows that the proof script broke. Only the contract shows whether the bug is forbidden, so check both.</li>
+            <li><strong>Limits:</strong> the bugs are small, single-site and were not chosen blind to the builds. In 6 of the 36 Rattle cells the contract verdict comes from reading the spec, not from a kernel check. A tie says nothing about defects that neither tests nor specs anticipated.</li>
+          </ul>
+        </div></details>
+
+        <details class="drawer" id="stage15-evolution"><summary>Stage 1.5: policy evolution (30 cells)</summary><div class="dbody">
+          <p>Five synthetic sequential rule changes, <code>D1</code> to <code>D5</code>, were written for this benchmark, kept hidden, and released strictly one at a time to each build. Every cell then faced an oracle run of 6,203 to 6,235 checks: 1,192 to 1,224 fixed frames, 5,000 seeded fuzz frames and 11 wrapper checks. Result: <strong>0 / 186,588</strong> mismatches, or 0 / 31,098 per arm.</p>
+          <h3>Wall-clock seconds per change (ratio to the same model's Rust)</h3>
+          <div class="tbl"><table><thead><tr><th scope="col">Arm</th><th scope="col">D1</th><th scope="col">D2</th><th scope="col">D3</th><th scope="col">D4</th><th scope="col">D5</th><th scope="col">Total</th></tr></thead><tbody>
+            <tr><td>Rust Opus 5.6</td><td class="num">96</td><td class="num">65</td><td class="num">89</td><td class="num">75</td><td class="num">101</td><td class="num">426</td></tr>
+            <tr><td>Rust Astra 6.3</td><td class="num">120</td><td class="num">82</td><td class="num">120</td><td class="num">119</td><td class="num">93</td><td class="num">534</td></tr>
+            <tr><td>Rust Gemini 4 Neon</td><td class="num">202</td><td class="num">94</td><td class="num">154</td><td class="num">155</td><td class="num">139</td><td class="num">744</td></tr>
+            <tr><td>Rattle Opus 5.6</td><td class="num">336 (3.50x)</td><td class="num">252 (3.88x)</td><td class="num">124 (1.39x)</td><td class="num">290 (3.87x)</td><td class="num">209 (2.07x)</td><td class="num">1,211 (2.84x)</td></tr>
+            <tr><td>Rattle Astra 6.3</td><td class="num">406 (3.38x)</td><td class="num">203 (2.48x)</td><td class="num">211 (1.76x)</td><td class="num">147 (1.24x)</td><td class="num">174 (1.87x)</td><td class="num">1,141 (2.14x)</td></tr>
+            <tr><td>Rattle Gemini 4 Neon</td><td class="num">590 (2.92x)</td><td class="num">212 (2.26x)</td><td class="num">224 (1.45x)</td><td class="num">611 (3.94x)</td><td class="num">457 (3.29x)</td><td class="num">2,094 (2.81x)</td></tr>
+          </tbody></table></div>
+          <h3>Lines added and removed over all five changes</h3>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Arm</th><th scope="col">Code</th><th scope="col">Specs</th><th scope="col">Proofs</th><th scope="col">Tests</th></tr></thead><tbody>
+            <tr><td>Rust Opus</td><td class="num">+79 / -28</td><td class="num">0</td><td class="num">0</td><td class="num">+605 / -92</td></tr>
+            <tr><td>Rust Astra</td><td class="num">+41 / -19</td><td class="num">0</td><td class="num">0</td><td class="num">+336 / -36</td></tr>
+            <tr><td>Rust Neon</td><td class="num">+78 / -26</td><td class="num">0</td><td class="num">0</td><td class="num">+2,235 / -92</td></tr>
+            <tr><td>Rattle Opus</td><td class="num">+109 / -29</td><td class="num">+110 / -30</td><td class="num">+246 / -54</td><td class="num">0</td></tr>
+            <tr><td>Rattle Astra</td><td class="num">+47 / -12</td><td class="num">+39 / -11</td><td class="num">+114 / -13</td><td class="num">+131 / -9</td></tr>
+            <tr><td>Rattle Neon</td><td class="num">+228 / -63</td><td class="num">+160 / -88</td><td class="num">+430 / -91</td><td class="num">0</td></tr>
+          </tbody></table></div>
+          <p>Single changes ranged from 1.24x to 3.94x, so read the totals as a trend from one run each, not as a law. The Stage 1 ratios compare a first build from scratch, not a change to an existing one.</p>
+        </div></details>
+
+        <details class="drawer" id="stage15-audits"><summary>Stage 1.5: blind audits of the final proofs (3)</summary><div class="dbody">
+          <p>After <code>D5</code>, a different model family audited each Rattle build blind. All three binaries were rebuilt bit-identically offline, with 0 user axioms, 0 FFI and 0 holes, and all five changes were judged faithfully modelled.</p>
+          <div class="tbl"><table><thead><tr><th scope="col">Build (auditor)</th><th scope="col">Verdict</th><th scope="col">Size and time</th><th scope="col">What held</th><th scope="col">What did not</th></tr></thead><tbody>
+            <tr><td>Rattle Astra<br><span class="mono">(Opus 5.6)</span></td><td><span class="badge shadow">Caveats</span></td><td>2,125 lines, 1,141s: smallest and fastest</td><td>Tight <code>W1</code> to <code>W5</code>; 2/2 negative controls rejected</td><td><code>D1</code> glob stayed algorithmic; <code>L4</code> transfers via <code>L3</code></td></tr>
+            <tr><td>Rattle Opus<br><span class="mono">(Astra 6.3)</span></td><td><span class="badge shadow">L3 + model invariants</span></td><td>4,995 lines, 1,211s</td><td>Declarative <code>D1</code> glob; tight <code>W1</code> to <code>W5</code></td><td>Strict <code>L4</code> independence marked fail and withheld: <code>I1</code> to <code>I4</code> transfer via <code>L3</code></td></tr>
+            <tr><td>Rattle Neon<br><span class="mono">(Opus 5.6)</span></td><td><span class="badge shadow">Caveats</span></td><td>7,340 lines, 2,094s: largest and slowest</td><td>Declarative <code>D1</code> glob; 2/2 mutation controls rejected; the only arm whose <code>L4</code> proofs (<code>I1</code>, <code>D5</code> <code>I2</code>, <code>D4</code> <code>I3</code>, <code>D4</code> <code>I4</code>) survived deleting all <code>L3</code> clauses and proofs</td><td>Inherited Stage 1 <code>W2</code>/<code>W4</code> wrapper gap remains</td></tr>
+          </tbody></table></div>
+          <p>The trade-off: the strongest independent proofs came from the largest and slowest build, which is also the one with the loosest wrapper contract.</p>
+        </div></details>
+
+        <details class="drawer" id="stage1-scorecard"><summary>Stage 1: 3x2 scorecard and reading burden</summary><div class="dbody">
+          <p>All six blind builds ran offline at <code>high</code> effort with a 3h wall-clock cap against the frozen 564-line spec v1.2 (5,321 words) and 1,172-row Unicode 15 lowercase table. Every binary passed <strong>206,493 / 206,493</strong> checks: 160 spec/caps/framing, 147,330 golden C# checks across 21,047 vectors (14,117 pinned Go divergences applied, 42 over-cap excluded from C# comparison), 4,001 fresh-seed held-out (including <code>Allow</code>), and 55,002 differential fuzz (5,001 baseline + 50,001 heavy). All 3 Rattle L1 checkpoints also passed 156,492 / 156,492 baseline cases. The Rattle binaries are static-PIE ELFs.</p>
           <div class="tbl"><table><thead><tr><th scope="col">Arm &amp; model</th><th scope="col">Build (L1 / Final)</th><th scope="col">vs Rust</th><th scope="col">Prod / Formal / Test lines</th><th scope="col">ELF size &amp; dyn</th><th scope="col">206,493 checks (runtime)</th><th scope="col">Independent blind audit</th></tr></thead><tbody>
             <tr><td>A1 <code>rust-opus</code><br><span class="mono">claude-opus-5-6</span></td><td class="num">16m 39s (999s)</td><td class="num">1.00x</td><td>978 prod (889 src + 89 build.rs) / 0 / 1,578 test</td><td class="num">1,152 KB, 0 dyn</td><td class="num">206,493 PASS (40.2s + 4.2s)</td><td><span class="badge run">Control</span> Baseline control</td></tr>
             <tr><td>A2 <code>rust-astra</code><br><span class="mono">gpt-6.3-astra</span></td><td class="num">6m 59s (419s)</td><td class="num">1.00x</td><td>524 prod (492 src + 32 build.rs) / 0 / 847 test</td><td class="num">608 KB, 3 dyn</td><td class="num">206,493 PASS (41.1s + 4.3s)</td><td><span class="badge run">Control</span> Baseline control</td></tr>
@@ -466,7 +942,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <p>Astra's engineering review-time estimate on the Opus arm: <strong>90-150 min</strong> for Rust vs <strong>120-210 min</strong> for an AnTT-fluent reviewer (<strong>240-480 min</strong> if unfamiliar with AnTT). Runtime timings above come from the <code>gate-bench</code> JSON suite totals recorded in the Stage 1 final report, listing 156,492 baseline checks (42.1-44.1s Rattle vs 38.4-41.1s Rust) and 50,001 heavy fuzz checks (4.1-4.2s Rattle vs 3.9-4.3s Rust) separately.</p>
         </div></details>
 
-        <details class="drawer" id="stage1-audits"><summary>Proof audits and spec-vs-intent</summary><div class="dbody">
+        <details class="drawer" id="stage1-audits"><summary>Stage 1: proof audits and spec-vs-intent</summary><div class="dbody">
           <h3>Prose-to-formal contract gaps caught by blind cross-family audits</h3>
           <ul>
             <li><strong>B3 <code>rattle-neon</code> (Opus 5.6 audit, L4 with caveats):</strong> Best declarative L3 specification and separate I1/I3/I4 invariants, with byte-identical offline rebuild and 0 user axioms/0 FFI. However, <code>FailedNoResponse</code> was defined as <code>ReadingState</code> (true on an empty trace) even though the prose comment above it described a strong W3 rule. Replacing <code>main</code> with trivial <code>2</code> (<code>exit 2</code> ignoring all stdin) still passed the full whole-program verdict (W2/W4 partial). In the later audit, the proof checker did reject a planted bug that removed the raw-path protected check.</li>
@@ -489,7 +965,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Unarchived test scripts on Neon:</strong> External Python test scripts used during <code>rattle-neon</code> development (778 test lines reported) were not archived in the build tree; the binary was scored on the independent 206,493-check evaluation harness.</li>
           <li><strong>C# floor exclusions:</strong> 42 over-cap cases were excluded from the legacy C# floor comparison; all comparable C# checks had 0 loosenings.</li>
           <li><strong>Runtime and toolchain trust base:</strong> Stack and heap exhaustion remain outside Rattle's verification verdict, and Rattle remains an unmaintained, unaudited research preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>).</li>
-          <li><strong>Published artefacts:</strong> The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen 564-line spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-unicode15-lower.tsv">1,172-row Unicode 15 lowercase table</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds, scorecards, and Stage 1 report</a> are published in <code>insalata-fresca/sinapsi-sshgw</code>.</li>
+          <li><strong>Published artefacts:</strong> The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen 564-line spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-unicode15-lower.tsv">1,172-row Unicode 15 lowercase table</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">Stage 1 builds and report</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas, evolved builds and report</a> are published in <code>insalata-fresca/sinapsi-sshgw</code>.</li>
         </ul></div></details>
 
         <details class="drawer" id="stage0-receipts"><summary>Stage 0 receipts (21 Dec 2026)</summary><div class="dbody">
@@ -511,10 +987,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Two Rattle checkpoints:</strong> L1, then L3/L4, to separate immature-ecosystem cost from proof cost. A fresh Rust implementation from the same spec, model and budget runs as the control, pre-registered so a slow proof is not compared against a remembered estimate.</li>
           <li><strong>Five costs per arm,</strong> tracked in the <a href="factory.html">Dev Factory</a>: bootstrap (toolchain builds anything), implementation (code passes the corpus), proof (contracts and proof effort, Rattle L3/L4 only), review (cross-family reading of spec and code), repair (fixes after review and replay). Review also records human lines read and review minutes, for the spec and for the code separately.</li>
           <li><strong>Three defect classes:</strong> Specification defect (spec misses intent), Implementation defect (code misses spec, the class formal proofs target under the stated trusted base and zero-FFI scope) or Environmental defect (remote host differs from model).</li>
-          <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. Because Stage 1 reached whole-program verification within budget, two conditional follow-ups are the decisive next step: mutation testing (defects caught only by formal proofs) and policy evolution (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects are injected into both arms while the spec stays frozen, which separates real misses from edits that merely invalidate a proof.</li>
-          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Next conditional gates: mutation testing, 5 hidden rule changes, and offline shadow replay (Stage 2, nothing enforced).</li>
+          <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. Because Stage 1 reached whole-program verification within budget, two conditional follow-ups ran as Stage 1.5: <a href="#stage15-mutation">mutation testing</a> (defects caught only by formal proofs) and <a href="#stage15-evolution">policy evolution</a> (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects were injected into both arms while the spec stayed frozen, which separates real misses from edits that merely invalidate a proof.</li>
+          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Stage 1.5 (done): 72 mutation cells and 30 evolution cells, with blind cross-family audits of the mutation results and the three final proofs. Next conditional gate, not started: offline shadow replay (Stage 2, nothing enforced).</li>
           <li><strong>Three scorecards:</strong> compatibility (match Go on every vector, never looser than the C# floor); security with a blind spec audit (false allows, missed secret denials, overblocking, Spec vs. Intent gaps); productivity (the five costs).</li>
-          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026.</li>
+          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026, followed by both Stage 1.5 follow-ups.</li>
         </ul></div></details>
 
         <details class="drawer" id="filter-scope"><summary>Why only the filter</summary><div class="dbody">
