@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Does Cross-Provider Review Catch More Bugs? | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab study: 80 blind code reviews of 20 real changes across Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon after two synthetic pilots saturated. Swapping one reviewer to another provider showed no practical gain across all four blind adjudication regimes; which model reviews mattered more than whose code it was.">
+<meta name="description" content="Lab study: two synthetic pilots gave nothing to compare, then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own provider. The sample is small: a modest gain still fits.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/cross-provider-review-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Does Cross-Provider Review Catch More Bugs? | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab study: 80 blind code reviews of 20 real changes across Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon after two synthetic pilots saturated. Swapping one reviewer to another provider showed no practical gain across all four blind adjudication regimes; which model reviews mattered more than whose code it was.">
+<meta property="og:description" content="Lab study: two synthetic pilots gave nothing to compare, then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own provider. The sample is small: a modest gain still fits.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/cross-provider-review-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -194,11 +194,11 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="deephero man2">
       <div class="eyebrow">Three pilots, 80 blind reviews &middot; 22 Dec 2026</div>
       <h1>Does Cross-Provider Review Catch More Bugs?</h1>
-      <p class="sub">After two synthetic pilots hit ceiling, three AI families reviewed 20 real changes blind. Swapping one reviewer to another provider showed no practical gain across four adjudication regimes. Which model reviews mattered more than whose code it was.</p>
+      <p class="sub">Two synthetic pilots gave nothing to compare. Then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own. The sample is small: a modest gain still fits.</p>
       <ul class="road" aria-label="Experiment status">
-        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v1.2 planted:</b> 54/54 caught, ceiling</span></li>
-        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v2 synthetic:</b> 48/48 clean, 0 bugs</span></li>
-        <li class="rd-pass"><span class="badge run">Passed</span><span><b>v3.1 pilot:</b> 5/9 known, 15 new</span></li>
+        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>Planted bugs:</b> all 54 found, too easy</span></li>
+        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v2.1, models' own code:</b> nothing to review</span></li>
+        <li class="rd-pass"><span class="badge run">Passed</span><span><b>v3.1 real-change trial:</b> passed</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>v3.2 main:</b> 80 reviews, no gain</span></li>
       </ul>
     </section>
@@ -207,7 +207,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <div class="stage wide" data-tabscope>
         <div class="tabs" role="tablist" aria-label="View" hidden>
           <button type="button" role="tab" id="t-v32" aria-controls="p-v32">v3.2 main set (80)</button>
-          <button type="button" role="tab" id="t-dual" aria-controls="p-dual">Dual adjudication</button>
+          <button type="button" role="tab" id="t-dual" aria-controls="p-dual">Second reader check</button>
           <button type="button" role="tab" id="t-pilots" aria-controls="p-pilots">Why synthetics failed</button>
           <button type="button" role="tab" id="t-design" aria-controls="p-design">Design &amp; calibration</button>
         </div>
@@ -215,10 +215,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div role="tabpanel" id="p-v32" aria-labelledby="t-v32" data-default>
           <h3 class="tabh">v3.2 main set: 80 blind reviews of 20 real changes</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="v3.2 main set results, wide layout. Left panel shows the primary outcome on 80 blind reading-only reviews of 20 real changes (10 Claude, 10 Codex; 14 with 27 known defects and 6 clean controls), equal author weight, Claude blind verdicts: known defects found 26.8% same provider vs 23.8% other provider (-3.0 points, needed +10); new real defects per review 1.18 same vs 1.10 other (-0.08, needed +0.10); noise per review 0.25 same vs 0.40 other (+0.15, cap +0.50). Exploratory two-review pairing found 1.63 new real defects per change for a cross-provider pair vs 1.25 for two same-provider reviews, while known defects tied at 31% vs 30%. Right panel shows per-review scores by author and reviewer: Claude changes by Opus (20 reviews) 29% known, 0.85 new, 0.00 noise; Claude by Astra (10) 33% known, 1.40 new, 0.70 noise; Claude by Neon (10) 29% known, 1.00 new, 0.20 noise; Codex by Astra (20) 25% known, 1.50 new, 0.50 noise; Codex by Opus (10) 14% known, 0.80 new, 0.10 noise; Codex by Neon (10) 21% known, 0.70 new, 0.00 noise. Across all 80 reviews, 18 of 27 known defects were missed by all four reviews.">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="v3.2 main set results, wide layout. Left panel shows the primary single-review comparison on 80 blind reading-only reviews of 20 real changes (10 Claude, 10 Codex; 14 with 27 known defects and 6 changes with no recorded defect), equal author weight, Claude blind verdicts: known defects found 26.8% same provider vs 23.8% other provider (-3.0 points, needed +10); new real defects per review 1.18 same vs 1.10 other (-0.08, needed +0.10); noise per review 0.25 same vs 0.40 other (+0.15, cap +0.50). Exploratory two-review pairing found 1.63 new real defects per change for a cross-provider pair vs 1.25 for two same-provider reviews, while known defects were similar at 31% vs 30%. Right panel shows per-review scores by author and reviewer: Claude changes by Opus (20 reviews) 29% known, 0.85 new, 0.00 noise; Claude by Astra (10) 33% known, 1.40 new, 0.70 noise; Claude by Neon (10) 29% known, 1.00 new, 0.20 noise; Codex by Astra (20) 25% known, 1.50 new, 0.50 noise; Codex by Opus (10) 14% known, 0.80 new, 0.10 noise; Codex by Neon (10) 21% known, 0.70 new, 0.00 noise. Across all 80 reviews, 18 of 27 known defects were missed by all four reviews.">
             <text class="lb" x="4" y="18">V3.2 MAIN SET · 80 BLIND REVIEWS · 20 REAL CHANGES</text>
             <rect class="box" x="4" y="30" width="468" height="418" rx="10"/>
-            <text class="lb" x="20" y="56">A · SAME VS OTHER PROVIDER (PRIMARY)</text>
+            <text class="lb" x="20" y="56">A · SAME VS OTHER PROVIDER (SINGLE REVIEW)</text>
             <text class="big" x="20" y="90">No practical gain</text>
             <text class="su" x="20" y="110">Equal weight per author; Claude blind verdicts</text>
             <line class="ax" x1="20" y1="126" x2="456" y2="126"/>
@@ -241,10 +241,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <rect class="cor" x="18" y="374" width="440" height="62" rx="8"/>
             <text class="ti2 c" x="32" y="396">Exploratory: two reviews paired per change</text>
             <text class="su" x="32" y="414">Cross pair: 1.63 new/change vs 1.25 same pair</text>
-            <text class="tk" x="32" y="429">Known tied (31% vs 30%) · no pre-set limit</text>
+            <text class="tk" x="32" y="429">Known similar (31% vs 30%) · no pre-set limit</text>
 
             <rect class="box" x="488" y="30" width="508" height="418" rx="10"/>
-            <text class="lb" x="504" y="56">B · WHICH MODEL REVIEWS VS AUTHOR</text>
+            <text class="lb" x="504" y="56">B · BY AUTHOR AND REVIEWER (UNPLANNED TEST)</text>
             <text class="su" x="504" y="75">Per review: known %, new real, and noise</text>
             <text class="tk" x="504" y="102">Author &rarr; Reviewer</text>
             <text class="tk" x="664" y="102">Known %</text>
@@ -264,16 +264,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="rl" x="504" y="324">by Neon (10)</text><rect class="bar-neon" x="664" y="313" width="38" height="12" rx="3"/><text class="rv" x="708" y="324">21%</text><rect class="bar-neon" x="770" y="313" width="39" height="12" rx="3"/><text class="rv" x="815" y="324">0.70</text><text class="rv" x="976" y="324" text-anchor="end">0.00</text>
 
             <rect class="shd" x="504" y="348" width="476" height="88" rx="8"/>
-            <text class="ti2 a" x="518" y="372">Model beat authorship on both codebases</text>
-            <text class="su" x="518" y="392">Astra reported most defects and most noise on both.</text>
-            <text class="su" x="518" y="408">Opus reported fewer defects with near-zero noise.</text>
+            <text class="ti2 a" x="518" y="372">Astra reported more on both (untested)</text>
+            <text class="su" x="518" y="392">More new defects and noise on both author groups.</text>
+            <text class="su" x="518" y="408">Opus reported less; noise gap shrinks under Astra's verdicts.</text>
             <text class="tk" x="518" y="425">18/27 known defects missed by all 4 reviews</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 880" role="img" aria-label="v3.2 main set results, tall layout. Top panel shows the primary outcome on 80 blind reading-only reviews of 20 real changes, Claude blind verdicts: known defects 26.8% same vs 23.8% other (-3.0 points, need +10); new real defects per review 1.18 same vs 1.10 other (-0.08, need +0.10); noise per review 0.25 same vs 0.40 other (+0.15, cap +0.50). Exploratory two-review pairing found 1.63 new real defects per change for a cross pair vs 1.25 same pair. Bottom panel shows per-review scores by author and reviewer: Claude by Opus 29% known, 0.85 new, 0.00 noise; Claude by Astra 33%, 1.40, 0.70; Claude by Neon 29%, 1.00, 0.20; Codex by Astra 25%, 1.50, 0.50; Codex by Opus 14%, 0.80, 0.10; Codex by Neon 21%, 0.70, 0.00.">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 886" role="img" aria-label="v3.2 main set results, tall layout. Top panel shows the primary single-review comparison on 80 blind reading-only reviews of 20 real changes, Claude blind verdicts: known defects 26.8% same vs 23.8% other (-3.0 points, need +10); new real defects per review 1.18 same vs 1.10 other (-0.08, need +0.10); noise per review 0.25 same vs 0.40 other (+0.15, cap +0.50). Exploratory two-review pairing found 1.63 new real defects per change for a cross pair vs 1.25 same pair (no pre-set limit; known defects similar at 31% vs 30%). Bottom panel shows per-review scores by author and reviewer: Claude by Opus 29% known, 0.85 new, 0.00 noise; Claude by Astra 33%, 1.40, 0.70; Claude by Neon 29%, 1.00, 0.20; Codex by Astra 25%, 1.50, 0.50; Codex by Opus 14%, 0.80, 0.10; Codex by Neon 21%, 0.70, 0.00.">
             <text class="lb" x="4" y="16">V3.2 MAIN SET · 80 BLIND REVIEWS</text>
-            <rect class="box" x="4" y="28" width="392" height="418" rx="10"/>
-            <text class="lb" x="18" y="54">A · SAME VS OTHER PROVIDER</text>
+            <rect class="box" x="4" y="28" width="392" height="422" rx="10"/>
+            <text class="lb" x="18" y="54">A · SAME VS OTHER (SINGLE REVIEW)</text>
             <text class="big" x="18" y="88">No practical gain</text>
             <text class="su" x="18" y="108">20 real changes; Claude blind verdicts</text>
             <line class="ax" x1="18" y1="122" x2="382" y2="122"/>
@@ -293,35 +293,35 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="rl" x="18" y="330">Same</text><rect class="bar-noise" x="74" y="318" width="44" height="14" rx="3"/><text class="rv" x="126" y="330">0.25</text>
             <text class="rl" x="18" y="352">Other</text><rect class="bar-noise" x="74" y="340" width="70" height="14" rx="3"/><text class="rv" x="152" y="352">0.40</text>
 
-            <rect class="cor" x="16" y="370" width="368" height="64" rx="8"/>
+            <rect class="cor" x="16" y="370" width="368" height="68" rx="8"/>
             <text class="ti2 c" x="28" y="392">Two reviews paired (exploratory)</text>
             <text class="su" x="28" y="410">Cross pair: 1.63 new vs 1.25 same pair</text>
-            <text class="tk" x="28" y="425">Known tied: 31% vs 30%</text>
+            <text class="tk" x="28" y="427">Known similar (31% vs 30%) · no pre-set limit</text>
 
-            <rect class="box" x="4" y="458" width="392" height="418" rx="10"/>
-            <text class="lb" x="18" y="484">B · MODEL REVIEWS VS AUTHOR</text>
-            <text class="tk" x="18" y="510">Author &rarr; Reviewer</text>
-            <text class="tk" x="152" y="510">Known</text>
-            <text class="tk" x="210" y="510">New / rev</text>
-            <text class="tk" x="380" y="510" text-anchor="end">Noise</text>
-            <line class="ax" x1="18" y1="520" x2="382" y2="520"/>
+            <rect class="box" x="4" y="462" width="392" height="418" rx="10"/>
+            <text class="lb" x="18" y="488">B · BY AUTHOR AND REVIEWER</text>
+            <text class="tk" x="18" y="514">Author &rarr; Reviewer</text>
+            <text class="tk" x="152" y="514">Known</text>
+            <text class="tk" x="210" y="514">New / rev</text>
+            <text class="tk" x="380" y="514" text-anchor="end">Noise</text>
+            <line class="ax" x1="18" y1="524" x2="382" y2="524"/>
 
-            <text class="lb" x="18" y="540">CLAUDE CODE (10 CHANGES)</text>
-            <text class="rl" x="18" y="564">by Opus (20)</text><text class="rv" x="152" y="564">29%</text><rect class="bar-same" x="210" y="553" width="42" height="12" rx="3"/><text class="rv" x="258" y="564">0.85</text><text class="rv" x="380" y="564" text-anchor="end">0.00</text>
-            <text class="rl" x="18" y="590">by Astra (10)</text><text class="rv" x="152" y="590">33%</text><rect class="bar-cross" x="210" y="579" width="70" height="12" rx="3"/><text class="rv" x="286" y="590">1.40</text><text class="rv" x="380" y="590" text-anchor="end">0.70</text>
-            <text class="rl" x="18" y="616">by Neon (10)</text><text class="rv" x="152" y="616">29%</text><rect class="bar-neon" x="210" y="605" width="50" height="12" rx="3"/><text class="rv" x="266" y="616">1.00</text><text class="rv" x="380" y="616" text-anchor="end">0.20</text>
+            <text class="lb" x="18" y="544">CLAUDE CODE (10 CHANGES)</text>
+            <text class="rl" x="18" y="568">by Opus (20)</text><text class="rv" x="152" y="568">29%</text><rect class="bar-same" x="210" y="557" width="42" height="12" rx="3"/><text class="rv" x="258" y="568">0.85</text><text class="rv" x="380" y="568" text-anchor="end">0.00</text>
+            <text class="rl" x="18" y="594">by Astra (10)</text><text class="rv" x="152" y="594">33%</text><rect class="bar-cross" x="210" y="583" width="70" height="12" rx="3"/><text class="rv" x="286" y="594">1.40</text><text class="rv" x="380" y="594" text-anchor="end">0.70</text>
+            <text class="rl" x="18" y="620">by Neon (10)</text><text class="rv" x="152" y="620">29%</text><rect class="bar-neon" x="210" y="609" width="50" height="12" rx="3"/><text class="rv" x="266" y="620">1.00</text><text class="rv" x="380" y="620" text-anchor="end">0.20</text>
 
-            <line class="ax" x1="18" y1="636" x2="382" y2="636"/>
-            <text class="lb" x="18" y="656">CODEX CODE (10 CHANGES)</text>
-            <text class="rl" x="18" y="680">by Astra (20)</text><text class="rv" x="152" y="680">25%</text><rect class="bar-same" x="210" y="669" width="75" height="12" rx="3"/><text class="rv" x="291" y="680">1.50</text><text class="rv" x="380" y="680" text-anchor="end">0.50</text>
-            <text class="rl" x="18" y="706">by Opus (10)</text><text class="rv" x="152" y="706">14%</text><rect class="bar-cross" x="210" y="695" width="40" height="12" rx="3"/><text class="rv" x="256" y="706">0.80</text><text class="rv" x="380" y="706" text-anchor="end">0.10</text>
-            <text class="rl" x="18" y="732">by Neon (10)</text><text class="rv" x="152" y="732">21%</text><rect class="bar-neon" x="210" y="721" width="35" height="12" rx="3"/><text class="rv" x="251" y="732">0.70</text><text class="rv" x="380" y="732" text-anchor="end">0.00</text>
+            <line class="ax" x1="18" y1="640" x2="382" y2="640"/>
+            <text class="lb" x="18" y="660">CODEX CODE (10 CHANGES)</text>
+            <text class="rl" x="18" y="684">by Astra (20)</text><text class="rv" x="152" y="684">25%</text><rect class="bar-same" x="210" y="673" width="75" height="12" rx="3"/><text class="rv" x="291" y="684">1.50</text><text class="rv" x="380" y="684" text-anchor="end">0.50</text>
+            <text class="rl" x="18" y="710">by Opus (10)</text><text class="rv" x="152" y="710">14%</text><rect class="bar-cross" x="210" y="699" width="40" height="12" rx="3"/><text class="rv" x="256" y="710">0.80</text><text class="rv" x="380" y="710" text-anchor="end">0.10</text>
+            <text class="rl" x="18" y="736">by Neon (10)</text><text class="rv" x="152" y="736">21%</text><rect class="bar-neon" x="210" y="725" width="35" height="12" rx="3"/><text class="rv" x="251" y="736">0.70</text><text class="rv" x="380" y="736" text-anchor="end">0.00</text>
 
-            <rect class="shd" x="16" y="756" width="368" height="106" rx="8"/>
-            <text class="ti2 a" x="28" y="780">Model beat authorship on both</text>
-            <text class="su" x="28" y="800">Astra reported most defects and noise.</text>
-            <text class="su" x="28" y="818">Opus reported fewer with near-zero noise.</text>
-            <text class="tk" x="28" y="844">18/27 known defects missed by all 4</text>
+            <rect class="shd" x="16" y="760" width="368" height="106" rx="8"/>
+            <text class="ti2 a" x="28" y="784">Astra reported more on both (untested)</text>
+            <text class="su" x="28" y="804">More defects and noise on both author groups.</text>
+            <text class="su" x="28" y="822">Noise gap shrinks under Astra's verdicts.</text>
+            <text class="tk" x="28" y="848">18/27 known defects missed by all 4</text>
           </svg></div>
 
           <div class="legend">
@@ -330,123 +330,124 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <span><i style="--c:var(--t-t);--b:var(--t-t)"></i>Gemini (3rd family)</span>
             <span><i style="--c:var(--a-t);--b:var(--a-t)"></i>Noise</span>
           </div>
-          <p class="cap">Equal weight per author; noise = judge-false plus unshown findings. Receipts: <a href="#v32-scorecard">four-regime scorecard</a>, <a href="#v32-matrix">author matrix</a>.</p>
+          <p class="cap">Four reviews per change: two same-provider, one other, one Gemini. <a href="#v32-scorecard">Scorecard</a>, <a href="#v32-matrix">matrix</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-dual" aria-labelledby="t-dual">
-          <h3 class="tabh">Dual blind adjudication: Claude vs Astra</h3>
+          <h3 class="tabh">Second blind reader check (post-result, not pre-registered)</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 416" role="img" aria-label="Dual blind adjudication results, wide layout. Left panel shows the blind re-check of all 102 judge-accepted new findings by both Claude Opus 5.6 and GPT-6.3 Astra: 82 of 102 agree (80.4%), with 80 both real and 2 both not shown. Cross-model skepticism was symmetric: Claude rejected 13 Astra, 2 Neon and 1 Opus findings (16 total); Astra rejected 5 Opus, 3 Astra and 0 Neon findings (8 total). Right panel shows the primary outcome under all four adjudication regimes: Claude blind (86 real, 16 not shown) -3.0 pts known, 1.18 vs 1.10 (-0.08) new, 1.25 vs 1.63 pair, no practical gain; Astra blind (94 real, 8 not shown) -3.0 pts known, 1.25 vs 1.25 (0.00) new, 1.35 vs 1.88 pair, no practical gain; Strict consensus (80 real, 22 not shown) -3.0 pts known, 1.08 vs 1.00 (-0.08) new, 1.10 vs 1.45 pair, no practical gain; Union (100 real, 2 not shown) -3.0 pts known, 1.35 vs 1.35 (0.00) new, 1.50 vs 2.05 pair, no practical gain.">
-            <text class="lb" x="4" y="18">DUAL BLIND ADJUDICATION · 102 NEW FINDINGS</text>
-            <rect class="box" x="4" y="30" width="430" height="380" rx="10"/>
-            <text class="lb" x="20" y="56">A · BLIND AGREEMENT &amp; SKEPTICISM</text>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 426" role="img" aria-label="Second blind reader check, wide layout. Added after the primary result was known and not pre-registered. Left panel shows the blind re-check of all 102 judge-accepted new findings by GPT-6.3 Astra alongside Claude Opus 5.6: 82 of 102 agree (80.4%), with 80 both real and 2 both not shown. Each rejected mostly the other family's findings: Claude rejected 13 of 57 Astra, 2 of 19 Neon and 1 of 26 Opus findings (16 total); Astra rejected 5 of 26 Opus, 3 of 57 Astra and 0 of 19 Neon findings (8 total). Right panel shows the primary outcome under all four ways of counting the verdicts: Claude blind (86 real, 16 not shown) -3.0 pts known, 1.18 vs 1.10 (-0.08) new, 1.25 vs 1.63 two reviews, no practical gain; Astra blind (94 real, 8 not shown) -3.0 pts known, 1.25 vs 1.25 (0.00) new, 1.35 vs 1.88 two reviews, no practical gain; Strict consensus (80 real, 22 not shown) -3.0 pts known, 1.08 vs 1.00 (-0.08) new, 1.10 vs 1.45 two reviews, no practical gain; Union (100 real, 2 not shown) -3.0 pts known, 1.35 vs 1.35 (0.00) new, 1.50 vs 2.05 two reviews, no practical gain.">
+            <text class="lb" x="4" y="18">ADDED AFTER THE RESULT WAS KNOWN · NOT PRE-REGISTERED</text>
+            <rect class="box" x="4" y="30" width="430" height="390" rx="10"/>
+            <text class="lb" x="20" y="56">A · BLIND AGREEMENT ON 102 NEW FINDINGS</text>
             <text class="big" x="20" y="90">82 / 102 agree</text>
             <text class="su" x="20" y="110">80.4% exact match: 80 both real, 2 not shown</text>
             <line class="ax" x1="20" y1="128" x2="418" y2="128"/>
 
-            <text class="ti2" x="20" y="152">Who each blind reader rejected</text>
+            <text class="ti2" x="20" y="152">Rejections by reviewer family (57 / 26 / 19)</text>
             <text class="su" x="20" y="170">Neither saw reviewer names, keys, or other verdicts</text>
 
-            <text class="rl" x="20" y="202">Claude rejected (16)</text>
-            <rect class="bar-cross" x="20" y="212" width="260" height="16" rx="3"/><text class="rv" x="288" y="225">13 Astra</text>
-            <rect class="bar-neon" x="20" y="234" width="40" height="16" rx="3"/><text class="rv" x="68" y="247">2 Neon</text>
-            <rect class="bar-same" x="150" y="234" width="20" height="16" rx="3"/><text class="rv" x="178" y="247">1 Opus</text>
+            <text class="rl" x="20" y="202">Claude rejected (16 / 102)</text>
+            <rect class="bar-cross" x="20" y="212" width="234" height="16" rx="3"/><text class="rv" x="262" y="225">13/57 Astra</text>
+            <rect class="bar-neon" x="20" y="234" width="36" height="16" rx="3"/><text class="rv" x="64" y="247">2/19 Neon</text>
+            <rect class="bar-same" x="170" y="234" width="18" height="16" rx="3"/><text class="rv" x="196" y="247">1/26 Opus</text>
 
-            <text class="rl" x="20" y="282">Astra rejected (8)</text>
-            <rect class="bar-same" x="20" y="292" width="100" height="16" rx="3"/><text class="rv" x="128" y="305">5 Opus</text>
-            <rect class="bar-cross" x="20" y="314" width="60" height="16" rx="3"/><text class="rv" x="88" y="327">3 Astra</text>
-            <text class="tk" x="150" y="327">0 Neon</text>
+            <text class="rl" x="20" y="282">Astra rejected (8 / 102)</text>
+            <rect class="bar-same" x="20" y="292" width="90" height="16" rx="3"/><text class="rv" x="118" y="305">5/26 Opus</text>
+            <rect class="bar-cross" x="20" y="314" width="54" height="16" rx="3"/><text class="rv" x="82" y="327">3/57 Astra</text>
+            <text class="tk" x="170" y="327">0/19 Neon</text>
 
-            <rect class="shd" x="18" y="346" width="400" height="52" rx="8"/>
-            <text class="ti2 a" x="30" y="368">Symmetric cross-model skepticism</text>
-            <text class="su" x="30" y="386">Each family doubted the other family's findings most.</text>
+            <rect class="shd" x="18" y="352" width="400" height="54" rx="8"/>
+            <text class="ti2 a" x="30" y="374">Each rejected mostly the other family's findings</text>
+            <text class="su" x="30" y="392">Totals differ (16 vs 8); both read blinded packets.</text>
 
-            <rect class="box" x="450" y="30" width="546" height="380" rx="10"/>
-            <text class="lb" x="466" y="56">B · VERDICT ACROSS ALL FOUR REGIMES</text>
-            <text class="tk" x="466" y="88">Regime (real / ns)</text>
-            <text class="tk" x="626" y="88">New / rev (S vs O)</text>
-            <text class="tk" x="774" y="88">2-rev pair</text>
-            <text class="tk" x="894" y="88">Verdict</text>
+            <rect class="box" x="450" y="30" width="546" height="390" rx="10"/>
+            <text class="lb" x="466" y="56">B · FOUR WAYS OF COUNTING THE VERDICTS</text>
+            <text class="tk" x="466" y="88">Count (real / not shown)</text>
+            <text class="tk" x="634" y="88">New / rev (S vs O)</text>
+            <text class="tk" x="774" y="88">Two reviews, new</text>
+            <text class="tk" x="896" y="88">Verdict</text>
             <line class="ax" x1="466" y1="98" x2="980" y2="98"/>
 
-            <text class="ti2" x="466" y="130">Claude blind</text><text class="tk" x="466" y="147">86 real, 16 ns</text>
-            <text class="rv" x="626" y="130">1.18 vs 1.10</text><text class="tk" x="626" y="147">diff -0.08</text>
+            <text class="ti2" x="466" y="130">Claude blind</text><text class="tk" x="466" y="147">86 real, 16 not shown</text>
+            <text class="rv" x="634" y="130">1.18 vs 1.10</text><text class="tk" x="634" y="147">diff -0.08</text>
             <text class="rv" x="774" y="130">1.25 vs 1.63</text><text class="tk" x="774" y="147">+0.38 cross</text>
-            <rect class="shd" x="894" y="116" width="84" height="24" rx="5"/><text class="tg shd" x="936" y="132" text-anchor="middle">NO GAIN</text>
+            <rect class="shd" x="896" y="116" width="84" height="24" rx="5"/><text class="tg shd" x="938" y="132" text-anchor="middle">NO GAIN</text>
 
             <line class="ax" x1="466" y1="164" x2="980" y2="164"/>
-            <text class="ti2" x="466" y="194">Astra blind</text><text class="tk" x="466" y="211">94 real, 8 ns</text>
-            <text class="rv" x="626" y="194">1.25 vs 1.25</text><text class="tk" x="626" y="211">diff 0.00</text>
+            <text class="ti2" x="466" y="194">Astra blind</text><text class="tk" x="466" y="211">94 real, 8 not shown</text>
+            <text class="rv" x="634" y="194">1.25 vs 1.25</text><text class="tk" x="634" y="211">diff 0.00</text>
             <text class="rv" x="774" y="194">1.35 vs 1.88</text><text class="tk" x="774" y="211">+0.53 cross</text>
-            <rect class="shd" x="894" y="180" width="84" height="24" rx="5"/><text class="tg shd" x="936" y="196" text-anchor="middle">NO GAIN</text>
+            <rect class="shd" x="896" y="180" width="84" height="24" rx="5"/><text class="tg shd" x="938" y="196" text-anchor="middle">NO GAIN</text>
 
             <line class="ax" x1="466" y1="228" x2="980" y2="228"/>
-            <text class="ti2" x="466" y="258">Strict consensus</text><text class="tk" x="466" y="275">80 real, 22 ns</text>
-            <text class="rv" x="626" y="258">1.08 vs 1.00</text><text class="tk" x="626" y="275">diff -0.08</text>
+            <text class="ti2" x="466" y="258">Strict consensus</text><text class="tk" x="466" y="275">80 real, 22 not shown</text>
+            <text class="rv" x="634" y="258">1.08 vs 1.00</text><text class="tk" x="634" y="275">diff -0.08</text>
             <text class="rv" x="774" y="258">1.10 vs 1.45</text><text class="tk" x="774" y="275">+0.35 cross</text>
-            <rect class="shd" x="894" y="244" width="84" height="24" rx="5"/><text class="tg shd" x="936" y="260" text-anchor="middle">NO GAIN</text>
+            <rect class="shd" x="896" y="244" width="84" height="24" rx="5"/><text class="tg shd" x="938" y="260" text-anchor="middle">NO GAIN</text>
 
             <line class="ax" x1="466" y1="292" x2="980" y2="292"/>
-            <text class="ti2" x="466" y="322">Union (either)</text><text class="tk" x="466" y="339">100 real, 2 ns</text>
-            <text class="rv" x="626" y="322">1.35 vs 1.35</text><text class="tk" x="626" y="339">diff 0.00</text>
+            <text class="ti2" x="466" y="322">Union (either)</text><text class="tk" x="466" y="339">100 real, 2 not shown</text>
+            <text class="rv" x="634" y="322">1.35 vs 1.35</text><text class="tk" x="634" y="339">diff 0.00</text>
             <text class="rv" x="774" y="322">1.50 vs 2.05</text><text class="tk" x="774" y="339">+0.55 cross</text>
-            <rect class="shd" x="894" y="308" width="84" height="24" rx="5"/><text class="tg shd" x="936" y="324" text-anchor="middle">NO GAIN</text>
+            <rect class="shd" x="896" y="308" width="84" height="24" rx="5"/><text class="tg shd" x="938" y="324" text-anchor="middle">NO GAIN</text>
 
-            <text class="tk" x="466" y="376">Known defects stay -3.0 pts across all four regimes</text>
-            <text class="tk" x="466" y="394">Only counting 102/102 as real reaches +0.10 new</text>
+            <text class="tk" x="466" y="382">Known defects stay -3.0 pts in all four</text>
+            <text class="tk" x="466" y="400">Only counting 102/102 as real reaches +0.10 new</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 792" role="img" aria-label="Dual blind adjudication results, tall layout. Top panel shows 82 of 102 agreement (80.4%) between Claude Opus 5.6 and GPT-6.3 Astra on blinded new findings, with symmetric skepticism: Claude rejected 13 Astra, 2 Neon, 1 Opus; Astra rejected 5 Opus, 3 Astra, 0 Neon. Bottom panel shows that all four regimes (Claude 86/16, Astra 94/8, Consensus 80/22, Union 100/2) yield No Practical Gain Seen, while the exploratory two-review cross pair remains higher in every regime.">
-            <text class="lb" x="4" y="16">DUAL BLIND ADJUDICATION · 102 FINDINGS</text>
-            <rect class="box" x="4" y="28" width="392" height="354" rx="10"/>
-            <text class="lb" x="18" y="54">A · AGREEMENT &amp; SKEPTICISM</text>
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 816" role="img" aria-label="Second blind reader check, tall layout. Added after the primary result was known and not pre-registered. Top panel shows 82 of 102 agreement (80.4%) between Claude Opus 5.6 and GPT-6.3 Astra on blinded new findings: Claude rejected 13 of 57 Astra, 2 of 19 Neon, 1 of 26 Opus; Astra rejected 5 of 26 Opus, 3 of 57 Astra, 0 of 19 Neon. Bottom panel shows that all four ways of counting the verdicts (Claude 86 real and 16 not shown, Astra 94 real and 8 not shown, Consensus 80 real and 22 not shown, Union 100 real and 2 not shown) yield No Practical Gain Seen.">
+            <text class="lb" x="4" y="16">POST-RESULT CHECK · NOT PRE-REGISTERED</text>
+            <rect class="box" x="4" y="28" width="392" height="360" rx="10"/>
+            <text class="lb" x="18" y="54">A · AGREEMENT ON 102 NEW FINDINGS</text>
             <text class="big" x="18" y="88">82 / 102 agree</text>
             <text class="su" x="18" y="108">80.4% exact match: 80 real, 2 not shown</text>
             <line class="ax" x1="18" y1="124" x2="382" y2="124"/>
-            <text class="rl" x="18" y="150">Claude rejected (16)</text>
-            <rect class="bar-cross" x="18" y="160" width="234" height="15" rx="3"/><text class="rv" x="260" y="172">13 Astra</text>
-            <rect class="bar-neon" x="18" y="182" width="36" height="15" rx="3"/><text class="rv" x="62" y="194">2 Neon</text>
-            <rect class="bar-same" x="134" y="182" width="18" height="15" rx="3"/><text class="rv" x="160" y="194">1 Opus</text>
-            <text class="rl" x="18" y="226">Astra rejected (8)</text>
-            <rect class="bar-same" x="18" y="236" width="90" height="15" rx="3"/><text class="rv" x="116" y="248">5 Opus</text>
-            <rect class="bar-cross" x="18" y="258" width="54" height="15" rx="3"/><text class="rv" x="80" y="270">3 Astra</text>
-            <text class="tk" x="144" y="270">0 Neon</text>
-            <rect class="shd" x="16" y="294" width="368" height="74" rx="8"/>
-            <text class="ti2 a" x="28" y="318">Symmetric cross-model skepticism</text>
-            <text class="su" x="28" y="338">Each reader doubted the other family most,</text>
-            <text class="su" x="28" y="354">without seeing names or verdicts.</text>
+            <text class="rl" x="18" y="150">Claude rejected (16 / 102)</text>
+            <rect class="bar-cross" x="18" y="160" width="220" height="15" rx="3"/><text class="rv" x="246" y="172">13/57 Astra</text>
+            <rect class="bar-neon" x="18" y="182" width="34" height="15" rx="3"/><text class="rv" x="60" y="194">2/19 Neon</text>
+            <rect class="bar-same" x="164" y="182" width="17" height="15" rx="3"/><text class="rv" x="189" y="194">1/26 Opus</text>
+            <text class="rl" x="18" y="226">Astra rejected (8 / 102)</text>
+            <rect class="bar-same" x="18" y="236" width="85" height="15" rx="3"/><text class="rv" x="111" y="248">5/26 Opus</text>
+            <rect class="bar-cross" x="18" y="258" width="51" height="15" rx="3"/><text class="rv" x="77" y="270">3/57 Astra</text>
+            <text class="tk" x="164" y="270">0/19 Neon</text>
+            <rect class="shd" x="16" y="294" width="368" height="78" rx="8"/>
+            <text class="ti2 a" x="28" y="318">Each rejected mostly the other family</text>
+            <text class="su" x="28" y="338">Total rejections differ (16 vs 8);</text>
+            <text class="su" x="28" y="356">neither saw reviewer names or verdicts.</text>
 
-            <rect class="box" x="4" y="394" width="392" height="392" rx="10"/>
-            <text class="lb" x="18" y="420">B · ALL FOUR REGIMES: NO GAIN</text>
-            <text class="tk" x="18" y="446">Regime</text><text class="tk" x="148" y="446">New (S vs O)</text><text class="tk" x="266" y="446">Pair (S vs O)</text>
-            <line class="ax" x1="18" y1="456" x2="382" y2="456"/>
-            <text class="ti2" x="18" y="484">Claude (86/16)</text><text class="rv" x="148" y="484">1.18 vs 1.10</text><text class="rv" x="266" y="484">1.25 vs 1.63</text>
-            <text class="tk" x="148" y="502">diff -0.08</text><text class="tk" x="266" y="502">+0.38 cross</text>
-            <line class="ax" x1="18" y1="518" x2="382" y2="518"/>
-            <text class="ti2" x="18" y="546">Astra (94/8)</text><text class="rv" x="148" y="546">1.25 vs 1.25</text><text class="rv" x="266" y="546">1.35 vs 1.88</text>
-            <text class="tk" x="148" y="564">diff 0.00</text><text class="tk" x="266" y="564">+0.53 cross</text>
-            <line class="ax" x1="18" y1="580" x2="382" y2="580"/>
-            <text class="ti2" x="18" y="608">Consensus (80/22)</text><text class="rv" x="148" y="608">1.08 vs 1.00</text><text class="rv" x="266" y="608">1.10 vs 1.45</text>
-            <text class="tk" x="148" y="626">diff -0.08</text><text class="tk" x="266" y="626">+0.35 cross</text>
-            <line class="ax" x1="18" y1="642" x2="382" y2="642"/>
-            <text class="ti2" x="18" y="670">Union (100/2)</text><text class="rv" x="148" y="670">1.35 vs 1.35</text><text class="rv" x="266" y="670">1.50 vs 2.05</text>
-            <text class="tk" x="148" y="688">diff 0.00</text><text class="tk" x="266" y="688">+0.55 cross</text>
-            <line class="ax" x1="18" y1="708" x2="382" y2="708"/>
-            <text class="tk" x="18" y="734">Known defects: -3.0 pts in all four</text>
-            <text class="tk" x="18" y="754">Primary outcome: NO PRACTICAL GAIN SEEN</text>
+            <rect class="box" x="4" y="400" width="392" height="410" rx="10"/>
+            <text class="lb" x="18" y="426">B · FOUR WAYS OF COUNTING: NO GAIN</text>
+            <text class="tk" x="18" y="452">Way of counting</text><text class="tk" x="156" y="452">New (S vs O)</text><text class="tk" x="272" y="452">Two reviews</text>
+            <line class="ax" x1="18" y1="462" x2="382" y2="462"/>
+            <text class="ti2" x="18" y="490">Claude blind</text><text class="rv" x="156" y="490">1.18 vs 1.10</text><text class="rv" x="272" y="490">1.25 vs 1.63</text>
+            <text class="tk" x="18" y="508">86 real, 16 not shown</text><text class="tk" x="156" y="508">diff -0.08</text><text class="tk" x="272" y="508">+0.38 cross</text>
+            <line class="ax" x1="18" y1="524" x2="382" y2="524"/>
+            <text class="ti2" x="18" y="552">Astra blind</text><text class="rv" x="156" y="552">1.25 vs 1.25</text><text class="rv" x="272" y="552">1.35 vs 1.88</text>
+            <text class="tk" x="18" y="570">94 real, 8 not shown</text><text class="tk" x="156" y="570">diff 0.00</text><text class="tk" x="272" y="570">+0.53 cross</text>
+            <line class="ax" x1="18" y1="586" x2="382" y2="586"/>
+            <text class="ti2" x="18" y="614">Strict consensus</text><text class="rv" x="156" y="614">1.08 vs 1.00</text><text class="rv" x="272" y="614">1.10 vs 1.45</text>
+            <text class="tk" x="18" y="632">80 real, 22 not shown</text><text class="tk" x="156" y="632">diff -0.08</text><text class="tk" x="272" y="632">+0.35 cross</text>
+            <line class="ax" x1="18" y1="648" x2="382" y2="648"/>
+            <text class="ti2" x="18" y="676">Union (either)</text><text class="rv" x="156" y="676">1.35 vs 1.35</text><text class="rv" x="272" y="676">1.50 vs 2.05</text>
+            <text class="tk" x="18" y="694">100 real, 2 not shown</text><text class="tk" x="156" y="694">diff 0.00</text><text class="tk" x="272" y="694">+0.55 cross</text>
+            <line class="ax" x1="18" y1="716" x2="382" y2="716"/>
+            <text class="tk" x="18" y="742">Known defects: -3.0 pts in all four</text>
+            <text class="tk" x="18" y="762">Primary outcome: NO PRACTICAL GAIN SEEN</text>
+            <text class="tk" x="18" y="782">All 102 as real reaches +0.10 new</text>
           </svg></div>
-          <p class="cap">Astra re-checked all 102 blinded findings with zero access to Claude's verdicts or reviewer keys. Receipts: <a href="#v32-scorecard">four-regime scorecard</a>.</p>
+          <p class="cap">Added after the primary result was known; not pre-registered. Astra read only blinded packets and findings. Receipts: <a href="#v32-scorecard">scorecard</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-pilots" aria-labelledby="t-pilots">
           <h3 class="tabh">Why both synthetic pilots stopped before real PRs</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 336" role="img" aria-label="Why synthetic pilots failed, wide layout. Three panels compare v1.2 planted bugs, v2.1 self-written modules, and v3 real changes. v1.2 planted bugs: 54 of 54 bugs caught (100%) across 18 blind reviews, 0 false alarms, stopped at ceiling gate above 48/54. v2.1 self-written Python modules: 48 of 48 modules clean (24 high effort, 24 low effort, 101 to 697 lines) across 3,000 hidden cases plus 10,000 extra generated cases each, 0 defective modules, stopped at yield gate before reviews ran. v3.1 and v3.2 real changes: v3.1 pilot caught 5 of 9 known defects plus 15 new real defects; v3.2 main set caught 22 of 108 known chances (19% to 22%) plus 34 distinct new real defects, giving usable signal off the ceiling.">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 336" role="img" aria-label="Why synthetic pilots failed, wide layout. Three panels compare v1.2 planted bugs, v2.1 self-written modules, and v3 real changes. v1.2 planted bugs: 54 of 54 bugs found (100%) across 18 blind reviews in under 20 minutes, 0 false alarms, stopped at ceiling gate above 48/54. v2.1 self-written Python modules: 48 of 48 modules passed the hidden test suite plus 10,000 extra generated cases per task (24 high effort of 101 to 697 lines, plus 24 low effort), 0 defective modules found by the oracle, stopped at yield gate before reviews ran. v3.1 and v3.2 real changes: v3.1 pilot caught 5 of 9 known defects plus 15 new real defects in 15 minutes; v3.2 main set caught 22 of 108 known chances (19% to 22%) plus 34 distinct new real defects in 89 minutes for reviews and judging, giving usable signal off the ceiling.">
             <text class="lb" x="4" y="18">PROGRESSION · WHY IT TOOK THREE DESIGNS TO MEASURE ANYTHING</text>
 
             <rect class="box" x="4" y="30" width="318" height="300" rx="10"/>
             <text class="lb a" x="20" y="56">V1.2 · PLANTED BUGS</text>
-            <rect class="shd" x="20" y="70" width="118" height="22" rx="5"/><text class="tg shd" x="79" y="85" text-anchor="middle">STOP: CEILING</text>
+            <rect class="shd" x="20" y="70" width="118" height="22" rx="5"/><text class="tg shd" x="79" y="85" text-anchor="middle">STOP: TOO EASY</text>
             <text class="big" x="20" y="132">54 / 54 (100%)</text>
             <text class="su" x="20" y="152">Every model found every bug alone</text>
             <line class="ax" x1="20" y1="170" x2="306" y2="170"/>
@@ -454,21 +455,21 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="su" x="20" y="216">6 one-line bugs in 500-1,200 line Rust</text>
             <text class="su" x="20" y="234">Stop gate fired above 48/54</text>
             <text class="su" x="20" y="252">108-review main phase cancelled</text>
-            <text class="tk" x="20" y="292">17 min · 418 MiB · $0 extra</text>
+            <text class="tk" x="20" y="292">Under 20 min · 418 MiB peak</text>
             <text class="tk" x="20" y="312">Lesson: screen difficulty first</text>
 
             <rect class="box" x="340" y="30" width="318" height="300" rx="10"/>
-            <text class="lb a" x="356" y="56">V2.1 · SELF-WRITTEN MODULES</text>
-            <rect class="shd" x="356" y="70" width="118" height="22" rx="5"/><text class="tg shd" x="415" y="85" text-anchor="middle">STOP: 0 BUGS</text>
-            <text class="big" x="356" y="132">48 / 48 clean</text>
+            <text class="lb a" x="356" y="56">V2.1 · MODELS' OWN CODE</text>
+            <rect class="shd" x="356" y="70" width="136" height="22" rx="5"/><text class="tg shd" x="424" y="85" text-anchor="middle">STOP: NOTHING TO TEST</text>
+            <text class="big" x="356" y="132">48 / 48 passed</text>
             <text class="su" x="356" y="152">24 high effort + 24 low effort</text>
             <line class="ax" x1="356" y1="170" x2="642" y2="170"/>
-            <text class="rl" x="356" y="196">0 defective modules to review</text>
-            <text class="su" x="356" y="216">4 rule-heavy Python tasks, 101-697 lines</text>
+            <text class="rl" x="356" y="196">0 oracle failures to review</text>
+            <text class="su" x="356" y="216">4 Python tasks (high: 101-697 lines)</text>
             <text class="su" x="356" y="234">Passed hidden suite + 10,000 extra cases</text>
             <text class="su" x="356" y="252">27 blind reviews never started</text>
-            <text class="tk" x="356" y="292">33m high + 10m low · $0 extra</text>
-            <text class="tk" x="356" y="312">Lesson: crisp specs kill real bugs</text>
+            <text class="tk" x="356" y="292">33m high + 10m low · 462 MiB</text>
+            <text class="tk" x="356" y="312">No mistakes found by this oracle</text>
 
             <rect class="can" x="676" y="30" width="320" height="300" rx="10"/>
             <text class="lb k" x="692" y="56">V3.1 &amp; V3.2 · REAL CHANGES</text>
@@ -476,50 +477,50 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="big" x="692" y="132">19-22% known</text>
             <text class="su" x="692" y="152">Plus 34 distinct new real defects</text>
             <line class="ax" x1="692" y1="170" x2="980" y2="170"/>
-            <text class="rl" x="692" y="196">v3.1 pilot: 5/9 known + 15 new</text>
+            <text class="rl" x="692" y="196">v3.1 trial: 5/9 known + 15 new</text>
             <text class="su" x="692" y="216">v3.2 main: 80 blind reviews, 20 PRs</text>
-            <text class="su" x="692" y="234">Multi-file context, messy real history</text>
+            <text class="su" x="692" y="234">Real multi-file changes from two systems</text>
             <text class="su" x="692" y="252">Well off both floor and ceiling</text>
-            <text class="tk" x="692" y="292">89 min total · 0 tools · $0 extra</text>
+            <text class="tk" x="692" y="292">Main set: 89 min · pilot: 15 min</text>
             <text class="tk" x="692" y="312">Result: no practical cross-provider gain</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="Why synthetic pilots failed, tall layout. v1.2 planted bugs: 54 of 54 caught (100%) across 18 reviews, stopped at ceiling gate. v2.1 self-written modules: 48 of 48 clean across high and low effort, 0 defective modules, stopped before reviews. v3 real changes: 19 to 22% known defects caught plus 34 distinct new real defects across 80 blind reviews, giving usable signal off ceiling.">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="Why synthetic pilots failed, tall layout. v1.2 planted bugs: 54 of 54 found (100%) across 18 reviews in under 20 minutes, stopped at ceiling gate. v2.1 models' own code: 48 of 48 passed tests across high and low effort, 0 oracle failures to review, stopped before reviews. v3 real changes: 19 to 22% known defects caught plus 34 distinct new real defects across 80 blind reviews in 89 minutes for the main set, giving usable signal off ceiling.">
             <text class="lb" x="4" y="16">THREE DESIGNS TO GET OFF THE CEILING</text>
             <rect class="box" x="4" y="28" width="392" height="228" rx="10"/>
             <text class="lb a" x="18" y="54">V1.2 · PLANTED BUGS</text>
-            <rect class="shd" x="266" y="40" width="116" height="22" rx="5"/><text class="tg shd" x="324" y="55" text-anchor="middle">STOP: CEILING</text>
+            <rect class="shd" x="266" y="40" width="116" height="22" rx="5"/><text class="tg shd" x="324" y="55" text-anchor="middle">STOP: TOO EASY</text>
             <text class="big" x="18" y="96">54 / 54 (100%)</text>
-            <text class="su" x="18" y="118">18 blind reviews, 0 false alarms, 17 min</text>
+            <text class="su" x="18" y="118">18 blind reviews, 0 false alarms, under 20 min</text>
             <text class="su" x="18" y="138">6 one-line bugs in 500-1,200 line Rust</text>
             <text class="su" x="18" y="158">Stop gate fired above 48/54; main cancelled</text>
             <text class="tk" x="18" y="236">Lesson: screen fixture difficulty first</text>
 
             <rect class="box" x="4" y="268" width="392" height="228" rx="10"/>
-            <text class="lb a" x="18" y="294">V2.1 · SELF-WRITTEN MODULES</text>
-            <rect class="shd" x="266" y="280" width="116" height="22" rx="5"/><text class="tg shd" x="324" y="295" text-anchor="middle">STOP: 0 BUGS</text>
-            <text class="big" x="18" y="336">48 / 48 clean</text>
-            <text class="su" x="18" y="358">24 high + 24 low effort Python modules</text>
-            <text class="su" x="18" y="378">101-697 lines, 10,000 extra cases each</text>
-            <text class="su" x="18" y="398">0 defective modules; 27 reviews never ran</text>
-            <text class="tk" x="18" y="476">Lesson: one-page specs remove real mistakes</text>
+            <text class="lb a" x="18" y="294">V2.1 · MODELS' OWN CODE</text>
+            <rect class="shd" x="246" y="280" width="136" height="22" rx="5"/><text class="tg shd" x="314" y="295" text-anchor="middle">STOP: NOTHING TO TEST</text>
+            <text class="big" x="18" y="336">48 / 48 passed</text>
+            <text class="su" x="18" y="358">24 high effort + 24 low effort modules</text>
+            <text class="su" x="18" y="378">High effort: 101-697 lines; +10,000 extra cases</text>
+            <text class="su" x="18" y="398">0 oracle failures; 27 reviews never ran</text>
+            <text class="tk" x="18" y="476">No mistakes found by this oracle</text>
 
             <rect class="can" x="4" y="508" width="392" height="246" rx="10"/>
             <text class="lb k" x="18" y="534">V3.1 &amp; V3.2 · REAL CHANGES</text>
             <rect class="run" x="256" y="520" width="126" height="22" rx="5"/><text class="tg run" x="319" y="535" text-anchor="middle">USABLE SIGNAL</text>
             <text class="big" x="18" y="576">19-22% known</text>
-            <text class="su" x="18" y="598">v3.1 pilot: 5/9 known + 15 new real</text>
+            <text class="su" x="18" y="598">v3.1 trial: 5/9 known + 15 new real</text>
             <text class="su" x="18" y="618">v3.2 main: 80 reviews + 34 distinct new</text>
-            <text class="su" x="18" y="638">Real multi-file diffs stayed off ceiling</text>
-            <text class="tk" x="18" y="734">89 min total · 0 tools · $0 extra</text>
+            <text class="su" x="18" y="638">Real changes stayed off the ceiling</text>
+            <text class="tk" x="18" y="734">Main set: 89 min · pilot: 15 min</text>
           </svg></div>
-          <p class="cap">Every stage had pre-registered stop gates and cost $0 beyond existing subscriptions. Receipts: <a href="#checkpoint-log">checkpoint log</a>.</p>
+          <p class="cap">Pre-registered stop gates halted both synthetic pilots before main runs. Receipts: <a href="#checkpoint-log">checkpoint log</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-design" aria-labelledby="t-design">
           <h3 class="tabh">v3.2 design, blinding and judge calibration</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 376" role="img" aria-label="v3.2 experiment design, wide layout. 20 real past changes from two running systems (10 Claude-authored, 10 Codex-authored; 14 with 27 confirmed defects and 6 clean controls) are packed into blinded 90 kB reading-only packets with vendor names, model names, dates, and private addresses stripped. 80 blind reviews run with zero tools and zero extra spend: 40 same-provider (2x Opus on Claude, 2x Astra on Codex), 20 other-provider (1x Astra on Claude, 1x Opus on Codex), and 20 third-family (1x Gemini 4 Neon on each). Before scoring, 3 judges pass calibration by rejecting 18 of 18 bogus findings and accepting 9 of 9 real ones (100%). Finally, 54 judge calls and dual blind adjudication by Claude Opus 5.6 and GPT-6.3 Astra settle all 102 new findings.">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 376" role="img" aria-label="v3.2 experiment design, wide layout. 20 real past changes from two running systems (10 Claude-authored, 10 Codex-authored; 14 with 27 confirmed defects and 6 changes with no recorded defect) are packed into blinded reading-only packets of at most 90 kB, without the repository, tests, or tools. 80 blind reviews run with zero tool calls: 40 same-provider (2x Opus on Claude, 2x Astra on Codex), 20 other-provider (1x Astra on Claude, 1x Opus on Codex), and 20 third-family (1x Gemini 4 Neon on each). Before scoring, 3 judges pass calibration by rejecting 18 of 18 wrong findings and accepting 9 of 9 real ones (100%). Finally, 54 judge calls route 132 findings, and Claude Opus 5.6 plus a post-result blind GPT-6.3 Astra re-check inspect all 102 judge-accepted new findings.">
             <defs><marker id="v3wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
             <text class="lb" x="4" y="18">V3.2 PIPELINE · BLINDED, READING-ONLY, CALIBRATED</text>
 
@@ -532,12 +533,11 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="rl" x="18" y="174">10 Claude-authored</text>
             <text class="rl" x="18" y="196">10 Codex-authored</text>
             <text class="su" x="18" y="220">14 defective (27 known)</text>
-            <text class="su" x="18" y="238">6 clean controls</text>
+            <text class="su" x="18" y="238">6 with no recorded defect</text>
             <line class="ax" x1="18" y1="260" x2="200" y2="260"/>
-            <text class="tk" x="18" y="284">Blinded 90 kB packets:</text>
-            <text class="su" x="18" y="304">Author names, models,</text>
-            <text class="su" x="18" y="320">dates, comments stripped</text>
-            <text class="su" x="18" y="344">No repo, tests, or tools</text>
+            <text class="tk" x="18" y="284">At most 90 kB packets:</text>
+            <text class="su" x="18" y="304">Blinded reading-only text</text>
+            <text class="su" x="18" y="324">No repo, tests, or tools</text>
 
             <path class="ln" d="M216 200 L244 200" marker-end="url(#v3wa)"/>
 
@@ -555,7 +555,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="lb k" x="274" y="264">THIRD FAMILY (20)</text>
             <text class="ti2 k" x="274" y="286">1x Gemini 4 Neon</text>
             <text class="su" x="274" y="304">Reviewed all 20; wrote 0</text>
-            <text class="tk" x="262" y="346">0 tool calls · 0 retries · $0</text>
+            <text class="tk" x="262" y="346">One prompt · one message</text>
 
             <path class="ln" d="M494 200 L522 200" marker-end="url(#v3wa)"/>
 
@@ -576,38 +576,38 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <path class="ln" d="M748 200 L776 200" marker-end="url(#v3wa)"/>
 
             <rect class="box" x="780" y="34" width="216" height="332" rx="10"/>
-            <text class="lb" x="794" y="60">4 · DUAL ADJUDICATION</text>
+            <text class="lb" x="794" y="60">4 · BLIND CHECKS</text>
             <text class="ti2" x="794" y="88">102 blinded findings</text>
             <text class="su" x="794" y="110">Verified against packets</text>
             <line class="ax" x1="794" y1="128" x2="982" y2="128"/>
             <text class="rl" x="794" y="154">Claude Opus 5.6 blind:</text>
             <text class="su" x="794" y="172">86 real, 16 not shown</text>
-            <text class="rl" x="794" y="204">GPT-6.3 Astra blind:</text>
+            <text class="rl" x="794" y="204">GPT-6.3 Astra (post-result):</text>
             <text class="su" x="794" y="222">94 real, 8 not shown</text>
             <line class="ax" x1="794" y1="244" x2="982" y2="244"/>
             <rect class="shd" x="794" y="262" width="188" height="88" rx="8"/>
-            <text class="lb a" x="806" y="282">ALL 4 REGIMES</text>
+            <text class="lb a" x="806" y="282">ALL 4 COUNTS</text>
             <text class="ti2" x="806" y="306">No practical gain</text>
             <text class="su" x="806" y="326">Claude, Astra, consensus,</text>
             <text class="su" x="806" y="341">and union all agree</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="v3.2 experiment design, tall layout. Step 1: 20 real changes from two running systems packed into 90 kB blinded packets with no tools. Step 2: 80 blind reviews across 40 same-provider, 20 other-provider, and 20 Gemini 4 Neon. Step 3: 3 judges pass calibration (18/18 wrong rejected, 9/9 real accepted) and route 132 findings. Step 4: Dual blind adjudication by Claude Opus 5.6 and GPT-6.3 Astra confirms no practical gain across all four regimes.">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 760" role="img" aria-label="v3.2 experiment design, tall layout. Step 1: 20 real changes from two running systems packed into blinded reading-only packets of at most 90 kB with no tools. Step 2: 80 blind reviews across 40 same-provider, 20 other-provider, and 20 Gemini 4 Neon. Step 3: 3 judges pass calibration (18/18 wrong rejected, 9/9 real accepted) and route 132 findings. Step 4: Blind verification by Claude Opus 5.6 plus a post-result GPT-6.3 Astra re-check confirm no practical gain across all four ways of counting.">
             <defs><marker id="v3ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
             <text class="lb" x="4" y="16">V3.2 PIPELINE · BLINDED &amp; CALIBRATED</text>
             <rect class="box" x="4" y="28" width="392" height="148" rx="10"/>
-            <text class="lb" x="18" y="52">1 · 20 REAL CHANGES (90 KB PACKETS)</text>
+            <text class="lb" x="18" y="52">1 · 20 REAL CHANGES (AT MOST 90 KB)</text>
             <text class="ti2" x="18" y="76">10 Claude + 10 Codex (C#, TypeScript)</text>
-            <text class="su" x="18" y="98">14 defective (27 known), 6 clean controls</text>
-            <text class="su" x="18" y="118">Author names, models, dates, comments stripped</text>
-            <text class="tk" x="18" y="156">Reading only: no repo, tests, or tools</text>
+            <text class="su" x="18" y="98">14 defective (27 known), 6 with no recorded defect</text>
+            <text class="su" x="18" y="118">Blinded reading-only packets</text>
+            <text class="tk" x="18" y="156">No repo, tests, or tools</text>
             <path class="ln" d="M200 176 L200 198" marker-end="url(#v3ta)"/>
 
             <rect class="bench" x="4" y="202" width="392" height="168" rx="10"/>
-            <text class="lb" x="18" y="226">2 · 80 BLIND REVIEWS ($0 EXTRA)</text>
+            <text class="lb" x="18" y="226">2 · 80 BLIND REVIEWS</text>
             <rect class="acc" x="16" y="238" width="176" height="58" rx="8"/><text class="lb c" x="26" y="258">SAME (40)</text><text class="su" x="26" y="278">2x Opus, 2x Astra</text>
             <rect class="ops" x="204" y="238" width="180" height="58" rx="8"/><text class="lb i" x="214" y="258">OTHER (20)</text><text class="su" x="214" y="278">1x Astra, 1x Opus</text>
-            <rect class="can" x="16" y="304" width="368" height="48" rx="8"/><text class="lb k" x="26" y="324">THIRD FAMILY (20)</text><text class="su" x="26" y="342">1x Gemini 4 Neon · 0 tool calls</text>
+            <rect class="can" x="16" y="304" width="368" height="48" rx="8"/><text class="lb k" x="26" y="324">THIRD FAMILY (20)</text><text class="su" x="26" y="342">1x Gemini 4 Neon on all 20</text>
             <path class="ln" d="M200 370 L200 392" marker-end="url(#v3ta)"/>
 
             <rect class="box" x="4" y="396" width="392" height="156" rx="10"/>
@@ -619,11 +619,11 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <path class="ln" d="M200 552 L200 574" marker-end="url(#v3ta)"/>
 
             <rect class="shd" x="4" y="578" width="392" height="170" rx="10"/>
-            <text class="lb a" x="18" y="602">4 · DUAL BLIND ADJUDICATION</text>
-            <text class="ti2" x="18" y="628">Claude 86/16 · Astra 94/8 (80.4% match)</text>
-            <text class="su" x="18" y="652">Consensus (80/22) and union (100/2) checked</text>
+            <text class="lb a" x="18" y="602">4 · BLIND VERIFICATION</text>
+            <text class="ti2" x="18" y="628">Claude 86/16 · Astra 94/8 (post-result)</text>
+            <text class="su" x="18" y="652">80.4% match; consensus and union checked</text>
             <text class="big" x="18" y="700">No practical gain</text>
-            <text class="tk" x="18" y="732">Outcome invariant across all four regimes</text>
+            <text class="tk" x="18" y="732">Outcome unchanged across all four counts</text>
           </svg></div>
           <p class="cap">Raw packets and finding texts stay private; protocol rules and aggregate receipts are below. Receipts: <a href="#v32-calibration">calibration and cost</a>.</p>
         </div>
@@ -632,50 +632,50 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <div class="tiles">
         <div class="tile" style="border-top:3px solid var(--act)"><b>23.8% vs 26.8%</b><span>Known defects: other vs same (-3.0 pts).</span></div>
         <div class="tile" style="border-top:3px solid var(--i-t)"><b>1.10 vs 1.18</b><span>New real/review (Astra blind: 1.25 vs 1.25).</span></div>
-        <div class="tile" style="border-top:3px solid var(--a-t)"><b>18 / 27 missed</b><span>Known defects missed by all four reviews.</span><i>0 tool calls, $0 extra spend.</i></div>
+        <div class="tile" style="border-top:3px solid var(--a-t)"><b>18 / 27 missed</b><span>Known defects missed by all four reviews.</span></div>
       </div>
-      <p class="provline">By Stefano Ursino, 22 Dec 2026. Offline AI-assisted blind reviews, calibrated judging, and dual cross-family adjudication.</p>
+      <p class="provline">By Stefano Ursino, 22 Dec 2026. I ran offline AI-assisted blind reviews and a post-result cross-family check.</p>
     </section>
 
     <section class="sec tight" id="answers" aria-labelledby="an-h">
       <h2 id="an-h">Four findings</h2>
       <div class="notes">
         <div class="note">
-          <span class="tag act">Model vs author</span>
-          <h3>Which model reviews mattered more</h3>
-          <p>Astra found more new defects on both authors (1.40 on Claude, 1.50 on Codex) with more noise (0.70, 0.50). Opus found fewer with near-zero noise; Astra's blind check widened that gap (<a href="#v32-matrix">matrix</a>).</p>
+          <span class="tag act">By reviewer</span>
+          <h3>Astra reported more, on both authors' code</h3>
+          <p>Astra found more new defects on both authors (1.40, 1.50). Its extra noise under Claude shrinks under Astra (0.40, 0.15). Planned table, no test (<a href="#v32-matrix">matrix</a>).</p>
         </div>
         <div class="note">
           <span class="tag mix">Exploratory</span>
           <h3>Pairing two providers is an open hint</h3>
-          <p>One review from each provider averaged 1.63 new real defects per change vs 1.25 for two same-provider reviews (Astra blind: 1.88 vs 1.35). Known defects tied (31% vs 30%). No pre-set limit: hint only.</p>
+          <p>One review per provider averaged 1.63 new real defects vs 1.25 for two same-provider reviews (Astra: 1.88 vs 1.35); known defects were similar (31% vs 30%). No pre-set limit; mixes provider with model variety.</p>
         </div>
         <div class="note">
           <span class="tag mac">Blind packets</span>
           <h3>Reading diffs missed most known bugs</h3>
-          <p>All four reviews missed 18 of 27 known defects, yet uncovered 34 distinct new real defects, including real bugs in 2 of 6 clean controls (<a href="#v32-taxonomy">classes</a>).</p>
+          <p>All four reviews missed 18 of 27 known defects, yet found 34 new real ones, including in 2 of 6 changes with no recorded defect (<a href="#v32-taxonomy">classes</a>).</p>
         </div>
         <div class="note">
           <span class="tag">Benchmarks</span>
-          <h3>Synthetic evals saturated; real PRs held</h3>
-          <p>Planted bugs hit 54/54 (100%) and 48 self-written modules had 0 defects at high and low effort. Only messy real PRs stayed off the ceiling (<a href="#checkpoint-log">log</a>).</p>
+          <h3>Synthetic tests gave nothing to compare</h3>
+          <p>Planted bugs hit 54/54; 48 self-written modules passed every hidden test at high and low effort. Real changes stayed off the ceiling (<a href="#checkpoint-log">log</a>).</p>
         </div>
       </div>
     </section>
 
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict &amp; what is next</h2>
-      <p class="decide">No practical gain appeared from swapping one reviewer to another provider on these 20 real changes across all four adjudication regimes. Which model reviews mattered more than whose code it was; pairing two providers stays an open hint.</p>
-      <p class="body">What is next: Phase B adds one sealed same-family blind review beside the required cross-family review on up to 16 live missions, opened after merge or close unless an urgent safety flag fires (<a href="#phase-b">shadow spec</a>). Related: <a href="rattle-corridor-experiment.html">Rattle</a>, <a href="canon-field-audit.html">Canon audit</a>.</p>
+      <p class="decide">A single review from another provider did no better than one from the author's own on these 20 real changes, under both blind readers and their agreement or union. A modest gain still fits.</p>
+      <p class="body">This started from Simone Scardapane's 12 December note on an iterative two-model loop. I tested one reading-only review, so it neither confirms nor refutes that loop.</p>
+      <p class="body">Proposed next step, not yet approved: add a sealed same-family review on up to 16 new pull requests, open after merge, and compare (<a href="#phase-b">protocol</a>). Related: <a href="rattle-corridor-experiment.html">Rattle</a>, <a href="canon-field-audit.html">Canon audit</a>.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
-        <li><strong>Sample:</strong> 20 changes, two systems (C#, TypeScript), one operator; bootstrap 90% range is -11 to +5 pts (known) and -0.40 to +0.28 (new), so a modest gain still fits.</li>
-        <li><strong>Bias:</strong> Prior cross-family reviews found most known defects, favouring cross; no gain appeared anyway.</li>
-        <li><strong>Reading only:</strong> 90 kB blinded packets without repo, tests, or tools; full-repo reviews may differ.</li>
-        <li><strong>Models:</strong> Authors were older models; Gemini authored 0 changes; only two provider pairs compared.</li>
-        <li><strong>Verdicts &amp; edits:</strong> Verified by reading code (80.4% dual match), not running it; two v3.2 rules changed after the pilot (<a href="#checkpoint-log">log</a>).</li>
+        <li><strong>Sample:</strong> I chose 20 changes (C#, TypeScript). Bootstrap 90% range: -11 to +5 pts (known), -0.40 to +0.28 (new).</li>
+        <li><strong>Grader:</strong> Primary verdicts were Claude's; most unshown findings were Astra's (13/57). Post-hoc criteria, 3 used later code; all 102 reaches +0.10 new.</li>
+        <li><strong>Bias &amp; scope:</strong> Prior cross-family reviews found most known defects; no gain appeared. Reading-only packets (at most 90 kB), no repo, tests, or tools.</li>
+        <li><strong>Models &amp; edits:</strong> Most authors were older models; Gemini authored 0; two pairs compared. Two v3.2 rules changed post-pilot (<a href="#checkpoint-log">log</a>).</li>
       </ul></div>
       <ul class="takeaways" style="margin-top:16px"><li><a href="evidence.html">Evidence</a></li><li><a href="rattle-corridor-experiment.html">Rattle</a></li><li><a href="canon-field-audit.html">Canon audit</a></li><li><a href="factory.html">Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="./">Overview</a></li></ul>
     </section>
@@ -683,43 +683,43 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
-        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log: v1.2 to v3.2 &amp; dual adjudication</summary><div class="dbody">
-          <p>The question came from Simone Scardapane's 12 December 2026 X note on cross-provider reviews working well in practice. Each stage froze its protocol before running, used subscription CLIs with verified $0 extra spend, and stopped whenever a pre-registered gate fired.</p>
+        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log: v1.2 to v3.2 &amp; post-result check</summary><div class="dbody">
+          <p>The study started from Simone Scardapane's 12 December 2026 X note describing an iterative cross-provider review loop working well in practice. I tested a narrower question: one-shot, reading-only reviews. Each stage froze its protocol before running, used subscription CLIs with $0 paid beyond existing subscriptions, and stopped whenever a pre-registered gate fired.</p>
           <div class="tbl"><table><thead><tr><th scope="col">Stage</th><th scope="col">Material</th><th scope="col">Measured result</th><th scope="col">Gate &amp; action</th></tr></thead><tbody>
-            <tr><td>v1.2 pilot<br><span class="mono">22 Dec 2026</span></td><td>18 blind reviews of 6 planted bugs in three 500 to 1,200 line Rust filters (public <code>sinapsi-sshgw</code>)</td><td><strong>54 / 54 (100%)</strong> caught by every family; 0 false alarms; 17 min, 418 MiB peak</td><td><span class="badge shadow">Stopped</span> Ceiling gate fired above 48/54. Cancelled 108-review main phase.</td></tr>
-            <tr><td>v2.1 pilot<br><span class="mono">22 Dec 2026</span></td><td>48 one-shot Python modules across 4 rule-heavy tasks (101 to 697 lines): 24 high + 24 low effort</td><td><strong>48 / 48 clean</strong> (0 defective) across hidden tests plus 10,000 extra cases per task; 33 min high, 10 min low</td><td><span class="badge shadow">Stopped</span> Yield gate needed at least 2 defective modules per family. 27 reviews never ran.</td></tr>
-            <tr><td>v3.1 pilot<br><span class="mono">22 Dec 2026</span></td><td>9 blind reviews of 3 real past changes from two running systems</td><td><strong>5 / 9</strong> known defects caught; <strong>15</strong> distinct new real defects; 0/33 judge-false; 3/33 (9%) unclear; 15 min</td><td><span class="badge run">Passed</span> Held main set to fix two protocol flaws before any main data ran.</td></tr>
+            <tr><td>v1.2 pilot<br><span class="mono">22 Dec 2026</span></td><td>18 blind reviews of 6 planted bugs in three 500 to 1,200 line Rust filters (public <code>sinapsi-sshgw</code>)</td><td><strong>54 / 54 (100%)</strong> found by every family; 0 false alarms; under 20 min, 418 MiB peak</td><td><span class="badge shadow">Stopped</span> Ceiling gate fired above 48/54. Cancelled 108-review main phase.</td></tr>
+            <tr><td>v2.1 pilot<br><span class="mono">22 Dec 2026</span></td><td>48 one-shot Python modules across 4 rule-heavy tasks (24 high effort of 101 to 697 lines, plus 24 low effort)</td><td><strong>48 / 48 passed</strong> every hidden test plus 10,000 extra cases per task; 0 oracle failures; 33 min high, 10 min low</td><td><span class="badge shadow">Stopped</span> Yield gate needed at least 2 defective modules per family. 27 reviews never ran.</td></tr>
+            <tr><td>v3.1 trial<br><span class="mono">22 Dec 2026</span></td><td>9 blind reviews of 3 real past changes from two running systems</td><td><strong>5 / 9</strong> known defects caught; <strong>15</strong> distinct new real defects; 0/33 judge-false; 3/33 (9%) unclear; 15 min</td><td><span class="badge run">Passed</span> Held main set to fix two protocol flaws before any main data ran.</td></tr>
             <tr><td>v3.2 main<br><span class="mono">22 Dec 2026</span></td><td>9 calibration judge calls + 80 blind reviews of 20 real changes + 54 judge calls</td><td>Calibration <strong>18/18</strong> wrong rejected, <strong>9/9</strong> real accepted. Main: <strong>-3.0 pts</strong> known, <strong>-0.08</strong> new/rev (Claude blind)</td><td><span class="badge run">Complete</span> Outcome: <strong>No practical gain seen</strong>. 0 tool calls, 0 retries, $0 extra.</td></tr>
-            <tr><td>Dual blind<br><span class="mono">22 Dec 2026</span></td><td>Independent blind re-check of all 102 judge-accepted new findings by GPT-6.3 Astra</td><td><strong>94 real / 8 not shown</strong> vs Claude's <strong>86 / 16</strong> (82/102 = 80.4% exact match)</td><td><span class="badge run">Invariant</span> All four regimes (Claude, Astra, consensus, union) yield <strong>No practical gain seen</strong>.</td></tr>
+            <tr><td>Post-result check<br><span class="mono">22 Dec 2026</span></td><td>Added after result was known (not pre-registered): independent blind re-check of all 102 judge-accepted new findings by GPT-6.3 Astra</td><td><strong>94 real / 8 not shown</strong> vs Claude's <strong>86 / 16</strong> (82/102 = 80.4% exact match)</td><td><span class="badge run">Invariant</span> All four ways of counting (Claude, Astra, consensus, union) yield <strong>No practical gain seen</strong>.</td></tr>
           </tbody></table></div>
           <h3>Post-pilot v3.2 repairs (disclosed)</h3>
-          <p>Two rules changed after seeing the 9-review v3.1 pilot and before any main-set review ran: (1) noise is compared across all 20 changes instead of voiding the study if clean controls turn out defective (in the event, 4 of 6 clean controls stayed clean, so v3.1 would also have produced a result); (2) all three judges had to reject deliberately wrong pilot findings before judging the main set. Packets, prompts, sample size and gain thresholds stayed unchanged.</p>
+          <p>Two rules changed after seeing the 9-review v3.1 trial and before any main-set review ran: (1) noise is compared across all 20 changes instead of voiding the study if changes with no recorded defect turn out defective (in the event, 4 of 6 stayed clean under Claude's verdicts, so v3.1 would also have produced a result); (2) all three judges had to reject deliberately wrong trial findings before judging the main set. Packets, prompts, sample size and gain thresholds stayed unchanged.</p>
           <h3>v2.1 sanity check</h3>
-          <p>To check whether the v2.1 oracle was toothless, 95 comparison operators (<code>&lt;</code> to <code>&lt;=</code> and similar) were flipped inside the high-effort modules. The hidden test suite caught 55; manual inspection of the other 40 showed most did not change outputs (such as equal-value ties), though rare unproved edge cases may remain.</p>
+          <p>To check whether the v2.1 oracle was toothless, 95 comparison operators (<code>&lt;</code> to <code>&lt;=</code> and similar) were flipped inside the 24 high-effort modules. The hidden test suite caught 55; reading the other 40 showed most made no difference to outputs (such as ties between equal values), though rare unproved edge cases may remain.</p>
         </div></details>
 
-        <details class="drawer" id="v32-scorecard"><summary>v3.2 scorecard: four regimes &amp; plain counts</summary><div class="dbody">
-          <p>Every average gives both author families (Claude and Codex) and all changes equal weight. Primary gain required at least +10 percentage points on known defects and at least +0.10 new real defects per review, with noise no worse than +0.50 per review.</p>
-          <h3>Primary and sensitivity scorecard (exact 3-decimal values)</h3>
-          <div class="tbl"><table><thead><tr><th scope="col">Regime (102 new findings)</th><th scope="col">Known diff (14 PRs)</th><th scope="col">New real / rev (Same vs Other)</th><th scope="col">Noise / rev (Same vs Other)</th><th scope="col">2-rev pair new (Same vs Cross)</th><th scope="col">Outcome</th></tr></thead><tbody>
+        <details class="drawer" id="v32-scorecard"><summary>v3.2 scorecard: four counts &amp; plain numbers</summary><div class="dbody">
+          <p>Every average gives both author families (Claude and Codex) and all changes equal weight. Primary gain required at least +10 percentage points on known defects and at least +0.10 new real defects per single review, with noise no worse than +0.50 per review. The GPT-6.3 Astra blind re-check below was added after the primary result was known and was not pre-registered.</p>
+          <h3>Primary and post-result sensitivity scorecard (exact 3-decimal values)</h3>
+          <div class="tbl"><table><thead><tr><th scope="col">Way of counting (102 new findings)</th><th scope="col">Known diff (14 PRs)</th><th scope="col">New real / rev (Same vs Other)</th><th scope="col">Noise / rev (Same vs Other)</th><th scope="col">Two reviews, new (Same vs Cross)</th><th scope="col">Outcome</th></tr></thead><tbody>
             <tr><td>Claude Opus 5.6 blind<br><span class="mono">86 real, 16 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.175 vs 1.100<br>(diff -0.075)</td><td class="num">0.250 vs 0.400<br>(diff +0.150)</td><td class="num">1.250 vs 1.625<br>(+0.375)</td><td><span class="badge shadow">No gain</span></td></tr>
             <tr><td>GPT-6.3 Astra blind<br><span class="mono">94 real, 8 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.250 vs 1.250<br>(diff +0.000)</td><td class="num">0.175 vs 0.250<br>(diff +0.075)</td><td class="num">1.350 vs 1.875<br>(+0.525)</td><td><span class="badge shadow">No gain</span></td></tr>
             <tr><td>Strict consensus<br><span class="mono">80 both real, 22 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.075 vs 1.000<br>(diff -0.075)</td><td class="num">0.350 vs 0.500<br>(diff +0.150)</td><td class="num">1.100 vs 1.450<br>(+0.350)</td><td><span class="badge shadow">No gain</span></td></tr>
             <tr><td>Union (either real)<br><span class="mono">100 real, 2 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.350 vs 1.350<br>(diff +0.000)</td><td class="num">0.075 vs 0.150<br>(diff +0.075)</td><td class="num">1.500 vs 2.050<br>(+0.550)</td><td><span class="badge shadow">No gain</span></td></tr>
           </tbody></table></div>
-          <p>Only counting all 102 judge-accepted findings as real without verification moves the new-defect difference to +0.100 (known defects stay -3.0 pts). Exact inter-rater agreement between Claude and Astra was 82/102 (80.4%): 80 both real, 2 both not shown, 6 Claude-only real, 14 Astra-only real. Rejection counts showed symmetric cross-model skepticism: Claude rejected 13 Astra, 2 Neon and 1 Opus findings; Astra rejected 5 Opus, 3 Astra and 0 Neon findings.</p>
+          <p>Only counting all 102 judge-accepted findings as real without verification moves the new-defect difference to +0.100 (known defects stay -3.0 pts). Exact inter-rater agreement between Claude and Astra was 82/102 (80.4%): 80 both real, 2 both not shown, 6 Claude-only real, 14 Astra-only real. Across the 102 findings (57 Astra, 26 Opus, 19 Neon), Claude rejected 13/57 Astra, 2/19 Neon and 1/26 Opus (16/102); Astra rejected 5/26 Opus, 3/57 Astra and 0/19 Neon (8/102).</p>
           <h3>Plain counts (80 reviews, Claude blind verdicts)</h3>
           <div class="tbl compact"><table><thead><tr><th scope="col">Group</th><th scope="col">Reviews</th><th scope="col">Known hits / chances</th><th scope="col">New real</th><th scope="col">Noise</th><th scope="col">Judge-false</th></tr></thead><tbody>
             <tr><td>Same provider</td><td class="num">40</td><td class="num">12 / 54 (22%)</td><td class="num">47</td><td class="num">10</td><td class="num">3</td></tr>
             <tr><td>Other provider</td><td class="num">20</td><td class="num">5 / 27 (19%)</td><td class="num">22</td><td class="num">8</td><td class="num">1</td></tr>
             <tr><td>Gemini 4 Neon (wrote 0)</td><td class="num">20</td><td class="num">5 / 27 (19%)</td><td class="num">17</td><td class="num">2</td><td class="num">0</td></tr>
           </tbody></table></div>
-          <p>The 132 total findings were 22 known hits, 86 new real (Claude blind), 4 judge-false, and 20 unclear (15%, cap 20%: 4 judge ties plus 16 unshown). Under Astra blind verdicts, 3 of the 6 clean controls had a real defect (vs 2 under Claude blind).</p>
+          <p>The 132 total findings were 22 known hits, 86 new real (Claude blind), 4 judge-false, and 20 unclear (15%, cap 20%: 4 judge ties plus 16 unshown). Under Astra blind verdicts, 3 of the 6 changes with no recorded defect had a real defect (vs 2 under Claude blind).</p>
           <h3>Robustness (Claude blind verdicts)</h3>
           <ul>
             <li><strong>Leave-one-out:</strong> dropping any single change keeps the difference between -6.0 and +0.3 pts on known defects and between -0.18 and +0.01 on new defects; neither threshold is ever reached.</li>
             <li><strong>Bootstrap (4,000 draws, unplanned):</strong> 90% range is -11 to +5 pts on known defects and -0.40 to +0.28 on new defects. A modest real benefit still fits these 20 changes.</li>
-            <li><strong>Prior-finder split (known defects):</strong> on 6 changes whose recorded defects were found by neither Claude nor Codex, same was 39.6% vs 37.5% cross (-2.1 pts); on 8 changes found by prior model reviews, same was 11.7% vs 10.6% cross (-1.1 pts).</li>
+            <li><strong>Prior-finder split (known defects):</strong> on 6 changes whose recorded defects were found by neither Claude nor Codex, same was 39.6% vs 37.5% cross (-2.1 pts); on 8 changes with other or unrecorded finders, same was 11.7% vs 10.6% cross (-1.1 pts).</li>
           </ul>
         </div></details>
 
@@ -734,7 +734,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           </tbody></table></div>
           <ul>
             <li><strong>Distinct new defects (34 under Claude's grouping):</strong> 15 were found by one family only (Astra 12, Opus 2, Gemini 1), 8 by two families, and 11 by all three families.</li>
-            <li><strong>Two-review pair (exploratory):</strong> known defects were 29.8% (same pair) vs 31.0% (cross pair). On new defects, a cross pair outperformed a same pair in every adjudication regime (+0.35 to +0.55 per change), largely because pairing two different models always includes Astra's higher volume alongside Opus's lower-noise pass.</li>
+            <li><strong>Two-review pair (exploratory):</strong> known defects were similar at 29.8% (same pair) vs 31.0% (cross pair). On new defects, a cross pair found +0.35 to +0.55 more per change across all four ways of counting, with no pre-set limit and mixing provider difference with model variety (two distinct models vs one model run twice).</li>
           </ul>
         </div></details>
 
@@ -749,28 +749,28 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <tr><td>Wrong or misleading label, text or evidence</td><td class="num">4</td></tr>
             <tr><td>State is lost between two requests</td><td class="num">1</td></tr>
           </tbody></table></div>
-          <p>All 49 new real defects across the v3.1 pilot (15) and v3.2 main set (34) were triaged privately outside git for internal follow-up.</p>
+          <p>All 49 new real defects across the v3.1 trial (15) and v3.2 main set (34) were triaged privately outside git for internal follow-up.</p>
         </div></details>
 
         <details class="drawer" id="v32-calibration"><summary>Judge calibration, speed &amp; quota cost</summary><div class="dbody">
-          <p>Before the main set, three judges (one per model family) scored 27 unmarked findings on the pilot packets: 18 deliberately wrong findings and 9 real ones. Every judge rejected <strong>18/18</strong> wrong findings and accepted <strong>9/9</strong> real ones (gate: 15 and 8). In the main set, 80 reviews took 75 minutes and 54 judge calls took 14 minutes. All 143 calls (including 9 calibration calls) returned valid structured output on the first attempt with 0 tool calls and $0 extra API spend.</p>
+          <p>Before the main set, three judges (one per model family) scored 27 unmarked findings on the trial packets: 18 deliberately wrong findings and 9 real ones. Every judge rejected <strong>18/18</strong> wrong findings and accepted <strong>9/9</strong> real ones (gate: 15 and 8). In the main set, 80 reviews took 75 minutes and 54 judge calls took 14 minutes. All 143 calls (including 9 calibration calls) returned valid output on the first attempt with 0 tool calls, 0 stops triggered, and nothing paid beyond existing subscriptions.</p>
           <h3>v3.2 main set cost and speed</h3>
           <div class="tbl compact"><table><thead><tr><th scope="col">Model family</th><th scope="col">Reviews</th><th scope="col">Median time (range)</th><th scope="col">Output tokens</th><th scope="col">Weekly quota (before &rarr; after)</th></tr></thead><tbody>
             <tr><td>Claude Opus 5.6</td><td class="num">30</td><td class="num">15 s (6 to 56)</td><td class="num">59,955</td><td class="num">77% &rarr; 78%</td></tr>
             <tr><td>GPT-6.3 Astra</td><td class="num">30</td><td class="num">22 s (7 to 83)</td><td class="num">21,937</td><td class="num">38% &rarr; 47%</td></tr>
             <tr><td>Gemini 4 Neon</td><td class="num">20</td><td class="num">216 s (61 to 393)</td><td class="num">701,585</td><td class="num">56% &rarr; 62%</td></tr>
           </tbody></table></div>
-          <p>Weekly quota windows include judge calls and concurrent lab work on the same host. Providers count output tokens differently (for example, reasoning tokens), so compare token counts within each provider rather than across providers. CLI versions: <code>claude</code> 2.1.332, <code>codex-cli</code> 0.172.0, <code>agy</code> 1.6.1. A fail-closed billing check confirmed zero paid routes before and after every stage.</p>
+          <p>Weekly quota windows include judge calls and concurrent lab work on the same host. Providers count output tokens differently (for example, reasoning tokens), so compare token counts within each provider rather than across providers. CLI versions recorded in v1.2: <code>claude</code> 2.1.332, <code>codex-cli</code> 0.172.0, <code>agy</code> 1.6.1.</p>
         </div></details>
 
         <details class="drawer" id="phase-b"><summary>What is next: Phase B live shadow protocol</summary><div class="dbody">
-          <p>The v3.2 backtest could not avoid historical selection bias or test full-repository agentic reviews on fresh mistakes. Phase B is a prospective shadow proposal on live Sinapsi missions, waiting for explicit operator go-ahead.</p>
+          <p>The v3.2 backtest could not avoid historical selection bias or test full-repository agentic reviews on fresh mistakes. Phase B is a proposed prospective shadow study on live Sinapsi missions; it starts only after explicit operator go-ahead.</p>
           <ul>
             <li><strong>Scope:</strong> up to 16 medium or large pull-request missions (8 Claude-built, 8 Codex-built), excluding protected or incident work, enrolled before the first review starts.</li>
             <li><strong>No interference:</strong> the required cross-family review runs first as normal. Only when the builder's family has room (under 60% weekly quota and no required work waiting), a script runs one fresh same-family blind review on the exact same head commit and prompt, writing its output to a sealed file outside the repository.</li>
             <li><strong>Safety exception:</strong> both reviews share one extra instruction to flag data loss, security holes, or outages with <code>URGENT</code>. If that keyword appears, the sealed shadow opens immediately and may delay merge; the mission stays counted and marked opened early.</li>
             <li><strong>Blind scoring:</strong> after merge or close, two judges (neither Claude nor Codex where possible) score the anonymized first-round findings from both reviews in random order without seeing which items were fixed.</li>
-            <li><strong>Decision rule and stop cap:</strong> supports the cross-family rule if cross alone finds at least 0.5 more real problems per mission than same alone, both builder families point the same way, and false alarms rise by at most 0.5; fewer than 6 complete missions per family stays inconclusive. Stops at 16 missions or 28 February 2027, or immediately on any delay, leak, or paid route.</li>
+            <li><strong>Decision rule and stop cap:</strong> counts unique real problems found only by cross, only by same, and by both, averaged first within each builder family and then over both. Supports the rule if cross alone finds at least 0.5 more per mission than same alone, both builder families point the same way, and false alarms rise by at most 0.5; speaks against the rule if same alone finds at least 0.5 more under the same conditions; fewer than 6 complete missions per family stays inconclusive. Stops at 16 missions or 28 February 2027, or immediately if a shadow delays required work, a sealed result leaks, or a paid route opens.</li>
           </ul>
         </div></details>
       </div>
