@@ -2,7 +2,7 @@
 (() => {
   const hostname = 'sinapsi.insalata-fresca.ch';
   const website = 'bafaf651-4991-4284-9911-19354564cc5c';
-  const pages = /^\/(?:index|canon|canon-field-audit|cervello|control-room|corridor|data-platform|evidence|factory|go-vs-csharp|governance|knowledge|personal-data|rattle-corridor-experiment)(?:\.html)?$/;
+  const pages = /^\/(?:index|canon|canon-field-audit|cervello|control-room|corridor|cross-provider-review-experiment|data-platform|evidence|experiments|factory|go-vs-csharp|governance|knowledge|personal-data|rattle-corridor-experiment)(?:\.html)?$/;
   const path = location.pathname;
   if (location.origin !== 'https://' + hostname || (path !== '/' && !pages.test(path))) return;
   const preference = document.getElementById('analytics-preference');
