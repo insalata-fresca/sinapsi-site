@@ -197,8 +197,8 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <p class="sub">Two synthetic pilots gave nothing to compare. Then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own. The sample is small: a modest gain still fits.</p>
       <ul class="road" aria-label="Experiment status">
         <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>Planted bugs:</b> all 54 found, too easy</span></li>
-        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v2.1, models' own code:</b> nothing to review</span></li>
-        <li class="rd-pass"><span class="badge run">Passed</span><span><b>v3.1 real-change trial:</b> passed</span></li>
+        <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v2.1 own code:</b> nothing to review</span></li>
+        <li class="rd-pass"><span class="badge run">Passed</span><span><b>v3.1 trial:</b> passed</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>v3.2 main:</b> 80 reviews, no gain</span></li>
       </ul>
     </section>
@@ -244,7 +244,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="tk" x="32" y="429">Known similar (31% vs 30%) · no pre-set limit</text>
 
             <rect class="box" x="488" y="30" width="508" height="418" rx="10"/>
-            <text class="lb" x="504" y="56">B · BY AUTHOR AND REVIEWER (UNPLANNED TEST)</text>
+            <text class="lb" x="504" y="56">B · BY AUTHOR AND REVIEWER (PLANNED, NO TEST)</text>
             <text class="su" x="504" y="75">Per review: known %, new real, and noise</text>
             <text class="tk" x="504" y="102">Author &rarr; Reviewer</text>
             <text class="tk" x="664" y="102">Known %</text>
@@ -634,7 +634,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="tile" style="border-top:3px solid var(--i-t)"><b>1.10 vs 1.18</b><span>New real/review (Astra blind: 1.25 vs 1.25).</span></div>
         <div class="tile" style="border-top:3px solid var(--a-t)"><b>18 / 27 missed</b><span>Known defects missed by all four reviews.</span></div>
       </div>
-      <p class="provline">By Stefano Ursino, 22 Dec 2026. I ran offline AI-assisted blind reviews and a post-result cross-family check.</p>
+      <p class="provline">By Stefano Ursino, 22 Dec 2026. AI-assisted offline reviews and a post-result cross-family check.</p>
     </section>
 
     <section class="sec tight" id="answers" aria-labelledby="an-h">
@@ -643,17 +643,17 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="note">
           <span class="tag act">By reviewer</span>
           <h3>Astra reported more, on both authors' code</h3>
-          <p>Astra found more new defects on both authors (1.40, 1.50). Its extra noise under Claude shrinks under Astra (0.40, 0.15). Planned table, no test (<a href="#v32-matrix">matrix</a>).</p>
+          <p>Astra found more new defects on both authors (1.40, 1.50). With Claude as grader, Astra's noise was 0.70 and 0.50; with Astra as grader, 0.40 and 0.15. Planned table, no test (<a href="#v32-matrix">matrix</a>).</p>
         </div>
         <div class="note">
           <span class="tag mix">Exploratory</span>
           <h3>Pairing two providers is an open hint</h3>
-          <p>One review per provider averaged 1.63 new real defects vs 1.25 for two same-provider reviews (Astra: 1.88 vs 1.35); known defects were similar (31% vs 30%). No pre-set limit; mixes provider with model variety.</p>
+          <p>One review per provider averaged 1.63 new defects vs 1.25 for two same-provider reviews (Astra: 1.88 vs 1.35); known defects were similar (31% vs 30%). No pre-set limit; mixes provider and model variety.</p>
         </div>
         <div class="note">
           <span class="tag mac">Blind packets</span>
           <h3>Reading diffs missed most known bugs</h3>
-          <p>All four reviews missed 18 of 27 known defects, yet found 34 new real ones, including in 2 of 6 changes with no recorded defect (<a href="#v32-taxonomy">classes</a>).</p>
+          <p>All four reviews missed 18 of 27 known defects, yet found 34 new ones, including in 2 of 6 changes with no recorded defect (<a href="#v32-taxonomy">classes</a>).</p>
         </div>
         <div class="note">
           <span class="tag">Benchmarks</span>
@@ -672,24 +672,24 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
-        <li><strong>Sample:</strong> I chose 20 changes (C#, TypeScript). Bootstrap 90% range: -11 to +5 pts (known), -0.40 to +0.28 (new).</li>
-        <li><strong>Grader:</strong> Primary verdicts were Claude's; most unshown findings were Astra's (13/57). Post-hoc criteria, 3 used later code; all 102 reaches +0.10 new.</li>
+        <li><strong>Sample:</strong> A Claude lead chose the 20 changes (C#, TypeScript), wrote known-defect texts, and knew many of them. Bootstrap 90% range: -11 to +5 pts (known), -0.40 to +0.28 (new).</li>
+        <li><strong>Grader:</strong> The Claude lead gave primary verdicts (13 of 16 unshown were Astra's), set the "not shown" rule post hoc, and used later code in 3 cases. If all 102 count as real, the new-defect gap reaches +0.10.</li>
         <li><strong>Bias &amp; scope:</strong> Prior cross-family reviews found most known defects; no gain appeared. Reading-only packets (at most 90 kB), no repo, tests, or tools.</li>
         <li><strong>Models &amp; edits:</strong> Most authors were older models; Gemini authored 0; two pairs compared. Two v3.2 rules changed post-pilot (<a href="#checkpoint-log">log</a>).</li>
       </ul></div>
-      <ul class="takeaways" style="margin-top:16px"><li><a href="evidence.html">Evidence</a></li><li><a href="rattle-corridor-experiment.html">Rattle</a></li><li><a href="canon-field-audit.html">Canon audit</a></li><li><a href="factory.html">Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="./">Overview</a></li></ul>
+      <ul class="takeaways" style="margin-top:16px"><li><a href="evidence.html">Evidence</a></li><li><a href="rattle-corridor-experiment.html">Rattle</a></li><li><a href="canon-field-audit.html">Canon audit</a></li><li><a href="./">Overview</a></li></ul>
     </section>
 
     <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
-        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log: v1.2 to v3.2 &amp; post-result check</summary><div class="dbody">
+        <details class="drawer" id="checkpoint-log"><summary>Checkpoint log (v1.2 to v3.2)</summary><div class="dbody">
           <p>The study started from Simone Scardapane's 12 December 2026 X note describing an iterative cross-provider review loop working well in practice. I tested a narrower question: one-shot, reading-only reviews. Each stage froze its protocol before running, used subscription CLIs with $0 paid beyond existing subscriptions, and stopped whenever a pre-registered gate fired.</p>
           <div class="tbl"><table><thead><tr><th scope="col">Stage</th><th scope="col">Material</th><th scope="col">Measured result</th><th scope="col">Gate &amp; action</th></tr></thead><tbody>
-            <tr><td>v1.2 pilot<br><span class="mono">22 Dec 2026</span></td><td>18 blind reviews of 6 planted bugs in three 500 to 1,200 line Rust filters (public <code>sinapsi-sshgw</code>)</td><td><strong>54 / 54 (100%)</strong> found by every family; 0 false alarms; under 20 min, 418 MiB peak</td><td><span class="badge shadow">Stopped</span> Ceiling gate fired above 48/54. Cancelled 108-review main phase.</td></tr>
+            <tr><td>v1.2 pilot<br><span class="mono">22 Dec 2026</span></td><td>18 blind reviews of 6 planted bugs in three 500 to 1,200 line Rust filters (public <code>sinapsi-sshgw</code>)</td><td><strong>54 / 54 (100%)</strong> pooled (18/18 per family); 0 false alarms; under 20 min, 418 MiB peak</td><td><span class="badge shadow">Stopped</span> Ceiling gate fired above 48/54. Cancelled 108-review main phase.</td></tr>
             <tr><td>v2.1 pilot<br><span class="mono">22 Dec 2026</span></td><td>48 one-shot Python modules across 4 rule-heavy tasks (24 high effort of 101 to 697 lines, plus 24 low effort)</td><td><strong>48 / 48 passed</strong> every hidden test plus 10,000 extra cases per task; 0 oracle failures; 33 min high, 10 min low</td><td><span class="badge shadow">Stopped</span> Yield gate needed at least 2 defective modules per family. 27 reviews never ran.</td></tr>
             <tr><td>v3.1 trial<br><span class="mono">22 Dec 2026</span></td><td>9 blind reviews of 3 real past changes from two running systems</td><td><strong>5 / 9</strong> known defects caught; <strong>15</strong> distinct new real defects; 0/33 judge-false; 3/33 (9%) unclear; 15 min</td><td><span class="badge run">Passed</span> Held main set to fix two protocol flaws before any main data ran.</td></tr>
-            <tr><td>v3.2 main<br><span class="mono">22 Dec 2026</span></td><td>9 calibration judge calls + 80 blind reviews of 20 real changes + 54 judge calls</td><td>Calibration <strong>18/18</strong> wrong rejected, <strong>9/9</strong> real accepted. Main: <strong>-3.0 pts</strong> known, <strong>-0.08</strong> new/rev (Claude blind)</td><td><span class="badge run">Complete</span> Outcome: <strong>No practical gain seen</strong>. 0 tool calls, 0 retries, $0 extra.</td></tr>
+            <tr><td>v3.2 main<br><span class="mono">22 Dec 2026</span></td><td>9 calibration judge calls + 80 blind reviews of 20 real changes + 54 judge calls</td><td>Calibration <strong>18/18</strong> wrong rejected, <strong>9/9</strong> real accepted. Main: <strong>-3.0 pts</strong> known, <strong>-0.08</strong> new/rev (Claude blind)</td><td><span class="badge run">Complete</span> Outcome: <strong>No practical gain seen</strong> (0 retries).</td></tr>
             <tr><td>Post-result check<br><span class="mono">22 Dec 2026</span></td><td>Added after result was known (not pre-registered): independent blind re-check of all 102 judge-accepted new findings by GPT-6.3 Astra</td><td><strong>94 real / 8 not shown</strong> vs Claude's <strong>86 / 16</strong> (82/102 = 80.4% exact match)</td><td><span class="badge run">Invariant</span> All four ways of counting (Claude, Astra, consensus, union) yield <strong>No practical gain seen</strong>.</td></tr>
           </tbody></table></div>
           <h3>Post-pilot v3.2 repairs (disclosed)</h3>
@@ -698,7 +698,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <p>To check whether the v2.1 oracle was toothless, 95 comparison operators (<code>&lt;</code> to <code>&lt;=</code> and similar) were flipped inside the 24 high-effort modules. The hidden test suite caught 55; reading the other 40 showed most made no difference to outputs (such as ties between equal values), though rare unproved edge cases may remain.</p>
         </div></details>
 
-        <details class="drawer" id="v32-scorecard"><summary>v3.2 scorecard: four counts &amp; plain numbers</summary><div class="dbody">
+        <details class="drawer" id="v32-scorecard"><summary>v3.2 scorecard (four counts)</summary><div class="dbody">
           <p>Every average gives both author families (Claude and Codex) and all changes equal weight. Primary gain required at least +10 percentage points on known defects and at least +0.10 new real defects per single review, with noise no worse than +0.50 per review. The GPT-6.3 Astra blind re-check below was added after the primary result was known and was not pre-registered.</p>
           <h3>Primary and post-result sensitivity scorecard (exact 3-decimal values)</h3>
           <div class="tbl"><table><thead><tr><th scope="col">Way of counting (102 new findings)</th><th scope="col">Known diff (14 PRs)</th><th scope="col">New real / rev (Same vs Other)</th><th scope="col">Noise / rev (Same vs Other)</th><th scope="col">Two reviews, new (Same vs Cross)</th><th scope="col">Outcome</th></tr></thead><tbody>
@@ -723,7 +723,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           </ul>
         </div></details>
 
-        <details class="drawer" id="v32-matrix"><summary>Author by reviewer matrix &amp; overlap</summary><div class="dbody">
+        <details class="drawer" id="v32-matrix"><summary>Author by reviewer matrix</summary><div class="dbody">
           <div class="tbl"><table><thead><tr><th scope="col">Author &rarr; Reviewer</th><th scope="col">Reviews</th><th scope="col">Known %</th><th scope="col">New / rev (Claude blind)</th><th scope="col">New / rev (Astra blind)</th><th scope="col">Noise / rev (Claude / Astra)</th></tr></thead><tbody>
             <tr><td>Claude &rarr; Opus 5.6</td><td class="num">20</td><td class="num">29%</td><td class="num">0.85</td><td class="num">0.65</td><td class="num">0.00 / 0.20</td></tr>
             <tr><td>Claude &rarr; Astra 6.3</td><td class="num">10</td><td class="num">33%</td><td class="num">1.40</td><td class="num">1.70</td><td class="num">0.70 / 0.40</td></tr>
@@ -738,7 +738,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           </ul>
         </div></details>
 
-        <details class="drawer" id="v32-taxonomy"><summary>Generalized new-defect classes (34 defects)</summary><div class="dbody">
+        <details class="drawer" id="v32-taxonomy"><summary>New-defect classes (34)</summary><div class="dbody">
           <p>The 20 source changes and raw finding texts come from private lab history and stay private. Only generalized defect classes (under Claude's grouping of 34 distinct new real defects in the main set) are published here.</p>
           <div class="tbl compact"><table><thead><tr><th scope="col">Generalized defect class</th><th scope="col">Distinct defects</th></tr></thead><tbody>
             <tr><td>A failure is hidden, misreported, or not handled as intended</td><td class="num">9</td></tr>
@@ -752,7 +752,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <p>All 49 new real defects across the v3.1 trial (15) and v3.2 main set (34) were triaged privately outside git for internal follow-up.</p>
         </div></details>
 
-        <details class="drawer" id="v32-calibration"><summary>Judge calibration, speed &amp; quota cost</summary><div class="dbody">
+        <details class="drawer" id="v32-calibration"><summary>Calibration, speed &amp; cost</summary><div class="dbody">
           <p>Before the main set, three judges (one per model family) scored 27 unmarked findings on the trial packets: 18 deliberately wrong findings and 9 real ones. Every judge rejected <strong>18/18</strong> wrong findings and accepted <strong>9/9</strong> real ones (gate: 15 and 8). In the main set, 80 reviews took 75 minutes and 54 judge calls took 14 minutes. All 143 calls (including 9 calibration calls) returned valid output on the first attempt with 0 tool calls, 0 stops triggered, and nothing paid beyond existing subscriptions.</p>
           <h3>v3.2 main set cost and speed</h3>
           <div class="tbl compact"><table><thead><tr><th scope="col">Model family</th><th scope="col">Reviews</th><th scope="col">Median time (range)</th><th scope="col">Output tokens</th><th scope="col">Weekly quota (before &rarr; after)</th></tr></thead><tbody>
@@ -763,7 +763,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <p>Weekly quota windows include judge calls and concurrent lab work on the same host. Providers count output tokens differently (for example, reasoning tokens), so compare token counts within each provider rather than across providers. CLI versions recorded in v1.2: <code>claude</code> 2.1.332, <code>codex-cli</code> 0.172.0, <code>agy</code> 1.6.1.</p>
         </div></details>
 
-        <details class="drawer" id="phase-b"><summary>What is next: Phase B live shadow protocol</summary><div class="dbody">
+        <details class="drawer" id="phase-b"><summary>Phase B shadow protocol</summary><div class="dbody">
           <p>The v3.2 backtest could not avoid historical selection bias or test full-repository agentic reviews on fresh mistakes. Phase B is a proposed prospective shadow study on live Sinapsi missions; it starts only after explicit operator go-ahead.</p>
           <ul>
             <li><strong>Scope:</strong> up to 16 medium or large pull-request missions (8 Claude-built, 8 Codex-built), excluding protected or incident work, enrolled before the first review starts.</li>
@@ -777,7 +777,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     </section>
 
     <section class="sec tight" id="cobuild" aria-label="Challenge the protocol">
-      <div class="last" style="margin-top:0"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Spot a flaw in the protocol? Open an issue</span><i>GitHub</i></a></div>
+      <div class="last" style="margin-top:0"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Spot a gap? Open an issue</span><i>GitHub</i></a></div>
     </section>
     <nav class="pager" aria-label="More"><a href="rattle-corridor-experiment.html">&larr; Rattle vs Rust</a><a href="evidence.html">Evidence &rarr;</a></nav>
   </main>
