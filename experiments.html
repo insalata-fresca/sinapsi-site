@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experiments | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="Pre-registered lab experiments and ex-post field audits from Sinapsi: cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/experiments.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experiments | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="Pre-registered lab experiments and ex-post field audits from Sinapsi: cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/experiments.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+.nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+
+/* sections */
+.sec { padding-block: 32px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(24px, 3.6vw, 34px); margin-top: 8px; }
+.deephero { padding-block: 36px 8px; }
+.deephero h1 { font-size: clamp(32px, 5.4vw, 52px); margin-top: 10px; }
+.deephero .sub { margin-top: 14px; font-size: 18px; color: var(--ink2); max-width: 58ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* diagram */
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.08em; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg-wide { display: none; }
+@media (min-width: 900px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+/* experiment cards */
+#catalog { padding-top: 14px; }
+.exp-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .exp-grid { grid-template-columns: minmax(0, 1fr); } }
+.exp-card { display: grid; gap: 10px; align-content: start; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--c, var(--act)); border-radius: 10px; padding: 18px 20px; text-decoration: none; color: var(--ink); }
+.exp-card:hover { border-color: var(--c, var(--act)); }
+.exp-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.exp-card h2 { font-size: 21px; color: var(--ink); }
+.exp-card p { font-size: 14.5px; color: var(--ink2); line-height: 1.45; }
+.exp-card .go { font-family: var(--font-mono); font-size: 12.5px; color: var(--act); margin-top: 2px; }
+#fits .limits { margin-top: 0; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html" aria-current="page">Experiments</a></nav></header>
+  <main>
+    <section class="deephero man2">
+      <a class="crumb" href="./">&larr; Overview</a>
+      <div class="eyebrow" style="margin-top:14px">Lab experiments &amp; field audits &middot; updated 22 Dec 2026</div>
+      <h1>Experiments</h1>
+      <p class="sub">Pre-registered lab studies and ex-post field audits from Sinapsi. Each page states what was tested, what stopped or failed, and where the evidence ends.</p>
+    </section>
+
+    <section class="sec tight" id="catalog" aria-label="Published experiments and field audits">
+      <div class="stage wide">
+        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Four published studies across December 2026: two pre-registered experiments (Cross-provider code review and Rattle vs Rust on the Corridor) and two ex-post field audits (Canon vs machinery and Go vs C# after delivery).">
+          <rect class="box" x="4" y="6" width="236" height="96" rx="8"/>
+          <text class="lb" x="20" y="30">PUBLISHED</text>
+          <text class="big" x="20" y="66">4 studies</text>
+          <text class="su" x="20" y="88">December 2026</text>
+
+          <rect class="box" x="256" y="6" width="236" height="96" rx="8"/>
+          <text class="lb" x="272" y="30">PRE-REGISTERED</text>
+          <text class="big" x="272" y="66">2 experiments</text>
+          <text class="su" x="272" y="88">Frozen protocols, blind checks</text>
+
+          <rect class="box" x="508" y="6" width="236" height="96" rx="8"/>
+          <text class="lb" x="524" y="30">EX-POST AUDITS</text>
+          <text class="big" x="524" y="66">2 field studies</text>
+          <text class="su" x="524" y="88">Live sessions and PR records</text>
+
+          <rect class="box" x="760" y="6" width="236" height="96" rx="8"/>
+          <text class="lb" x="776" y="30">BOUNDARY</text>
+          <text class="big" x="776" y="66">No private code</text>
+          <text class="su" x="776" y="88">Protocols and aggregates only</text>
+        </svg></div>
+        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Four published studies in December 2026: two pre-registered experiments, two ex-post field audits, protocols and aggregate receipts only.">
+          <rect class="box" x="4" y="6" width="190" height="88" rx="8"/>
+          <text class="lb" x="18" y="28">PUBLISHED</text>
+          <text class="big" x="18" y="60">4 studies</text>
+          <text class="su" x="18" y="80">December 2026</text>
+
+          <rect class="box" x="206" y="6" width="190" height="88" rx="8"/>
+          <text class="lb" x="220" y="28">PRE-REGISTERED</text>
+          <text class="big" x="220" y="60">2 studies</text>
+          <text class="su" x="220" y="80">Frozen protocols</text>
+
+          <rect class="box" x="4" y="104" width="190" height="88" rx="8"/>
+          <text class="lb" x="18" y="126">EX-POST AUDITS</text>
+          <text class="big" x="18" y="158">2 audits</text>
+          <text class="su" x="18" y="178">Live lab records</text>
+
+          <rect class="box" x="206" y="104" width="190" height="88" rx="8"/>
+          <text class="lb" x="220" y="126">BOUNDARY</text>
+          <text class="big" x="220" y="158">Aggregates</text>
+          <text class="su" x="220" y="178">No private code</text>
+        </svg></div>
+      </div>
+
+      <div class="exp-grid">
+        <a class="exp-card" href="cross-provider-review-experiment.html" style="--c:var(--i-t)">
+          <div class="exp-meta"><span class="badge run">Pre-registered</span><span>22 Dec 2026</span></div>
+          <h2>Does Cross-Provider Review Catch More Bugs?</h2>
+          <p>80 blind reviews of 20 real changes across three AI families after two synthetic pilots stopped. No practical gain on single reviews; a modest gain still fits.</p>
+          <span class="go">Read study &rarr;</span>
+        </a>
+
+        <a class="exp-card" href="rattle-corridor-experiment.html" style="--c:var(--act)">
+          <div class="exp-meta"><span class="badge run">Pre-registered</span><span>22 Dec 2026</span></div>
+          <h2>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h2>
+          <p>Three AI families built one policy filter twice: Rust with tests and Rattle with whole-program proofs. 0/123,354 shadow replay divergences; audit caveats in every proof.</p>
+          <span class="go">Read study &rarr;</span>
+        </a>
+
+        <a class="exp-card" href="canon-field-audit.html" style="--c:var(--t-t)">
+          <div class="exp-meta"><span class="badge shadow">Field audit</span><span>19 to 20 Dec 2026</span></div>
+          <h2>Canon vs. machinery: two live Lead sessions</h2>
+          <p>Cross-family audit of two real orchestrator sessions, one spanning about 45 hours. Most recurring friction came from tools, disabled checks, and stale state.</p>
+          <span class="go">Read audit &rarr;</span>
+        </a>
+
+        <a class="exp-card" href="go-vs-csharp.html" style="--c:var(--a-t)">
+          <div class="exp-meta"><span class="badge shadow">Field audit</span><span>6 to 20 Dec 2026</span></div>
+          <h2>Go and C# after delivery: two weeks of records</h2>
+          <p>Ex-post look at CI checks and task elapsed time after Go became the default for new services. Delivery order flipped between slices; no causal language claim.</p>
+          <span class="go">Read audit &rarr;</span>
+        </a>
+      </div>
+      <p class="provline">By Stefano Ursino. New studies are added here once their protocols, checks and cross-family reviews complete.</p>
+    </section>
+
+    <section class="sec tight" id="fits" aria-labelledby="ft-h">
+      <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
+        <li><strong>Single lab:</strong> One operator, small samples, and AI-assisted execution and review throughout.</li>
+        <li><strong>Publication filter:</strong> Stopped or inconclusive trials stay in the lab record rather than being presented as conclusions.</li>
+        <li><strong>Privacy boundary:</strong> Source code, private logs and live operational details stay off this site; pages publish protocols and aggregate receipts only.</li>
+      </ul></div>
+    </section>
+
+    <nav class="pager" aria-label="More"><a href="evidence.html">&larr; Evidence</a><a href="./">Overview &rarr;</a></nav>
+  </main>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+    <details><summary>Site analytics</summary>
+      <p>I use Umami to see which pages people visit, which essays and repositories they open and how often they click Contact. The reports are private. Contact clicks never include the email address.</p>
+      <p>Umami records the page path and, when available, the referring site’s domain and the source, medium and campaign values for the paper launch. It processes your IP address and browser’s user agent to group activity into sessions and visits, but stores neither in its original form. It records your browser, operating system and device type, and may infer your country.</p>
+      <p>Once automatic deletion is active, I keep event records for at most 90 days. Once automatic pruning is active, I keep logical database backups for 30 days. Weekly and monthly host backups may keep copies for up to about 3 more months.</p>
+      <p>Use the button below to turn analytics off or back on. Your choice stays in this browser’s local storage under <code>umami.disabled</code>.</p>
+      <button type="button" id="analytics-preference" hidden></button>
+      <span id="analytics-status" role="status"></span>
+    </details>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
