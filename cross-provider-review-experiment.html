@@ -171,7 +171,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="deephero man2">
       <div class="eyebrow">Three pilots, 80 blind reviews &middot; 22 Dec 2026</div>
       <h1>Does Cross-Provider Review Catch More Bugs?</h1>
-      <p class="sub">Two synthetic pilots gave nothing to compare, then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own.</p>
+      <p class="sub">Two synthetic pilots gave nothing to compare, then three AI families reviewed 20 real changes blind. A single review from another provider did no better than one from the author's own. A modest gain still fits.</p>
       <ul class="road" aria-label="Experiment status">
         <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>Planted bugs:</b> 54/54, too easy</span></li>
         <li class="rd-stop"><span class="badge shadow">Stopped</span><span><b>v2.1 own code:</b> 48/48 passed</span></li>
@@ -197,17 +197,17 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="lb" x="22" y="36">SAME VS OTHER PROVIDER · SINGLE REVIEW</text>
             <text class="big" x="22" y="72">No practical gain</text>
 
-            <text class="rl" x="22" y="108">Known defects (14 PRs)</text>
+            <text class="rl" x="22" y="108">Known defects (14 changes)</text>
             <text class="tk" x="454" y="108" text-anchor="end">-3.0 pts · need +10</text>
             <rect class="bar-same" x="86" y="118" width="166" height="16" rx="3"/><text class="tk" x="22" y="130">Same</text><text class="rv" x="260" y="130">26.8%</text>
             <rect class="bar-cross" x="86" y="140" width="148" height="16" rx="3"/><text class="tk" x="22" y="152">Other</text><text class="rv" x="242" y="152">23.8%</text>
 
-            <text class="rl" x="22" y="190">New real / review (20 PRs)</text>
+            <text class="rl" x="22" y="190">New real / review (20 changes)</text>
             <text class="tk" x="454" y="190" text-anchor="end">-0.08 · need +0.10</text>
             <rect class="bar-same" x="86" y="200" width="183" height="16" rx="3"/><text class="tk" x="22" y="212">Same</text><text class="rv" x="277" y="212">1.18</text>
             <rect class="bar-cross" x="86" y="222" width="170" height="16" rx="3"/><text class="tk" x="22" y="234">Other</text><text class="rv" x="264" y="234">1.10</text>
 
-            <text class="rl" x="22" y="272">Noise / review (20 PRs)</text>
+            <text class="rl" x="22" y="272">Noise / review (20 changes)</text>
             <text class="tk" x="454" y="272" text-anchor="end">+0.15 · cap +0.50</text>
             <rect class="bar-noise" x="86" y="282" width="39" height="16" rx="3"/><text class="tk" x="22" y="294">Same</text><text class="rv" x="133" y="294">0.25</text>
             <rect class="bar-noise" x="86" y="304" width="62" height="16" rx="3"/><text class="tk" x="22" y="316">Other</text><text class="rv" x="156" y="316">0.40</text>
@@ -231,7 +231,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="rl" x="506" y="276">by Opus (10)</text><rect class="bar-cross" x="664" y="264" width="26" height="13" rx="3"/><text class="rv" x="696" y="276">14%</text><rect class="bar-cross" x="768" y="264" width="45" height="13" rx="3"/><text class="rv" x="819" y="276">0.80</text><text class="rv" x="976" y="276" text-anchor="end">0.10</text>
             <text class="rl" x="506" y="304">by Neon (10)</text><rect class="bar-neon" x="664" y="292" width="38" height="13" rx="3"/><text class="rv" x="708" y="304">21%</text><rect class="bar-neon" x="768" y="292" width="39" height="13" rx="3"/><text class="rv" x="813" y="304">0.70</text><text class="rv" x="976" y="304" text-anchor="end">0.00</text>
 
-            <text class="tk" x="506" y="338">Astra found more on both · less noise under Astra</text>
+            <text class="tk" x="506" y="338">Astra's noise gap shrinks when Astra judges</text>
           </svg></div>
 
           <div class="dg-tall"><svg class="dg" viewBox="0 0 400 716" role="img" aria-label="v3.2 main set chart, tall layout. Top panel shows single-review averages (Claude blind verdicts): known defects 26.8% same vs 23.8% other (-3.0 points); new real defects per review 1.18 same vs 1.10 other (-0.08); noise 0.25 vs 0.40. Bottom panel shows author by reviewer averages (planned table, no test): Claude by Opus 29%, 0.85, 0.00; by Astra 33%, 1.40, 0.70; by Neon 29%, 1.00, 0.20; Codex by Astra 25%, 1.50, 0.50; by Opus 14%, 0.80, 0.10; by Neon 21%, 0.70, 0.00.">
@@ -239,17 +239,17 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="lb" x="18" y="34">SAME VS OTHER · SINGLE REVIEW</text>
             <text class="big" x="18" y="68">No practical gain</text>
 
-            <text class="rl" x="18" y="102">Known defects (14 PRs)</text>
+            <text class="rl" x="18" y="102">Known defects (14 changes)</text>
             <text class="tk" x="382" y="102" text-anchor="end">-3.0 pts</text>
             <rect class="bar-same" x="72" y="112" width="133" height="15" rx="3"/><text class="tk" x="18" y="124">Same</text><text class="rv" x="213" y="124">26.8%</text>
             <rect class="bar-cross" x="72" y="133" width="118" height="15" rx="3"/><text class="tk" x="18" y="145">Other</text><text class="rv" x="198" y="145">23.8%</text>
 
-            <text class="rl" x="18" y="182">New real / review (20 PRs)</text>
+            <text class="rl" x="18" y="182">New real / review (20 changes)</text>
             <text class="tk" x="382" y="182" text-anchor="end">-0.08</text>
             <rect class="bar-same" x="72" y="192" width="146" height="15" rx="3"/><text class="tk" x="18" y="204">Same</text><text class="rv" x="226" y="204">1.18</text>
             <rect class="bar-cross" x="72" y="213" width="136" height="15" rx="3"/><text class="tk" x="18" y="225">Other</text><text class="rv" x="216" y="225">1.10</text>
 
-            <text class="rl" x="18" y="262">Noise / review (20 PRs)</text>
+            <text class="rl" x="18" y="262">Noise / review (20 changes)</text>
             <text class="tk" x="382" y="262" text-anchor="end">+0.15</text>
             <rect class="bar-noise" x="72" y="272" width="31" height="15" rx="3"/><text class="tk" x="18" y="284">Same</text><text class="rv" x="111" y="284">0.25</text>
             <rect class="bar-noise" x="72" y="293" width="50" height="15" rx="3"/><text class="tk" x="18" y="305">Other</text><text class="rv" x="130" y="305">0.40</text>
@@ -272,7 +272,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="rl" x="18" y="580">by Astra (20)</text><text class="rv" x="150" y="580">25%</text><rect class="bar-same" x="208" y="569" width="75" height="12" rx="3"/><text class="rv" x="289" y="580">1.50</text><text class="rv" x="380" y="580" text-anchor="end">0.50</text>
             <text class="rl" x="18" y="606">by Opus (10)</text><text class="rv" x="150" y="606">14%</text><rect class="bar-cross" x="208" y="595" width="40" height="12" rx="3"/><text class="rv" x="254" y="606">0.80</text><text class="rv" x="380" y="606" text-anchor="end">0.10</text>
             <text class="rl" x="18" y="632">by Neon (10)</text><text class="rv" x="150" y="632">21%</text><rect class="bar-neon" x="208" y="621" width="35" height="12" rx="3"/><text class="rv" x="249" y="632">0.70</text><text class="rv" x="380" y="632" text-anchor="end">0.00</text>
-            <text class="tk" x="18" y="684">Astra found more on both · noise shrinks under Astra</text>
+            <text class="tk" x="18" y="684">Astra's noise gap shrinks when Astra judges</text>
           </svg></div>
 
           <div class="legend">
@@ -306,40 +306,41 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="tk" x="22" y="324">Each rejected mostly the other family (16 vs 8)</text>
 
             <rect class="box" x="440" y="8" width="556" height="338" rx="10"/>
-            <text class="lb" x="458" y="34">FOUR WAYS OF COUNTING · ALL NO GAIN</text>
+            <text class="lb" x="458" y="34">NEW REAL DEFECTS · FOUR COUNTS · ALL NO GAIN</text>
             <text class="tk" x="458" y="64">Count</text>
-            <text class="tk" x="626" y="64">Single (S vs O)</text>
-            <text class="tk" x="774" y="64">Two reviews</text>
-            <text class="tk" x="978" y="64" text-anchor="end">Outcome</text>
+            <text class="tk" x="622" y="64">Single (S vs O)</text>
+            <text class="tk" x="752" y="64">Two rev (exploratory)</text>
+            <text class="tk" x="978" y="64" text-anchor="end">Primary</text>
             <line class="ax" x1="458" y1="74" x2="978" y2="74"/>
 
-            <text class="rl" x="458" y="106">Claude blind</text><text class="tk" x="458" y="122">86 real, 16 not shown</text>
-            <text class="rv" x="626" y="106">1.18 vs 1.10</text><text class="tk" x="626" y="122">-0.08</text>
-            <text class="rv" x="774" y="106">1.25 vs 1.63</text><text class="tk" x="774" y="122">+0.38</text>
-            <rect class="shd" x="898" y="92" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="108" text-anchor="middle">NO GAIN</text>
-            <line class="ax" x1="458" y1="138" x2="978" y2="138"/>
+            <text class="rl" x="458" y="104">Claude blind</text><text class="tk" x="458" y="120">86 real, 16 not shown</text>
+            <text class="rv" x="622" y="104">1.18 vs 1.10</text><text class="tk" x="622" y="120">-0.08</text>
+            <text class="rv" x="752" y="104">1.25 vs 1.63</text><text class="tk" x="752" y="120">+0.38</text>
+            <rect class="shd" x="898" y="90" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="106" text-anchor="middle">NO GAIN</text>
+            <line class="ax" x1="458" y1="134" x2="978" y2="134"/>
 
-            <text class="rl" x="458" y="168">Astra blind</text><text class="tk" x="458" y="184">94 real, 8 not shown</text>
-            <text class="rv" x="626" y="168">1.25 vs 1.25</text><text class="tk" x="626" y="184">0.00</text>
-            <text class="rv" x="774" y="168">1.35 vs 1.88</text><text class="tk" x="774" y="184">+0.53</text>
-            <rect class="shd" x="898" y="154" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="170" text-anchor="middle">NO GAIN</text>
-            <line class="ax" x1="458" y1="200" x2="978" y2="200"/>
+            <text class="rl" x="458" y="162">Astra blind</text><text class="tk" x="458" y="178">94 real, 8 not shown</text>
+            <text class="rv" x="622" y="162">1.25 vs 1.25</text><text class="tk" x="622" y="178">0.00</text>
+            <text class="rv" x="752" y="162">1.35 vs 1.88</text><text class="tk" x="752" y="178">+0.53</text>
+            <rect class="shd" x="898" y="148" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="164" text-anchor="middle">NO GAIN</text>
+            <line class="ax" x1="458" y1="192" x2="978" y2="192"/>
 
-            <text class="rl" x="458" y="230">Strict consensus</text><text class="tk" x="458" y="246">80 real, 22 not shown</text>
-            <text class="rv" x="626" y="230">1.08 vs 1.00</text><text class="tk" x="626" y="246">-0.08</text>
-            <text class="rv" x="774" y="230">1.10 vs 1.45</text><text class="tk" x="774" y="246">+0.35</text>
-            <rect class="shd" x="898" y="216" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="232" text-anchor="middle">NO GAIN</text>
-            <line class="ax" x1="458" y1="262" x2="978" y2="262"/>
+            <text class="rl" x="458" y="220">Strict consensus</text><text class="tk" x="458" y="236">80 real, 22 not shown</text>
+            <text class="rv" x="622" y="220">1.08 vs 1.00</text><text class="tk" x="622" y="236">-0.08</text>
+            <text class="rv" x="752" y="220">1.10 vs 1.45</text><text class="tk" x="752" y="236">+0.35</text>
+            <rect class="shd" x="898" y="206" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="222" text-anchor="middle">NO GAIN</text>
+            <line class="ax" x1="458" y1="250" x2="978" y2="250"/>
 
-            <text class="rl" x="458" y="292">Union (either)</text><text class="tk" x="458" y="308">100 real, 2 not shown</text>
-            <text class="rv" x="626" y="292">1.35 vs 1.35</text><text class="tk" x="626" y="308">0.00</text>
-            <text class="rv" x="774" y="292">1.50 vs 2.05</text><text class="tk" x="774" y="308">+0.55</text>
-            <rect class="shd" x="898" y="278" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="294" text-anchor="middle">NO GAIN</text>
+            <text class="rl" x="458" y="278">Union (either)</text><text class="tk" x="458" y="294">100 real, 2 not shown</text>
+            <text class="rv" x="622" y="278">1.35 vs 1.35</text><text class="tk" x="622" y="294">0.00</text>
+            <text class="rv" x="752" y="278">1.50 vs 2.05</text><text class="tk" x="752" y="294">+0.55</text>
+            <rect class="shd" x="898" y="264" width="80" height="24" rx="5"/><text class="tg shd" x="938" y="280" text-anchor="middle">NO GAIN</text>
 
-            <text class="tk" x="458" y="334">Known: -3.0 pts · all 102 real hits +0.10</text>
+            <text class="tk" x="458" y="320">Known stays -3.0 pts in all four</text>
+            <text class="tk" x="458" y="336">All 102 count as real: +0.10 (meets threshold)</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 648" role="img" aria-label="Second blind reader chart, tall layout. Added after the result was known, not pre-registered. 82 of 102 matched (80.4%). Claude rejected 13/57 Astra, 2/19 Neon, 1/26 Opus; Astra rejected 5/26 Opus, 3/57 Astra, 0/19 Neon. All four ways of counting (Claude 86/16, Astra 94/8, Consensus 80/22, Union 100/2) yield No practical gain.">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 660" role="img" aria-label="Second blind reader chart, tall layout. Added after the result was known, not pre-registered. 82 of 102 matched (80.4%). Claude rejected 13/57 Astra, 2/19 Neon, 1/26 Opus; Astra rejected 5/26 Opus, 3/57 Astra, 0/19 Neon. New real defects across all four ways of counting (Claude 86/16, Astra 94/8, Consensus 80/22, Union 100/2) yield No practical gain on single reviews; two-review pairing is exploratory.">
             <rect class="box" x="4" y="8" width="392" height="290" rx="10"/>
             <text class="lb" x="18" y="34">POST-RESULT · NOT PRE-REGISTERED</text>
             <text class="big" x="18" y="68">82 / 102 agree</text>
@@ -355,74 +356,80 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="tk" x="164" y="246">0/19 Neon</text>
             <text class="tk" x="18" y="280">Each rejected mostly the other family</text>
 
-            <rect class="box" x="4" y="310" width="392" height="330" rx="10"/>
-            <text class="lb" x="18" y="336">FOUR WAYS OF COUNTING · NO GAIN</text>
-            <text class="tk" x="18" y="362">Count</text><text class="tk" x="154" y="362">Single</text><text class="tk" x="272" y="362">Two reviews</text>
+            <rect class="box" x="4" y="310" width="392" height="342" rx="10"/>
+            <text class="lb" x="18" y="336">NEW REAL DEFECTS · ALL NO GAIN</text>
+            <text class="tk" x="18" y="362">Count</text><text class="tk" x="150" y="362">Single</text><text class="tk" x="262" y="362">Two rev (expl.)</text>
             <line class="ax" x1="18" y1="372" x2="382" y2="372"/>
-            <text class="rl" x="18" y="398">Claude (86/16)</text><text class="rv" x="154" y="398">1.18 vs 1.10</text><text class="rv" x="272" y="398">1.25 vs 1.63</text>
+            <text class="rl" x="18" y="398">Claude (86/16)</text><text class="rv" x="150" y="398">1.18 vs 1.10</text><text class="rv" x="262" y="398">1.25 vs 1.63</text>
             <line class="ax" x1="18" y1="418" x2="382" y2="418"/>
-            <text class="rl" x="18" y="444">Astra (94/8)</text><text class="rv" x="154" y="444">1.25 vs 1.25</text><text class="rv" x="272" y="444">1.35 vs 1.88</text>
+            <text class="rl" x="18" y="444">Astra (94/8)</text><text class="rv" x="150" y="444">1.25 vs 1.25</text><text class="rv" x="262" y="444">1.35 vs 1.88</text>
             <line class="ax" x1="18" y1="464" x2="382" y2="464"/>
-            <text class="rl" x="18" y="490">Consensus (80/22)</text><text class="rv" x="154" y="490">1.08 vs 1.00</text><text class="rv" x="272" y="490">1.10 vs 1.45</text>
+            <text class="rl" x="18" y="490">Consensus (80/22)</text><text class="rv" x="150" y="490">1.08 vs 1.00</text><text class="rv" x="262" y="490">1.10 vs 1.45</text>
             <line class="ax" x1="18" y1="510" x2="382" y2="510"/>
-            <text class="rl" x="18" y="536">Union (100/2)</text><text class="rv" x="154" y="536">1.35 vs 1.35</text><text class="rv" x="272" y="536">1.50 vs 2.05</text>
+            <text class="rl" x="18" y="536">Union (100/2)</text><text class="rv" x="150" y="536">1.35 vs 1.35</text><text class="rv" x="262" y="536">1.50 vs 2.05</text>
             <line class="ax" x1="18" y1="560" x2="382" y2="560"/>
             <text class="tk" x="18" y="588">Known stays -3.0 pts in all four</text>
-            <text class="tk" x="18" y="610">Only all 102 as real hits +0.10 new</text>
+            <text class="tk" x="18" y="610">All 102 count as real: +0.10 (meets limit)</text>
           </svg></div>
           <p class="cap">Added after the primary result was known; not pre-registered. Astra read blinded packets only. <a href="#v32-scorecard">Exact numbers</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-pilots" aria-labelledby="t-pilots">
-          <h3 class="tabh">Why both synthetic pilots stopped before real PRs</h3>
+          <h3 class="tabh">Why both synthetic pilots stopped before real changes</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 264" role="img" aria-label="Progression across three designs, wide layout. v1.2 planted bugs: 100% caught (54 of 54 pooled, 18 of 18 per family, under 20 minutes), stopped at ceiling gate above 48 of 54. v2.1 models' own code: 0% oracle failures (48 of 48 Python modules passed hidden tests plus 10,000 extra cases, 24 high effort of 101 to 697 lines and 24 low effort), stopped before reviews. v3 real changes: 19% to 22% known defects caught plus 34 distinct new real defects across 80 main-set reviews (89 minutes main set, 15 minutes v3.1 trial).">
-            <rect class="box" x="4" y="8" width="992" height="248" rx="10"/>
-            <text class="lb" x="24" y="36">THREE DESIGNS TO GET OFF THE CEILING</text>
-            <text class="tk" x="290" y="64">0%</text><text class="tk" x="540" y="64" text-anchor="middle">50%</text><text class="tk" x="790" y="64" text-anchor="end">100%</text>
-            <line class="ax" x1="290" y1="74" x2="290" y2="216"/>
-            <line class="ax" x1="540" y1="74" x2="540" y2="216"/>
-            <line class="ax" x1="790" y1="74" x2="790" y2="216"/>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 226" role="img" aria-label="Three experiment designs, wide layout. v1.2 planted bugs: 54 of 54 bugs caught pooled (18 of 18 per family, under 20 minutes), stopped at ceiling gate above 48 of 54. v2.1 models' own Python code: 48 of 48 modules passed hidden tests plus 10,000 extra cases (24 high effort of 101 to 697 lines, 24 low effort), 0 oracle failures to review, stopped before reviews. v3 real changes: 19% to 22% known defects caught plus 34 distinct new real defects across 80 main-set reviews (main set 89 minutes; v3.1 trial 15 minutes, 5 of 9 known and 15 new).">
+            <rect class="box" x="4" y="8" width="318" height="210" rx="10"/>
+            <text class="lb a" x="22" y="34">V1.2 · PLANTED BUGS</text>
+            <rect class="shd" x="202" y="20" width="104" height="20" rx="5"/><text class="tg shd" x="254" y="34" text-anchor="middle">STOP: TOO EASY</text>
+            <text class="big" x="22" y="82">54 / 54 caught</text>
+            <text class="su" x="22" y="104">Bugs found (18/18 per family)</text>
+            <line class="ax" x1="22" y1="124" x2="304" y2="124"/>
+            <text class="tk" x="22" y="152">18 blind reviews · under 20 min</text>
+            <text class="tk" x="22" y="174">Ceiling gate fired above 48/54</text>
+            <text class="tk" x="22" y="196">108-review main phase cancelled</text>
 
-            <text class="rl" x="24" y="102">v1.2 · Planted bugs</text>
-            <text class="tk" x="24" y="118">18 reviews · under 20 min</text>
-            <rect class="bar-track" x="290" y="88" width="500" height="24" rx="4"/>
-            <rect class="bar-noise" x="290" y="88" width="500" height="24" rx="4"/>
-            <text class="rv" x="806" y="105">100% (54/54 · STOP)</text>
+            <rect class="box" x="340" y="8" width="318" height="210" rx="10"/>
+            <text class="lb a" x="358" y="34">V2.1 · OWN PYTHON CODE</text>
+            <rect class="shd" x="530" y="20" width="112" height="20" rx="5"/><text class="tg shd" x="586" y="34" text-anchor="middle">STOP: 0 FAILURES</text>
+            <text class="big" x="358" y="82">48 / 48 passed</text>
+            <text class="su" x="358" y="104">Modules passing hidden tests</text>
+            <line class="ax" x1="358" y1="124" x2="640" y2="124"/>
+            <text class="tk" x="358" y="152">24 high (101-697 lines) + 24 low</text>
+            <text class="tk" x="358" y="174">Also passed 10,000 extra cases each</text>
+            <text class="tk" x="358" y="196">Nothing failed oracle; 27 reviews skipped</text>
 
-            <text class="rl" x="24" y="152">v2.1 · Own Python code</text>
-            <text class="tk" x="24" y="168">48 modules · high + low</text>
-            <rect class="bar-track" x="290" y="138" width="500" height="24" rx="4"/>
-            <rect class="bar-noise" x="290" y="138" width="4" height="24" rx="2"/>
-            <text class="rv" x="806" y="155">0% failed (48/48 · STOP)</text>
-
-            <text class="rl" x="24" y="202">v3.2 · Real PRs (20)</text>
-            <text class="tk" x="24" y="218">80 reviews · main set 89 min</text>
-            <rect class="bar-track" x="290" y="188" width="500" height="24" rx="4"/>
-            <rect class="bar-neon" x="290" y="188" width="110" height="24" rx="4"/>
-            <text class="rv" x="806" y="205">19-22% known + 34 new</text>
-
-            <text class="tk" x="24" y="242">v3.1 trial (15 min): 5/9 known, 15 new</text>
+            <rect class="can" x="676" y="8" width="320" height="210" rx="10"/>
+            <text class="lb k" x="694" y="34">V3 · REAL CHANGES</text>
+            <rect class="run" x="868" y="20" width="112" height="20" rx="5"/><text class="tg run" x="924" y="34" text-anchor="middle">USABLE SIGNAL</text>
+            <text class="big" x="694" y="82">19-22% known</text>
+            <text class="su" x="694" y="104">Known recall + 34 new real defects</text>
+            <line class="ax" x1="694" y1="124" x2="978" y2="124"/>
+            <text class="tk" x="694" y="152">v3.2 main: 80 reviews (89 min)</text>
+            <text class="tk" x="694" y="174">v3.1 trial: 5/9 + 15 new (15 min)</text>
+            <text class="tk" x="694" y="196">Well off both floor and ceiling</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 326" role="img" aria-label="Progression across three designs, tall layout. v1.2 planted bugs: 100% caught (54/54 pooled, 18/18 per family, under 20 minutes), stopped. v2.1 models' own code: 0% failed tests (48/48 passed), stopped. v3.2 real PRs: 19% to 22% known caught plus 34 new real defects (main set 89 min; v3.1 trial 15 min).">
-            <rect class="box" x="4" y="8" width="392" height="310" rx="10"/>
-            <text class="lb" x="18" y="34">THREE DESIGNS TO GET OFF CEILING</text>
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 444" role="img" aria-label="Three experiment designs, tall layout. v1.2 planted bugs: 54 of 54 bugs caught (18/18 per family, under 20 min), stopped. v2.1 own Python code: 48 of 48 modules passed hidden tests, 0 oracle failures, stopped. v3 real changes: 19% to 22% known defects caught plus 34 new real defects (main set 89 min; v3.1 trial 15 min).">
+            <rect class="box" x="4" y="8" width="392" height="134" rx="10"/>
+            <text class="lb a" x="18" y="34">V1.2 · PLANTED BUGS</text>
+            <rect class="shd" x="276" y="20" width="106" height="20" rx="5"/><text class="tg shd" x="329" y="34" text-anchor="middle">STOP: TOO EASY</text>
+            <text class="big" x="18" y="76">54 / 54 caught</text>
+            <text class="su" x="18" y="98">Bugs found (18/18 per family · under 20 min)</text>
+            <text class="tk" x="18" y="124">Ceiling gate fired above 48/54</text>
 
-            <text class="rl" x="18" y="68">v1.2 · Planted bugs (under 20 min)</text>
-            <rect class="bar-track" x="18" y="78" width="364" height="20" rx="4"/>
-            <rect class="bar-noise" x="18" y="78" width="364" height="20" rx="4"/>
-            <text class="tk" x="18" y="114">100% caught (54/54 pooled, 18/18 each) · STOP</text>
+            <rect class="box" x="4" y="154" width="392" height="134" rx="10"/>
+            <text class="lb a" x="18" y="180">V2.1 · OWN PYTHON CODE</text>
+            <rect class="shd" x="270" y="166" width="112" height="20" rx="5"/><text class="tg shd" x="326" y="180" text-anchor="middle">STOP: 0 FAILURES</text>
+            <text class="big" x="18" y="222">48 / 48 passed</text>
+            <text class="su" x="18" y="244">Modules passing hidden tests (high + low)</text>
+            <text class="tk" x="18" y="270">0 oracle failures; 27 reviews skipped</text>
 
-            <text class="rl" x="18" y="150">v2.1 · Own Python code (48 modules)</text>
-            <rect class="bar-track" x="18" y="160" width="364" height="20" rx="4"/>
-            <rect class="bar-noise" x="18" y="160" width="4" height="20" rx="2"/>
-            <text class="tk" x="18" y="196">0% oracle failures (48/48 passed) · STOP</text>
-
-            <text class="rl" x="18" y="232">v3.2 · Real PRs (main set: 89 min)</text>
-            <rect class="bar-track" x="18" y="242" width="364" height="20" rx="4"/>
-            <rect class="bar-neon" x="18" y="242" width="80" height="20" rx="4"/>
-            <text class="tk" x="18" y="278">19-22% known + 34 new (v3.1 trial: 15 min)</text>
+            <rect class="can" x="4" y="300" width="392" height="136" rx="10"/>
+            <text class="lb k" x="18" y="326">V3 · REAL CHANGES</text>
+            <rect class="run" x="270" y="312" width="112" height="20" rx="5"/><text class="tg run" x="326" y="326" text-anchor="middle">USABLE SIGNAL</text>
+            <text class="big" x="18" y="368">19-22% known</text>
+            <text class="su" x="18" y="390">Known recall + 34 new real (main: 89 min)</text>
+            <text class="tk" x="18" y="416">v3.1 trial (15 min): 5/9 + 15 new</text>
           </svg></div>
           <p class="cap">Both synthetic pilots stopped on pre-registered gates before main runs. <a href="#checkpoint-log">Checkpoint log</a>.</p>
         </div>
@@ -472,7 +479,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <rect class="box" x="4" y="8" width="392" height="96" rx="10"/>
             <text class="lb" x="18" y="32">1 · 20 REAL CHANGES (AT MOST 90 KB)</text>
             <text class="ti2" x="18" y="58">10 Claude · 10 Codex (C#, TypeScript)</text>
-            <text class="su" x="18" y="82">14 defective (27 known), 6 none · no tools</text>
+            <text class="su" x="18" y="82">14 defective (27 known), 6 none recorded</text>
             <path class="ln" d="M200 104 L200 124" marker-end="url(#v3ta)"/>
 
             <rect class="bench" x="4" y="128" width="392" height="96" rx="10"/>
@@ -498,8 +505,8 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
       <div class="tiles">
         <div class="tile" style="border-top:3px solid var(--act)"><b>23.8% vs 26.8%</b><span>Known defects: other vs same (-3.0 pts).</span><i>18/27 missed by all four reviews.</i></div>
-        <div class="tile" style="border-top:3px solid var(--i-t)"><b>1.10 vs 1.18</b><span>New defects/review (Astra: 1.25 vs 1.25).</span><i>Modest gain still fits (-0.40 to +0.28).</i></div>
-        <div class="tile" style="border-top:3px solid var(--t-t)"><b>1.63 vs 1.25</b><span>Two reviews: cross pair vs same pair.</span><i>Exploratory hint; mixes model variety.</i></div>
+        <div class="tile" style="border-top:3px solid var(--i-t)"><b>1.10 vs 1.18</b><span>New real defects/review (Astra: 1.25 vs 1.25).</span><i>Modest gain still fits (90% diff: -0.40 to +0.28).</i></div>
+        <div class="tile" style="border-top:3px solid var(--t-t)"><b>1.63 vs 1.25</b><span>New real defects/change: cross vs same pair.</span><i>Exploratory, no preset limit; mixes models; known: 31% vs 30%.</i></div>
       </div>
       <p class="provline">By Stefano Ursino, 22 Dec 2026. AI-assisted offline reviews and a post-result cross-family check.</p>
     </section>
@@ -507,7 +514,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict</h2>
       <p class="decide">A single review from another provider did no better than one from the author's own on these 20 real changes, under both blind readers and their agreement or union. A modest gain still fits.</p>
-      <p class="body">This started from Simone Scardapane's 12 December note on an iterative two-model loop. I tested one reading-only review, so it neither confirms nor refutes that loop. Proposed next step, not yet approved: add a sealed same-family review on up to 16 new PRs, open after merge, and compare (<a href="#phase-b">protocol</a>).</p>
+      <p class="body">This started from Simone Scardapane's 12 December note on an iterative two-model loop. I tested one reading-only review, so it neither confirms nor refutes that loop. Proposed next step, not yet approved: add a sealed same-family review on up to 16 new pull requests, open after merge, and compare (<a href="#phase-b">protocol</a>).</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
@@ -541,7 +548,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <details class="drawer" id="v32-scorecard"><summary>v3.2 scorecard (four counts)</summary><div class="dbody">
           <p>Every average gives both author families (Claude and Codex) and all changes equal weight. Primary gain required at least +10 percentage points on known defects and at least +0.10 new real defects per single review, with noise no worse than +0.50 per review. The GPT-6.3 Astra blind re-check below was added after the primary result was known and was not pre-registered.</p>
           <h3>Primary and post-result sensitivity scorecard (exact 3-decimal values)</h3>
-          <div class="tbl"><table><thead><tr><th scope="col">Way of counting (102 new findings)</th><th scope="col">Known diff (14 PRs)</th><th scope="col">New real / rev (Same vs Other)</th><th scope="col">Noise / rev (Same vs Other)</th><th scope="col">Two reviews, new (Same vs Cross)</th><th scope="col">Outcome</th></tr></thead><tbody>
+          <div class="tbl"><table><thead><tr><th scope="col">Way of counting (102 new findings)</th><th scope="col">Known diff (14 changes)</th><th scope="col">New real / rev (Same vs Other)</th><th scope="col">Noise / rev (Same vs Other)</th><th scope="col">Two reviews, new (Same vs Cross)</th><th scope="col">Outcome</th></tr></thead><tbody>
             <tr><td>Claude Opus 5.6 blind<br><span class="mono">86 real, 16 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.175 vs 1.100<br>(diff -0.075)</td><td class="num">0.250 vs 0.400<br>(diff +0.150)</td><td class="num">1.250 vs 1.625<br>(+0.375)</td><td><span class="badge shadow">No gain</span></td></tr>
             <tr><td>GPT-6.3 Astra blind<br><span class="mono">94 real, 8 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.250 vs 1.250<br>(diff +0.000)</td><td class="num">0.175 vs 0.250<br>(diff +0.075)</td><td class="num">1.350 vs 1.875<br>(+0.525)</td><td><span class="badge shadow">No gain</span></td></tr>
             <tr><td>Strict consensus<br><span class="mono">80 both real, 22 not shown</span></td><td class="num">-3.0 pts<br>(26.8% vs 23.8%)</td><td class="num">1.075 vs 1.000<br>(diff -0.075)</td><td class="num">0.350 vs 0.500<br>(diff +0.150)</td><td class="num">1.100 vs 1.450<br>(+0.350)</td><td><span class="badge shadow">No gain</span></td></tr>
