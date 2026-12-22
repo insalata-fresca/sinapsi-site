@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks at 2.34x-6.74x wall-clock. Stage 1.5: a 33/33 tie on neutral planted bugs, then five synthetic rule changes at 2.14x-2.84x with 0/186,588 mismatches. Audit caveats in every proof.">
+<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks. Stage 1.5: a 33/33 tie on neutral planted bugs. Stage 2: 0/123,354 divergences replaying recorded traffic, which also exposed a rule change that every proof had passed. Audit caveats in every proof.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks at 2.34x-6.74x wall-clock. Stage 1.5: a 33/33 tie on neutral planted bugs, then five synthetic rule changes at 2.14x-2.84x with 0/186,588 mismatches. Audit caveats in every proof.">
+<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks. Stage 1.5: a 33/33 tie on neutral planted bugs. Stage 2: 0/123,354 divergences replaying recorded traffic, which also exposed a rule change that every proof had passed. Audit caveats in every proof.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -143,6 +143,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 .dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
 .dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
 .dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .bar-go { fill: var(--g-t); }
 .dg .bar-rust { fill: var(--act); }
 .dg .bar-l1 { fill: var(--t-t); }
 .dg .bar-l4 { fill: var(--i-t); }
@@ -196,26 +197,146 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
     <section class="deephero man2">
-      <div class="eyebrow">Stages 0, 1 and 1.5 done &middot; 22 Dec 2026</div>
+      <div class="eyebrow">All four stages done &middot; 22 Dec 2026</div>
       <h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1>
-      <p class="sub">Three AI families built one policy filter twice from a frozen spec: Rust with tests, Rattle with whole-program proofs. All six passed every check, neutral planted bugs ended in a tie, and five later rule changes took Rattle 2.14x-2.84x as long. Every proof drew audit caveats, so adoption is still not justified.</p>
+      <p class="sub">Three AI families built one policy filter twice from a frozen spec: Rust with tests, Rattle with whole-program proofs. On 20,559 frames from recorded traffic, all six matched Go exactly. Replay then caught a synthetic rule change refusing harmless commands while every proof stayed green. Proofs carry audit caveats; adoption is still not justified.</p>
       <ul class="road" aria-label="Experiment status">
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 0:</b> toolchain</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1:</b> six blind builds</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1.5:</b> planted bugs, rule changes</span></li>
-        <li><span class="badge gated">Not started</span><span><b>Stage 2:</b> offline shadow replay</span></li>
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 2:</b> shadow replay, Maraca</span></li>
       </ul>
     </section>
 
-    <section class="sec tight" id="results" aria-label="Stage 1 and Stage 1.5 benchmark results">
+    <section class="sec tight" id="results" aria-label="Stage 2, Stage 1.5 and Stage 1 benchmark results">
       <div class="stage wide" data-tabscope>
         <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-stage2" aria-controls="p-stage2">Stage 2 replay &amp; Maraca</button>
           <button type="button" role="tab" id="t-stage15" aria-controls="p-stage15">Stage 1.5 follow-ups</button>
           <button type="button" role="tab" id="t-stage1" aria-controls="p-stage1">Stage 1 results (3x2)</button>
           <button type="button" role="tab" id="t-design" aria-controls="p-design">Experiment design</button>
         </div>
 
-        <div role="tabpanel" id="p-stage15" aria-labelledby="t-stage15" data-default>
+        <div role="tabpanel" id="p-stage2" aria-labelledby="t-stage2" data-default>
+          <h3 class="tabh">Stage 2 results</h3>
+
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="Stage 2 results, wide layout. Track A, recorded traffic replayed offline against the Go reference: 0 divergences in 123,354 D0 comparisons, 20,559 real frames for each of six builds at the default 8 MiB stack; 0 divergences and 0 crashes on 1,700 derived stress frames per build, which were also run at a 1 MiB stack limit. Median path round trip in microseconds: Go 69.4; Rust 35.7 (Opus), 38.8 (Astra), 41.9 (Neon); Rattle 169.7 (Opus), 123.6 (Astra), 152.3 (Neon). Median command lexer round trip: Go 17.7; Rust 9.4, 8.9, 8.7; Rattle 10.1, 14.5, 12.4. Streaming frames per second: Go 28,906; Rust 58,627, 50,849, 50,511; Rattle 14,823, 18,374, 16,707. Peak memory in KiB: Go 9,380; Rust 784, 1,556, 1,536; Rattle 2,636, 276, 300. Synthetic rule change D4 refused 16 of 1,748 allowed read-only commands (0.9%), false positives on question marks and square brackets in URL queries and regexes, while every proof stayed green. Track B, Maraca v0.1.3 at commit 8a98421a, 201 offline runs: native builds and public API inventory worked; the built-in checks flagged 0 of 4 known gaps (Neon M12, Opus W4, L4 resting on L3, Astra glob mirroring); an empty-toolchain control reported 9/9 kills in 6.3 ms; 42/42 core rechecks failed on input format. Couplet, a separate checker that shake runs by default when installed and skips silently with JSON output, was not installed or tested, so its behaviour on M12 is unknown.">
+            <text class="lb" x="4" y="18">STAGE 2 · OFFLINE, NOTHING ENFORCED</text>
+            <rect class="box" x="4" y="30" width="644" height="418" rx="10"/>
+            <text class="lb" x="20" y="56">A · RECORDED TRAFFIC, 6 BUILDS VS GO</text>
+            <text class="big" x="20" y="88">0 divergences</text>
+            <text class="su" x="20" y="108">123,354 comparisons on real frames</text>
+            <text class="su" x="20" y="124">20,559 per build, default 8 MiB stack</text>
+            <text class="big" x="340" y="88">0 crashes</text>
+            <text class="su" x="340" y="108">1,700 derived stress frames per build,</text>
+            <text class="su" x="340" y="124">also run at a 1 MiB stack limit</text>
+            <line class="ax" x1="20" y1="138" x2="632" y2="138"/>
+            <text class="tk" x="20" y="160">Median, D0</text>
+            <text class="tk" x="118" y="160">Path, µs</text>
+            <text class="tk" x="302" y="160">Lexer, µs</text>
+            <text class="tk" x="392" y="160">Frames/s</text>
+            <text class="tk" x="538" y="160">Peak RSS, KiB</text>
+            <text class="rl" x="20" y="182">Go reference</text><rect class="bar-go" x="118" y="172" width="50.0" height="12" rx="3"/><text class="rv" x="174.0" y="182">69.4</text><rect class="bar-go" x="302" y="172" width="12.7" height="12" rx="3"/><text class="rv" x="320.7" y="182">17.7</text><rect class="bar-go" x="392" y="172" width="43.4" height="12" rx="3"/><text class="rv" x="441.4" y="182">28,906</text><rect class="bar-go" x="538" y="172" width="52.0" height="12" rx="3"/><text class="rv" x="596.0" y="182">9,380</text>
+            <text class="rl" x="20" y="211">Rust Opus</text><rect class="bar-rust" x="118" y="201" width="25.7" height="12" rx="3"/><text class="rv" x="149.7" y="211">35.7</text><rect class="bar-rust" x="302" y="201" width="6.8" height="12" rx="3"/><text class="rv" x="314.8" y="211">9.4</text><rect class="bar-rust" x="392" y="201" width="88.0" height="12" rx="3"/><text class="rv" x="486.0" y="211">58,627</text><rect class="bar-rust" x="538" y="201" width="4.3" height="12" rx="2"/><text class="rv" x="548.3" y="211">784</text>
+            <text class="rl" x="20" y="233">Rust Astra</text><rect class="bar-rust" x="118" y="223" width="27.9" height="12" rx="3"/><text class="rv" x="151.9" y="233">38.8</text><rect class="bar-rust" x="302" y="223" width="6.4" height="12" rx="3"/><text class="rv" x="314.4" y="233">8.9</text><rect class="bar-rust" x="392" y="223" width="76.3" height="12" rx="3"/><text class="rv" x="474.3" y="233">50,849</text><rect class="bar-rust" x="538" y="223" width="8.6" height="12" rx="3"/><text class="rv" x="552.6" y="233">1,556</text>
+            <text class="rl" x="20" y="255">Rust Neon</text><rect class="bar-rust" x="118" y="245" width="30.2" height="12" rx="3"/><text class="rv" x="154.2" y="255">41.9</text><rect class="bar-rust" x="302" y="245" width="6.3" height="12" rx="3"/><text class="rv" x="314.3" y="255">8.7</text><rect class="bar-rust" x="392" y="245" width="75.8" height="12" rx="3"/><text class="rv" x="473.8" y="255">50,511</text><rect class="bar-rust" x="538" y="245" width="8.5" height="12" rx="3"/><text class="rv" x="552.5" y="255">1,536</text>
+            <text class="rl" x="20" y="284">Rattle Opus</text><rect class="bar-l4" x="118" y="274" width="122.2" height="12" rx="3"/><text class="rv" x="246.2" y="284">169.7</text><rect class="bar-l4" x="302" y="274" width="7.3" height="12" rx="3"/><text class="rv" x="315.3" y="284">10.1</text><rect class="bar-l4" x="392" y="274" width="22.2" height="12" rx="3"/><text class="rv" x="420.2" y="284">14,823</text><rect class="bar-l4" x="538" y="274" width="14.6" height="12" rx="3"/><text class="rv" x="558.6" y="284">2,636</text>
+            <text class="rl" x="20" y="306">Rattle Astra</text><rect class="bar-l4" x="118" y="296" width="89.0" height="12" rx="3"/><text class="rv" x="213.0" y="306">123.6</text><rect class="bar-l4" x="302" y="296" width="10.4" height="12" rx="3"/><text class="rv" x="318.4" y="306">14.5</text><rect class="bar-l4" x="392" y="296" width="27.6" height="12" rx="3"/><text class="rv" x="425.6" y="306">18,374</text><rect class="bar-l4" x="538" y="296" width="2.0" height="12" rx="1"/><text class="rv" x="546" y="306">276</text>
+            <text class="rl" x="20" y="328">Rattle Neon</text><rect class="bar-l4" x="118" y="318" width="109.7" height="12" rx="3"/><text class="rv" x="233.7" y="328">152.3</text><rect class="bar-l4" x="302" y="318" width="8.9" height="12" rx="3"/><text class="rv" x="316.9" y="328">12.4</text><rect class="bar-l4" x="392" y="318" width="25.1" height="12" rx="3"/><text class="rv" x="423.1" y="328">16,707</text><rect class="bar-l4" x="538" y="318" width="2.0" height="12" rx="1"/><text class="rv" x="546" y="328">300</text>
+            <rect class="shd" x="16" y="366" width="620" height="70" rx="8"/>
+            <text class="ti2 a" x="30" y="390">Rule change D4: 16 / 1,748 allowed reads refused (0.9%)</text>
+            <text class="su" x="30" y="408">False positives on ? and [ in URL queries, regexes.</text>
+            <text class="su" x="30" y="424">Every proof stayed green. Replay exposed the gap.</text>
+            <text class="tk" x="622" y="408" text-anchor="end">D5: 200 frames changed,</text>
+            <text class="tk" x="622" y="424" text-anchor="end">identical in 6 builds</text>
+            <rect class="box" x="660" y="30" width="336" height="418" rx="10"/>
+            <text class="lb" x="676" y="56">B · MARACA v0.1.3 (8a98421a)</text>
+            <text class="su" x="676" y="75">Third-party tool, 201 offline runs, built from source</text>
+            <rect class="run" x="676" y="88" width="62" height="18" rx="5"/><text class="tg run" x="707" y="101" text-anchor="middle">WORKED</text>
+            <text class="rl" x="748" y="101">Native builds, public API inventory</text>
+            <text class="su" x="676" y="123">Astra and Neon binaries matched Bazel exactly</text>
+            <line class="ax" x1="676" y1="136" x2="980" y2="136"/>
+            <text class="ti2" x="676" y="159">Built-in checks: 0 / 4 known gaps flagged</text>
+            <rect class="shd" x="676" y="170" width="62" height="18" rx="5"/><text class="tg shd" x="707" y="183" text-anchor="middle">MISSED</text><text class="rl" x="748" y="183">Neon M12: 0 wrapper mutants</text>
+            <rect class="shd" x="676" y="193" width="62" height="18" rx="5"/><text class="tg shd" x="707" y="206" text-anchor="middle">MISSED</text><text class="rl" x="748" y="206">Opus W4: reply-ordering gap</text>
+            <rect class="shd" x="676" y="216" width="62" height="18" rx="5"/><text class="tg shd" x="707" y="229" text-anchor="middle">MISSED</text><text class="rl" x="748" y="229">L4 invariants resting on L3</text>
+            <rect class="shd" x="676" y="239" width="62" height="18" rx="5"/><text class="tg shd" x="707" y="252" text-anchor="middle">MISSED</text><text class="rl" x="748" y="252">Astra glob: spec mirrors code</text>
+            <line class="ax" x1="676" y1="270" x2="980" y2="270"/>
+            <text class="ti2" x="676" y="292">9/9 kills with no toolchain</text>
+            <text class="su" x="676" y="308">Control, 6.3 ms: errors count as kills</text>
+            <text class="ti2" x="676" y="330">42/42 core rechecks failed</text>
+            <text class="su" x="676" y="346">Input format rejected: no kernel verdict</text>
+            <rect class="gat" x="672" y="358" width="312" height="78" rx="8"/>
+            <text class="lb a" x="684" y="377">NOT TESTED: COUPLET</text>
+            <text class="su" x="684" y="394">Separate checker, run by shake if installed;</text>
+            <text class="su" x="684" y="410">skipped silently with --json. Not installed here:</text>
+            <text class="su" x="684" y="426">its behaviour on M12 is unknown.</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 1122" role="img" aria-label="Stage 2 results, tall layout. Track A, recorded traffic replayed offline against the Go reference: 0 divergences in 123,354 D0 comparisons, 20,559 real frames for each of six builds at the default 8 MiB stack; 0 divergences and 0 crashes on 1,700 derived stress frames per build, which were also run at a 1 MiB stack limit. Median path round trip in microseconds: Go 69.4; Rust 35.7 (Opus), 38.8 (Astra), 41.9 (Neon); Rattle 169.7 (Opus), 123.6 (Astra), 152.3 (Neon). Median command lexer round trip: Go 17.7; Rust 9.4, 8.9, 8.7; Rattle 10.1, 14.5, 12.4. Streaming frames per second: Go 28,906; Rust 58,627, 50,849, 50,511; Rattle 14,823, 18,374, 16,707. Peak memory in KiB: Go 9,380; Rust 784, 1,556, 1,536; Rattle 2,636, 276, 300. Synthetic rule change D4 refused 16 of 1,748 allowed read-only commands (0.9%), false positives on question marks and square brackets in URL queries and regexes, while every proof stayed green. Track B, Maraca v0.1.3 at commit 8a98421a, 201 offline runs: native builds and public API inventory worked; the built-in checks flagged 0 of 4 known gaps (Neon M12, Opus W4, L4 resting on L3, Astra glob mirroring); an empty-toolchain control reported 9/9 kills in 6.3 ms; 42/42 core rechecks failed on input format. Couplet, a separate checker that shake runs by default when installed and skips silently with JSON output, was not installed or tested, so its behaviour on M12 is unknown.">
+            <text class="lb" x="4" y="16">STAGE 2 · OFFLINE, NOTHING ENFORCED</text>
+            <rect class="box" x="4" y="28" width="392" height="660" rx="10"/>
+            <text class="lb" x="18" y="54">A · RECORDED TRAFFIC, 6 BUILDS VS GO</text>
+            <text class="big" x="18" y="86">0 divergences</text>
+            <text class="su" x="18" y="105">123,354 comparisons on real frames</text>
+            <text class="su" x="18" y="121">20,559 per build, default 8 MiB stack</text>
+            <text class="big" x="18" y="152">0 crashes</text>
+            <text class="su" x="18" y="171">1,700 derived stress frames per build,</text>
+            <text class="su" x="18" y="187">also run at a 1 MiB stack limit</text>
+            <line class="ax" x1="18" y1="202" x2="382" y2="202"/>
+            <text class="tk" x="18" y="222">Median, D0</text>
+            <text class="tk" x="104" y="222">Path, µs</text>
+            <text class="tk" x="264" y="222">Lexer, µs</text>
+            <text class="rl" x="18" y="244">Go reference</text><rect class="bar-go" x="104" y="234" width="41.6" height="12" rx="3"/><text class="rv" x="151.6" y="244">69.4</text><rect class="bar-go" x="264" y="234" width="10.6" height="12" rx="3"/><text class="rv" x="280.6" y="244">17.7</text>
+            <text class="rl" x="18" y="270">Rust Opus</text><rect class="bar-rust" x="104" y="260" width="21.4" height="12" rx="3"/><text class="rv" x="131.4" y="270">35.7</text><rect class="bar-rust" x="264" y="260" width="5.6" height="12" rx="3"/><text class="rv" x="275.6" y="270">9.4</text>
+            <text class="rl" x="18" y="290">Rust Astra</text><rect class="bar-rust" x="104" y="280" width="23.3" height="12" rx="3"/><text class="rv" x="133.3" y="290">38.8</text><rect class="bar-rust" x="264" y="280" width="5.3" height="12" rx="3"/><text class="rv" x="275.3" y="290">8.9</text>
+            <text class="rl" x="18" y="310">Rust Neon</text><rect class="bar-rust" x="104" y="300" width="25.1" height="12" rx="3"/><text class="rv" x="135.1" y="310">41.9</text><rect class="bar-rust" x="264" y="300" width="5.2" height="12" rx="3"/><text class="rv" x="275.2" y="310">8.7</text>
+            <text class="rl" x="18" y="336">Rattle Opus</text><rect class="bar-l4" x="104" y="326" width="101.8" height="12" rx="3"/><text class="rv" x="211.8" y="336">169.7</text><rect class="bar-l4" x="264" y="326" width="6.1" height="12" rx="3"/><text class="rv" x="276.1" y="336">10.1</text>
+            <text class="rl" x="18" y="356">Rattle Astra</text><rect class="bar-l4" x="104" y="346" width="74.2" height="12" rx="3"/><text class="rv" x="184.2" y="356">123.6</text><rect class="bar-l4" x="264" y="346" width="8.7" height="12" rx="3"/><text class="rv" x="278.7" y="356">14.5</text>
+            <text class="rl" x="18" y="376">Rattle Neon</text><rect class="bar-l4" x="104" y="366" width="91.4" height="12" rx="3"/><text class="rv" x="201.4" y="376">152.3</text><rect class="bar-l4" x="264" y="366" width="7.4" height="12" rx="3"/><text class="rv" x="277.4" y="376">12.4</text>
+            <line class="ax" x1="18" y1="392" x2="382" y2="392"/>
+            <text class="tk" x="18" y="412">D0</text>
+            <text class="tk" x="104" y="412">Frames/s</text>
+            <text class="tk" x="264" y="412">Peak RSS, KiB</text>
+            <text class="rl" x="18" y="434">Go reference</text><rect class="bar-go" x="104" y="424" width="46.3" height="12" rx="3"/><text class="rv" x="156.3" y="434">28,906</text><rect class="bar-go" x="264" y="424" width="70.0" height="12" rx="3"/><text class="rv" x="340.0" y="434">9,380</text>
+            <text class="rl" x="18" y="460">Rust Opus</text><rect class="bar-rust" x="104" y="450" width="94.0" height="12" rx="3"/><text class="rv" x="204.0" y="460">58,627</text><rect class="bar-rust" x="264" y="450" width="5.9" height="12" rx="3"/><text class="rv" x="275.9" y="460">784</text>
+            <text class="rl" x="18" y="480">Rust Astra</text><rect class="bar-rust" x="104" y="470" width="81.5" height="12" rx="3"/><text class="rv" x="191.5" y="480">50,849</text><rect class="bar-rust" x="264" y="470" width="11.6" height="12" rx="3"/><text class="rv" x="281.6" y="480">1,556</text>
+            <text class="rl" x="18" y="500">Rust Neon</text><rect class="bar-rust" x="104" y="490" width="81.0" height="12" rx="3"/><text class="rv" x="191.0" y="500">50,511</text><rect class="bar-rust" x="264" y="490" width="11.5" height="12" rx="3"/><text class="rv" x="281.5" y="500">1,536</text>
+            <text class="rl" x="18" y="526">Rattle Opus</text><rect class="bar-l4" x="104" y="516" width="23.8" height="12" rx="3"/><text class="rv" x="133.8" y="526">14,823</text><rect class="bar-l4" x="264" y="516" width="19.7" height="12" rx="3"/><text class="rv" x="289.7" y="526">2,636</text>
+            <text class="rl" x="18" y="546">Rattle Astra</text><rect class="bar-l4" x="104" y="536" width="29.5" height="12" rx="3"/><text class="rv" x="139.5" y="546">18,374</text><rect class="bar-l4" x="264" y="536" width="2.1" height="12" rx="1"/><text class="rv" x="272.1" y="546">276</text>
+            <text class="rl" x="18" y="566">Rattle Neon</text><rect class="bar-l4" x="104" y="556" width="26.8" height="12" rx="3"/><text class="rv" x="136.8" y="566">16,707</text><rect class="bar-l4" x="264" y="556" width="2.2" height="12" rx="1"/><text class="rv" x="272.2" y="566">300</text>
+            <rect class="shd" x="12" y="588" width="376" height="88" rx="8"/>
+            <text class="ti2 a" x="24" y="610">D4 refused 16 / 1,748 allowed reads (0.9%)</text>
+            <text class="su" x="24" y="628">False positives: ? and [ in URL queries, regexes.</text>
+            <text class="su" x="24" y="646">Every proof stayed green. Replay exposed the gap.</text>
+            <text class="tk" x="24" y="664">D5: 200 frames changed, identical in 6 builds</text>
+            <rect class="box" x="4" y="700" width="392" height="418" rx="10"/>
+            <text class="lb" x="20" y="726">B · MARACA v0.1.3 (8a98421a)</text>
+            <text class="su" x="20" y="745">Third-party tool, 201 offline runs, built from source</text>
+            <rect class="run" x="20" y="758" width="62" height="18" rx="5"/><text class="tg run" x="51" y="771" text-anchor="middle">WORKED</text>
+            <text class="rl" x="92" y="771">Native builds, public API inventory</text>
+            <text class="su" x="20" y="793">Astra and Neon binaries matched Bazel exactly</text>
+            <line class="ax" x1="20" y1="806" x2="380" y2="806"/>
+            <text class="ti2" x="20" y="829">Built-in checks: 0 / 4 known gaps flagged</text>
+            <rect class="shd" x="20" y="840" width="62" height="18" rx="5"/><text class="tg shd" x="51" y="853" text-anchor="middle">MISSED</text><text class="rl" x="92" y="853">Neon M12: 0 wrapper mutants</text>
+            <rect class="shd" x="20" y="863" width="62" height="18" rx="5"/><text class="tg shd" x="51" y="876" text-anchor="middle">MISSED</text><text class="rl" x="92" y="876">Opus W4: reply-ordering gap</text>
+            <rect class="shd" x="20" y="886" width="62" height="18" rx="5"/><text class="tg shd" x="51" y="899" text-anchor="middle">MISSED</text><text class="rl" x="92" y="899">L4 invariants resting on L3</text>
+            <rect class="shd" x="20" y="909" width="62" height="18" rx="5"/><text class="tg shd" x="51" y="922" text-anchor="middle">MISSED</text><text class="rl" x="92" y="922">Astra glob: spec mirrors code</text>
+            <line class="ax" x1="20" y1="940" x2="380" y2="940"/>
+            <text class="ti2" x="20" y="962">9/9 kills with no toolchain</text>
+            <text class="su" x="20" y="978">Control, 6.3 ms: errors count as kills</text>
+            <text class="ti2" x="20" y="1000">42/42 core rechecks failed</text>
+            <text class="su" x="20" y="1016">Input format rejected: no kernel verdict</text>
+            <rect class="gat" x="16" y="1028" width="368" height="78" rx="8"/>
+            <text class="lb a" x="28" y="1047">NOT TESTED: COUPLET</text>
+            <text class="su" x="28" y="1064">Separate checker, run by shake if installed;</text>
+            <text class="su" x="28" y="1080">skipped silently with --json. Not installed here:</text>
+            <text class="su" x="28" y="1096">its behaviour on M12 is unknown.</text>
+          </svg></div>
+          <p class="cap">D4 is a synthetic rule; timings used a shared host. Maraca results exclude Couplet, untested here. Receipts: <a href="#stage2-replay">replay</a>, <a href="#stage2-maraca">Maraca</a>.</p>
+        </div>
+
+        <div role="tabpanel" id="p-stage15" aria-labelledby="t-stage15">
           <h3 class="tabh">Stage 1.5 follow-ups</h3>
 
           <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="Stage 1.5 results, wide layout. Follow-up A, 12 planted bugs in 6 builds, 72 cells. Neutral bugs 01 to 11: Rust tests caught 33/33, 7 of them through a single failing test (Opus 02; Astra 10; Neon 02, 03, 04, 09, 10), and Rattle contracts forbade 33/33. Targeted bug 12: Rust tests caught 3/3, archived Rattle proofs refused 3/3, but only 2/3 contracts forbade it; the Neon contract permits it. Follow-up B, five synthetic rule changes D1 to D5, cumulative wall-clock seconds, Rattle against Rust: Opus 5.6 1,211s vs 426s (2.84x, 2.34x in Stage 1); Astra 6.3 1,141s vs 534s (2.14x, 4.67x in Stage 1); Gemini 4 Neon 2,094s vs 744s (2.81x, 6.74x in Stage 1). 0 of 186,588 oracle checks mismatched. D5 audits: Opus credited with L3 plus model invariants, strict L4 withheld; Astra caveats, L4 rests on L3; Neon caveats, L4 holds without L3 but a wrapper gap remains.">
@@ -821,7 +942,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <div class="tiles">
         <div class="tile" style="border-top:3px solid var(--t-t)"><b>206,493 / 206,493</b><span>Stage 1: 6/6 builds, 0 mismatches.</span></div>
         <div class="tile" style="border-top:3px solid var(--act)"><b>0 / 186,588</b><span>Stage 1.5: oracle mismatches, all 30 cells.</span></div>
-        <div class="tile" style="border-top:3px solid var(--i-t)"><b>3/3 bit-identical</b><span>Final Rattle binaries rebuilt offline: 0 user axioms, 0 FFI, 0 holes.</span><i>All 3 drew audit caveats.</i></div>
+        <div class="tile" style="border-top:3px solid var(--i-t)"><b>0 / 123,354</b><span>Stage 2: divergences from Go on real frames.</span><i>All 3 proofs drew audit caveats.</i></div>
       </div>
       <p class="provline">By Stefano Ursino, 22 Dec 2026. Offline AI-assisted blind builds and cross-family audits.</p>
     </section>
@@ -832,13 +953,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="note">
           <span class="tag mac">Q1</span>
           <h3>Spec vs. intent</h3>
-          <p>An independent security audit found places where the frozen spec missed my intent; all six builds reproduced them and every proof stayed green. <a href="#stage1-audits">Receipts</a>.</p>
-          <p>Bug 12 showed a second trap: Neon's archived proof refused it, but its contract allowed it. A two-line proof edit plus one import, and the buggy binary verified.</p>
+          <p>All six builds reproduced spec gaps with every proof green (<a href="#stage1-audits">receipts</a>). Bug 12 was a second trap: Neon's proof refused it, its contract allowed it.</p>
+          <p>Stage 2 found a third: D4 refused 16 of 1,748 allowed read-only commands (0.9%), misreading <code>?</code> and <code>[</code> in URL queries and regexes.</p>
         </div>
         <div class="note">
           <span class="tag act">Q2</span>
           <h3>Tested Rust vs. proved Rattle</h3>
-          <p>A dead tie on 11 neutral bugs: 33/33 caught by Rust tests, 33/33 forbidden by Rattle contracts. No bug escaped the tests while a contract caught it, though 7 of the 33 catches rested on a single failing test.</p>
+          <p>A dead tie on 11 neutral bugs: 33/33 caught by Rust tests, 33/33 forbidden by Rattle contracts, though 7 of those 33 rested on one test. Both arms matched Go on recorded traffic.</p>
         </div>
         <div class="note">
           <span class="tag mac">Q3</span>
@@ -848,21 +969,22 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="note">
           <span class="tag">Q4</span>
           <h3>Cost &amp; upkeep</h3>
-          <p>First builds took 2.34x to 6.74x as long as Rust. Five rule changes took 2.14x to 2.84x: roughly linear growth, no proof blowup. The ratio fell for Astra and Neon but rose for Opus.</p>
+          <p>First builds took 2.34x to 6.74x as long as Rust. Five rule changes took 2.14x to 2.84x, with no proof blowup. At runtime, median path checks took 3.19x to 4.75x as long as the same model's Rust.</p>
         </div>
       </div>
     </section>
 
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict</h2>
-      <p class="decide">The evidence still does not justify adopting Rattle: tested Rust had 0 mismatches in both stages and tied on neutral bugs, upkeep in Rattle took 2.14x to 2.84x as long, and every proof carried audit caveats. On the plus side, five rule changes caused no proof blowup.</p>
-      <p class="body">Both arms ran offline. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas, evolved builds and scorecards</a> are published there too.</p>
+      <p class="decide">The evidence still does not justify adopting Rattle: tested Rust matched Go throughout, tied on neutral bugs, and was faster to build, change and run. Every proof carried audit caveats, and replay found a spec error they all missed.</p>
+      <p class="body">The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas and evolved builds</a> are there too. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage2">Stage 2 reports, metrics and manifests</a> are published too.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
         <li><strong>Sample:</strong> 3x2, n=1 (<code>grok-4.7</code> quota-dropped); one operator, one filter.</li>
-        <li><strong>Stage 1.5:</strong> 12 small single-site bugs, not chosen blind to the builds; five synthetic changes.</li>
+        <li><strong>Stage 1.5:</strong> 12 small bugs, not chosen blind to the builds; five synthetic changes.</li>
+        <li><strong>Stage 2:</strong> Cooperating agents only; most paths derived from commands.</li>
         <li><strong>Toolchain:</strong> Unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict.</li>
         <li><strong>Scope:</strong> Formal specs only, not shells or intent; Kani/Verus untested. <a href="#stage1-limits">All caveats</a>.</li>
       </ul></div>
@@ -872,6 +994,52 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
+        <details class="drawer" id="stage2-replay"><summary>Stage 2: offline shadow replay (6 builds)</summary><div class="dbody">
+          <p>I had recorded agent traffic replayed offline through the Go reference and all six Stage 1 builds, with nothing enforced. One model family ran it, another audited it blind. The traffic stays private: this page holds only aggregates and synthetic examples.</p>
+          <ul>
+            <li><strong>Real frames:</strong> 20,559 per build (7,611 path, 6,474 lexer, 6,474 aggregation), compared byte for byte with Go. Result: <strong>0 / 123,354</strong> divergences for the unchanged rules (<code>D0</code>).</li>
+            <li><strong>Derived stress frames:</strong> 1,700 per build, made by joining real inputs up to and beyond the size caps. Result: 0 divergences; 395 correctly returned <code>LIMIT_EXCEEDED</code>.</li>
+            <li><strong>Stack scope:</strong> the 1 MiB stack limit was tested on the 1,700 derived stress frames only (up to 43,635 bytes). The 20,559 real frames ran at the default 8 MiB stack.</li>
+            <li><strong>Stability:</strong> 0 crashes, aborts or non-zero exits across the six <code>D0</code> and six <code>D5</code> builds.</li>
+          </ul>
+          <h3>Speed and memory, unchanged rules (<code>D0</code>)</h3>
+          <div class="tbl"><table><thead><tr><th scope="col">Build</th><th scope="col">Path p50 / p99, <span style="text-transform:none">&micro;s</span></th><th scope="col">Lexer p50 / p99, <span style="text-transform:none">&micro;s</span></th><th scope="col">Aggregation p50 / p99, <span style="text-transform:none">&micro;s</span></th><th scope="col">Streaming frames/s</th><th scope="col">Peak RSS, <span style="text-transform:none">KiB</span></th></tr></thead><tbody>
+            <tr><td>Go reference</td><td class="num">69.4 / 242.4</td><td class="num">17.7 / 52.7</td><td class="num">17.6 / 50.5</td><td class="num">28,906</td><td class="num">9,380</td></tr>
+            <tr><td>Rust Opus</td><td class="num">35.7 / 74.3</td><td class="num">9.4 / 29.2</td><td class="num">8.8 / 25.5</td><td class="num">58,627</td><td class="num">784</td></tr>
+            <tr><td>Rust Astra</td><td class="num">38.8 / 77.4</td><td class="num">8.9 / 28.2</td><td class="num">8.5 / 25.8</td><td class="num">50,849</td><td class="num">1,556</td></tr>
+            <tr><td>Rust Neon</td><td class="num">41.9 / 124.8</td><td class="num">8.7 / 28.0</td><td class="num">8.4 / 25.7</td><td class="num">50,511</td><td class="num">1,536</td></tr>
+            <tr><td>Rattle Opus</td><td class="num">169.7 / 388.9</td><td class="num">10.1 / 29.4</td><td class="num">10.0 / 30.5</td><td class="num">14,823</td><td class="num">2,636</td></tr>
+            <tr><td>Rattle Astra</td><td class="num">123.6 / 365.0</td><td class="num">14.5 / 38.5</td><td class="num">13.4 / 39.6</td><td class="num">18,374</td><td class="num">276</td></tr>
+            <tr><td>Rattle Neon</td><td class="num">152.3 / 340.8</td><td class="num">12.4 / 29.7</td><td class="num">12.3 / 30.4</td><td class="num">16,707</td><td class="num">300</td></tr>
+          </tbody></table></div>
+          <p>Full round trips over pipes, medians of five rounds on a shared, busy host; an echo with no work took 8.2 &micro;s. Small gaps between builds mean little. The Go figure measures the reference harness, not the live service.</p>
+          <h3>What the evolved rules changed</h3>
+          <p>With all five synthetic Stage 1.5 rule changes applied (<code>D5</code>), 200 of the 20,559 frames changed (111 command, 89 path), identically in all six builds. The rules changed on purpose, so a difference is not an error in itself. The surprise was <code>D4</code>, which let a coarse warning signal decide on its own: alongside 78 already-denied commands and 17 moved from approval to deny, it refused <strong>16 of 1,748</strong> allowed read-only commands (0.9%), all false positives. The builds follow the spec and every proof stayed green, so the error sits between the spec and my intent.</p>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Synthetic reproducer</th><th scope="col">D0</th><th scope="col">D5</th><th scope="col">Trigger</th></tr></thead><tbody>
+            <tr><td><code>curl -fsS 'http://demo.invalid/items?page=1'</code></td><td>Allow</td><td>Deny</td><td><code>?</code> in a URL query</td></tr>
+            <tr><td><code>cat /demo/log | grep -E '^/demo/[a-z]+' | head -5</code></td><td>Allow</td><td>Deny</td><td><code>[</code> in a regex</td></tr>
+          </tbody></table></div>
+          <p><strong>Limits:</strong> only 68 distinct paths came from real file reads; the other 2,469 are path tokens taken from commands, and two of the three path policies use invented lists. Segment classes came from Go, so classification itself was not tested. The traffic comes from cooperating agents, not attackers. Matching Go shows equivalence, not that the shared policy is right.</p>
+        </div></details>
+
+        <details class="drawer" id="stage2-maraca"><summary>Stage 2: Maraca v0.1.3 evaluation (201 runs)</summary><div class="dbody">
+          <p><a href="https://github.com/apenugon/maraca/tree/8a98421a6e18f0b3a24fbfed9b8015ab0cfb5693"><code>apenugon/maraca</code></a> v0.1.3 (<code>8a98421a</code>, Apache-2.0) is a third-party build and audit tool for Rattle. I had it built from source and run offline on the three Rattle builds, before and after the rule changes, plus the buggy M12 build with its repaired proof. The question: do its built-in checks (<code>audit</code>, <code>shake --mutate</code>, <code>shake --recheck-core</code>, <code>diff</code>) flag weaknesses the blind audits had already found?</p>
+          <div class="slot"><b>Not tested: Couplet</b><span>Couplet is a separate third-party checker for contracts that admit more than one result, which is the form of the M12 gap. <code>shake</code> runs it by default when it is installed and skips it silently in <code>--json</code> mode. It was not installed or tested here, so its behaviour on M12 is unknown. Every result below covers the built-in checks only.</span></div>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Known weakness</th><th scope="col">Built-in checks</th><th scope="col">Detail</th></tr></thead><tbody>
+            <tr><td>Neon M12</td><td><span class="badge shadow">Not flagged</span></td><td>The buggy binary verified. 0 wrapper mutants: mutation covers public functions with <code>ensures</code>, and the entry point is private.</td></tr>
+            <tr><td>Opus W4</td><td><span class="badge shadow">Not flagged</span></td><td>No diagnostic for the loose reply-ordering rule.</td></tr>
+            <tr><td>L4 via L3</td><td><span class="badge shadow">Not flagged</span></td><td>No diagnostic for invariants that rest on the L3 definition.</td></tr>
+            <tr><td>Astra glob</td><td><span class="badge shadow">Not flagged</span></td><td>Spec and code share one algorithm, so a shared mistake would verify.</td></tr>
+          </tbody></table></div>
+          <ul>
+            <li><strong>What worked:</strong> native proof builds, a public API inventory and quick triage of spec changes. Astra and Neon binaries matched Bazel byte for byte. Both Opus binaries differed; the cause was not isolated.</li>
+            <li><strong>Mutation counts:</strong> 138/138 library mutants were reported killed. A control pointed at an empty toolchain directory also reported 9/9 kills, in 6.3 ms, because any error counts as a kill. The 138 therefore cannot be separated from infrastructure failures, though that does not show they were failures.</li>
+            <li><strong>Core recheck:</strong> 42/42 <code>--recheck-core</code> calls failed on input format: a single file was passed where the checker expects a directory, core text or archive. No independent kernel verdict was obtained.</li>
+            <li><strong>Text-based checks:</strong> named clauses such as <code>ensures value { ... }</code> were graded as missing until the label was removed, and a comment-only spec edit tripped <code>diff --fail-on-weakening</code>.</li>
+            <li><strong>Lesson:</strong> the built-in checks help with builds and triage. They do not replace blind contract audits or runnable counterexamples.</li>
+          </ul>
+        </div></details>
+
         <details class="drawer" id="stage15-mutation"><summary>Stage 1.5: mutation testing (72 cells)</summary><div class="dbody">
           <p>I had 12 semantic bugs planted, one at a time, in all six Stage 1 builds, offline and with the spec frozen. One model family designed the set, another reviewed it blind, and the results were blind-audited too. Each Rattle cell was judged twice: did the archived proof refuse the bug, and does the contract itself forbid it?</p>
           <div class="tbl compact"><table><thead><tr><th scope="col">Arm</th><th scope="col">Neutral M01 to M11</th><th scope="col">With targeted M12</th><th scope="col">Catches resting on one failing test</th></tr></thead><tbody>
@@ -965,7 +1133,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Unarchived test scripts on Neon:</strong> External Python test scripts used during <code>rattle-neon</code> development (778 test lines reported) were not archived in the build tree; the binary was scored on the independent 206,493-check evaluation harness.</li>
           <li><strong>C# floor exclusions:</strong> 42 over-cap cases were excluded from the legacy C# floor comparison; all comparable C# checks had 0 loosenings.</li>
           <li><strong>Runtime and toolchain trust base:</strong> Stack and heap exhaustion remain outside Rattle's verification verdict, and Rattle remains an unmaintained, unaudited research preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>).</li>
-          <li><strong>Published artefacts:</strong> The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen 564-line spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-unicode15-lower.tsv">1,172-row Unicode 15 lowercase table</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">Stage 1 builds and report</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas, evolved builds and report</a> are published in <code>insalata-fresca/sinapsi-sshgw</code>.</li>
+          <li><strong>Published artefacts:</strong> The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen 564-line spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-unicode15-lower.tsv">1,172-row Unicode 15 lowercase table</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">Stage 1 builds and report</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas, evolved builds and report</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage2">Stage 2 shadow replay and Maraca reports, metrics and manifests</a> are published in <code>insalata-fresca/sinapsi-sshgw</code>.</li>
         </ul></div></details>
 
         <details class="drawer" id="stage0-receipts"><summary>Stage 0 receipts (21 Dec 2026)</summary><div class="dbody">
@@ -988,9 +1156,9 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Five costs per arm,</strong> tracked in the <a href="factory.html">Dev Factory</a>: bootstrap (toolchain builds anything), implementation (code passes the corpus), proof (contracts and proof effort, Rattle L3/L4 only), review (cross-family reading of spec and code), repair (fixes after review and replay). Review also records human lines read and review minutes, for the spec and for the code separately.</li>
           <li><strong>Three defect classes:</strong> Specification defect (spec misses intent), Implementation defect (code misses spec, the class formal proofs target under the stated trusted base and zero-FFI scope) or Environmental defect (remote host differs from model).</li>
           <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. Because Stage 1 reached whole-program verification within budget, two conditional follow-ups ran as Stage 1.5: <a href="#stage15-mutation">mutation testing</a> (defects caught only by formal proofs) and <a href="#stage15-evolution">policy evolution</a> (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects were injected into both arms while the spec stayed frozen, which separates real misses from edits that merely invalidate a proof.</li>
-          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Stage 1.5 (done): 72 mutation cells and 30 evolution cells, with blind cross-family audits of the mutation results and the three final proofs. Next conditional gate, not started: offline shadow replay (Stage 2, nothing enforced).</li>
+          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Stage 1.5 (done): 72 mutation cells and 30 evolution cells, with blind cross-family audits of the mutation results and the three final proofs. Stage 2 (done, nothing enforced): <a href="#stage2-replay">offline shadow replay</a> of 20,559 real frames per build with 0 divergences, and an evaluation of <a href="#stage2-maraca">Maraca</a>, both audited blind by another model family.</li>
           <li><strong>Three scorecards:</strong> compatibility (match Go on every vector, never looser than the C# floor); security with a blind spec audit (false allows, missed secret denials, overblocking, Spec vs. Intent gaps); productivity (the five costs).</li>
-          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026, followed by both Stage 1.5 follow-ups.</li>
+          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026, followed by both Stage 1.5 follow-ups and Stage 2.</li>
         </ul></div></details>
 
         <details class="drawer" id="filter-scope"><summary>Why only the filter</summary><div class="dbody">
