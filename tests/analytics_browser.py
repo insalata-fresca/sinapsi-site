@@ -126,12 +126,48 @@ def verify(browser, server):
         assert all("cookie" not in {k.lower() for k in headers} and "private-marker" not in str((url, headers, raw))
                    for _, url, headers, raw in server.received)
     assert len(notices) == 1
-    for tag, x_referer, x_origin in (("x", "https://x.com/example/status/123", "https://x.com"),
-                                     ("tco", "https://t.co/private-marker", "https://t.co")):
+    for tag, x_referer, x_origin in (
+        ("x", "https://x.com/example/status/123", "https://x.com"),
+        ("tco", "https://t.co/private-marker", "https://t.co"),
+        ("gh", "https://github.com/alt-research/awesome-rattle/issues/58?private-marker=1", "https://github.com"),
+        ("rattle", "https://rattle.to/docs/private-marker", "https://rattle.to"),
+        ("hn", "https://news.ycombinator.com/item?id=12345", "https://news.ycombinator.com"),
+    ):
         server.received.clear()
         page.goto(SITE + f"/rattle-corridor-experiment.html?private-marker={tag}#frag", referer=x_referer)
         check_posts([dict(url="/rattle-corridor-experiment.html", referrer=x_origin)])
         assert all("private-marker" not in str(r) for r in server.received)
+    for tag, bad_referer in (
+        ("self", SITE + "/index.html"),
+        ("priv", "https://node.private/private-marker"),
+        ("ip", "https://192.0.2.1/private-marker"),
+        ("http", "http://github.com/private-marker"),
+        ("ts", "https://node.ts.net/private-marker"),
+    ):
+        server.received.clear()
+        page.goto(SITE + f"/rattle-corridor-experiment.html?private-marker=bad-{tag}#frag", referer=bad_referer)
+        check_posts([dict(url="/rattle-corridor-experiment.html")])
+        assert all("private-marker" not in str(r) for r in server.received)
+    server.received.clear()
+    page.goto(SITE + "/rattle-corridor-experiment.html")
+    check_posts([dict(url="/rattle-corridor-experiment.html")])
+    page.locator(f'a[href="{GITHUB}sinapsi-site/issues"]').first.click()
+    check_posts([dict(url="/rattle-corridor-experiment.html")])
+    page.goto(SITE + "/rattle-corridor-experiment.html?src=sshgw")
+    check_posts([dict(url="/rattle-corridor-experiment.html"), dict(url="/rattle-corridor-experiment.html")])
+    page.locator(f'a[href^="{GITHUB}sinapsi-sshgw/"]').first.click()
+    check_posts([
+        dict(url="/rattle-corridor-experiment.html"),
+        dict(url="/rattle-corridor-experiment.html"),
+        dict(url="/rattle-corridor-experiment.html", name="github_click", data={"repo": "sinapsi-sshgw"}),
+    ])
+    # Unlisted essays under sinapsi-design must not be misclassified as github_click.
+    server.received.clear()
+    page.goto(SITE + "/cervello.html")
+    check_posts([dict(url="/cervello.html")])
+    page.locator(f'.last a[href="{GITHUB}sinapsi-design/blob/main/21-the-private-memory-plane.md"]').click()
+    page.wait_for_timeout(150)
+    check_posts([dict(url="/cervello.html")])
     server.received.clear()
     page.goto(SITE + "/?" + CAMPAIGN + "&private-marker=x#private-marker", referer="https://www.linkedin.com/private-marker")
     landing = dict(url="/?" + CAMPAIGN, referrer="https://www.linkedin.com")

@@ -35,7 +35,7 @@
   }
 
   const github = 'https://github.com/insalata-fresca/';
-  const repoLabels = new Set(['sinapsi-design', 'sinapsi-mcp']);
+  const repoLabels = new Set(['sinapsi-design', 'sinapsi-mcp', 'sinapsi-sshgw']);
   const essayLabels = new Set([
     '01-documentation-that-cannot-lie', '02-grounding-the-agent', '03-the-trust-plane',
     '05-journey-first-design', '09-missions-not-chats', '10-the-tool-plane',
@@ -43,8 +43,62 @@
     '14-four-blocks', '15-thin-applications', '16-the-data-spine', '17-the-knowledge-service',
     '18-honest-labels', '19-the-control-room', '20-field-lessons',
   ]);
-  const repos = new Map([...repoLabels].map(repo => [github + repo, repo]));
   const essays = new Map([...essayLabels].map(slug => [github + 'sinapsi-design/blob/main/' + slug + '.md', slug]));
+  const publicHost = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63})$/;
+  const publicTlds = new Set([
+    'ac', 'academy', 'ag', 'ai', 'am', 'app', 'ar', 'art', 'at', 'au', 'audio',
+    'be', 'bg', 'biz', 'blog', 'book', 'br', 'build', 'bz', 'bzh',
+    'ca', 'cafe', 'cat', 'cc', 'ch', 'chat', 'cl', 'cloud', 'club', 'co', 'codes', 'com', 'community', 'cx', 'cymru', 'cz',
+    'de', 'design', 'dev', 'diy', 'dk', 'docs',
+    'edu', 'ee', 'email', 'engineering', 'es', 'eu', 'eus',
+    'fi', 'fm', 'forum', 'foundation', 'fr', 'fun', 'fyi',
+    'gal', 'gg', 'gov', 'gr', 'gs',
+    'help', 'hk', 'hn', 'hr', 'hu',
+    'id', 'ie', 'il', 'im', 'in', 'info', 'ink', 'institute', 'io', 'is', 'it',
+    'jp',
+    'kr', 'kz',
+    'la', 'lc', 'life', 'link', 'live', 'lol', 'lt', 'lu', 'lv', 'ly',
+    'md', 'me', 'media', 'mn', 'moe', 'ms', 'music', 'mx', 'my',
+    'net', 'network', 'news', 'nl', 'no', 'nu', 'nz',
+    'one', 'online', 'ooo', 'org', 'ovh',
+    'page', 'pe', 'ph', 'pk', 'pl', 'press', 'pro', 'pt', 'pub', 'py',
+    're', 'read', 'ro', 'rs', 'run',
+    'sc', 'science', 'scot', 'se', 'sg', 'sh', 'si', 'site', 'sk', 'so', 'social', 'software', 'space', 'st', 'studio', 'support', 'sx', 'systems',
+    'tc', 'tech', 'tf', 'th', 'tk', 'tl', 'tm', 'to', 'today', 'tools', 'top', 'tr', 'tv', 'tw',
+    'ua', 'uk', 'university', 'us',
+    'vc', 'vg', 'video', 'vip', 'vn',
+    'wiki', 'win', 'work', 'world', 'ws', 'wtf',
+    'xyz', 'yt', 'za',
+  ]);
+  const blockedDomains = [
+    'insalata-fresca.ch', 'ts.net', 'nip.io', 'sslip.io', 'xip.io',
+    'localtest.me', 'lvh.me', 'vcap.me', 'example.com', 'example.net', 'example.org',
+  ];
+  function publicReferrerOrigin(raw) {
+    try {
+      const u = new URL(raw);
+      const h = u.hostname;
+      if (u.protocol !== 'https:' || u.port || !h || h.length > 253) return null;
+      const m = publicHost.exec(h);
+      if (!m || !publicTlds.has(m[1])) return null;
+      if (blockedDomains.some(d => h === d || h.endsWith('.' + d))) return null;
+      return u.origin;
+    } catch {
+      return null;
+    }
+  }
+  function repoFor(href) {
+    try {
+      const u = new URL(href);
+      if (u.origin !== 'https://github.com') return null;
+      const parts = u.pathname.split('/').filter(Boolean);
+      if (parts[0] !== 'insalata-fresca' || parts.length < 2 || !repoLabels.has(parts[1])) return null;
+      if (parts[1] === 'sinapsi-design' && parts[2] === 'blob' && parts[3] === 'main' && (parts[4] || '').endsWith('.md')) return null;
+      return parts[1];
+    } catch {
+      return null;
+    }
+  }
 
   const campaign = new URLSearchParams('utm_source=linkedin&utm_medium=social&utm_campaign=paper-launch');
   const query = new URLSearchParams(location.search);
@@ -52,8 +106,8 @@
     query.getAll(key).length === 1 && query.get(key) === value);
   const page = { website, hostname, url: tagged ? path + '?' + campaign : path };
   if (document.referrer) {
-    const origin = new URL(document.referrer).origin;
-    if (['https://www.linkedin.com', 'https://linkedin.com', 'https://x.com', 'https://t.co'].includes(origin)) page.referrer = origin;
+    const refOrigin = publicReferrerOrigin(document.referrer);
+    if (refOrigin) page.referrer = refOrigin;
   }
 
   // Reconstruct every envelope before fetch, including automatic pageviews.
@@ -80,8 +134,9 @@
       window.umami?.track('contact_click');
     } else if (essays.has(link.href)) {
       window.umami?.track('essay_click', { essay_slug: essays.get(link.href) });
-    } else if (repos.has(link.href)) {
-      window.umami?.track('github_click', { repo: repos.get(link.href) });
+    } else {
+      const repo = repoFor(link.href);
+      if (repo) window.umami?.track('github_click', { repo });
     }
   }
   document.addEventListener('click', trackLink);
