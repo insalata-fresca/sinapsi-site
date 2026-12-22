@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done, Stage 1 running (4 models x 2 arms).">
+<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen 564-line spec, in Rust with tests and in Rattle with compiler-checked proofs. All 6/6 builds passed 206,493/206,493 checks; all 3 Rattle builds verified with 0 user axioms and 0 FFI at 2.34x-6.74x wall-clock, 0.85x-1.26x reading lines, and audit caveats in every proof.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab experiment: AI agents build one small real filter from Sinapsi twice from the same written rules, in Rust with tests and in Rattle with compiler-checked proofs, to decide whether formal proofs earn a place for the smallest critical pieces. A benchmark, not a production upgrade. Stage 0 done, Stage 1 running (4 models x 2 arms).">
+<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen 564-line spec, in Rust with tests and in Rattle with compiler-checked proofs. All 6/6 builds passed 206,493/206,493 checks; all 3 Rattle builds verified with 0 user axioms and 0 FFI at 2.34x-6.74x wall-clock, 0.85x-1.26x reading lines, and audit caveats in every proof.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -82,7 +82,7 @@ ul, ol { margin: 0; padding: 0; }
 /* sections */
 .sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
-.sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 26ch; }
+.sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 28ch; }
 .lead { margin-top: 14px; max-width: 66ch; color: var(--ink2); font-size: 17px; }
 .body { margin-top: 10px; color: var(--ink2); max-width: 66ch; }
 
@@ -92,15 +92,7 @@ ul, ol { margin: 0; padding: 0; }
 .deephero .by { margin-top: 18px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); max-width: 72ch; }
 .crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
 
-/* figures */
-.figs { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 820px; }
-@media (max-width: 640px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fig { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
-.fig b { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; }
-.fig span { font-size: 14px; color: var(--ink2); line-height: 1.4; }
-
 /* diagrams */
-.archwrap { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
 .dg { width: 100%; height: auto; display: block; }
 .dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
 .dg .can { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
@@ -114,39 +106,16 @@ ul, ol { margin: 0; padding: 0; }
 .dg-wide { display: none; }
 @media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
 
-.read { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-@media (max-width: 760px) { .read { grid-template-columns: minmax(0, 1fr); } }
-.read li { padding-block: 14px; border-top: 1px solid var(--line); display: grid; gap: 3px; }
-.read li:first-child, .read li:nth-child(2) { border-top: 0; padding-top: 0; }
-@media (max-width: 760px) { .read li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
-.read b { font-family: var(--font-display); font-size: 17.5px; font-weight: 600; }
-.read span { color: var(--ink2); font-size: 14.5px; }
-
-/* cards & seams */
-.seams { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 860px) { .seams { grid-template-columns: minmax(0, 1fr); } }
-.seam { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--i-t); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
-.seam.a { border-top-color: var(--a-t); }
-.seam h3 { font-size: 18px; } .seam p { font-size: 14.5px; color: var(--ink2); }
-.seam .tag, .bacol .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-
-.ba { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 860px; }
-@media (max-width: 640px) { .ba { grid-template-columns: minmax(0, 1fr); } }
-.bacol { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; align-content: start; }
-.bacol h3 { font-size: 18px; }
-.bacol ul { list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: var(--ink2); }
-.bacol li { padding-left: 16px; position: relative; }
-.bacol li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--ink2); }
-
 /* tables */
 .tbl { margin-top: 22px; overflow-x: auto; }
-.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14.5px; }
-.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
-.tbl td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
-.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; color: var(--ink); width: 22%; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.tbl td.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
 
 /* notes */
-.notes { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.notes { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 760px) { .notes { grid-template-columns: minmax(0, 1fr); } }
 .note { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; }
 .note h3 { font-size: 18px; }
@@ -154,13 +123,8 @@ ul, ol { margin: 0; padding: 0; }
 .note .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--t-t); text-transform: uppercase; letter-spacing: 0.04em; }
 .note .tag.mac { color: var(--a-t); }
 .note .tag.mix { color: var(--i-t); }
+.note .tag.act { color: var(--act); }
 .note strong { color: var(--ink); font-weight: 600; }
-
-.limits { margin-top: 20px; background: var(--a-b); border: 1px solid var(--a-t); border-radius: 8px; padding: 22px; max-width: 780px; }
-.limits h3 { font-size: 19px; color: var(--a-t); }
-.limits ul { list-style: none; display: grid; gap: 8px; margin-top: 12px; color: var(--ink2); font-size: 15px; }
-.limits li { padding-left: 16px; position: relative; }
-.limits li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--a-t); }
 
 .last { margin-top: 18px; display: grid; gap: 10px; max-width: 640px; }
 .last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
@@ -169,102 +133,53 @@ ul, ol { margin: 0; padding: 0; }
 footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
 
-/* additions for the personal-plane and field-study pages */
-.dg .liv { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
-.dg .gat { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; stroke-dasharray: 5 3; }
+/* shared SVG helpers */
 .dg .acc { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
-.dg .shr { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
-.dg .vau { fill: var(--i-b); stroke: var(--i-t); stroke-width: 1.5; }
-.dg .zone { fill: none; stroke: var(--t-t); stroke-width: 2; }
-.dg .wall { stroke: var(--r-t); stroke-width: 3; stroke-linecap: round; }
 .dg .ti.i { fill: var(--i-t); } .dg .ti.r { fill: var(--r-t); }
 .dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
 .dg .ti2.k { fill: var(--t-t); } .dg .ti2.a { fill: var(--a-t); } .dg .ti2.c { fill: var(--act); } .dg .ti2.i { fill: var(--i-t); }
-.dg .lb.r { fill: var(--r-t); } .dg .lb.k { fill: var(--t-t); } .dg .lb.a { fill: var(--a-t); } .dg .lb.c { fill: var(--act); }
-.dg .ar { stroke: var(--act); stroke-width: 1.7; fill: none; }
-.dg .ar.i { stroke: var(--i-t); } .dg .ar.k { stroke: var(--t-t); } .dg .ar.a { stroke: var(--a-t); }
-.dg .ar.d { stroke-dasharray: 5 4; }
-.dg .no { stroke: var(--r-t); stroke-width: 1.7; fill: none; stroke-dasharray: 4 4; }
+.dg .lb.r { fill: var(--r-t); } .dg .lb.k { fill: var(--t-t); } .dg .lb.a { fill: var(--a-t); } .dg .lb.c { fill: var(--act); } .dg .lb.i { fill: var(--i-t); }
 .dg .ax { stroke: var(--line); stroke-width: 1; }
 .dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
 .dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
 .dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
-.dg .wh { stroke-width: 2; }
-.dg .go { fill: var(--act); stroke: var(--act); } .dg .cs { fill: var(--d-t); stroke: var(--d-t); }
-.dg .gol { stroke: var(--act); } .dg .csl { stroke: var(--d-t); }
-.dg .ref { stroke: var(--a-t); stroke-width: 1.6; stroke-dasharray: 4 3; }
-.dg .reft { font: 500 10.5px var(--font-mono); fill: var(--a-t); }
-.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.dg .bar-rust { fill: var(--act); }
+.dg .bar-l1 { fill: var(--t-t); }
+.dg .bar-l4 { fill: var(--i-t); }
+.legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
-.legend i.dash { border-style: dashed; }
-.board { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); } }
-.bcol { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 8px; padding: 14px; display: grid; gap: 8px; align-content: start; }
-.bcol h3 { font-size: 17px; } .bcol > p { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
-.bcol ul { list-style: none; display: grid; gap: 6px; }
-.bcol li { font-size: 14px; line-height: 1.4; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink2); }
-.bcol li b { color: var(--ink); font-weight: 600; }
-.meters { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 760px) { .meters { grid-template-columns: minmax(0, 1fr); } }
-.meter { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; align-content: start; }
-.meter h3 { font-size: 18px; }
-.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 14.5px; color: var(--ink2); }
-.mrow b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink); }
-.pips { grid-column: 1 / -1; display: flex; gap: 2px; }
-.pips i { height: 10px; flex: 1; min-width: 2px; border-radius: 2px; background: var(--g-b); border: 1px solid var(--line); }
-.pips i.y { background: var(--t-t); border-color: var(--t-t); } .pips i.n { background: var(--a-b); border-color: var(--a-t); }
-.pips i.c { background: var(--ink2); border-color: var(--ink2); }
-.pts { list-style: none; display: grid; gap: 12px; margin-top: 16px; max-width: 70ch; }
-.pts li { padding-left: 18px; position: relative; color: var(--ink2); }
-.pts li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--act); }
-.pts strong { color: var(--ink); font-weight: 600; }
-.steps { list-style: none; counter-reset: s; margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
-.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.steps b { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; }
-.steps span { color: var(--ink2); font-size: 14.5px; }
-.fig.go { border-top-color: var(--act); } .fig.cs { border-top-color: var(--d-t); } .fig.rec { border-top-color: var(--a-t); } .fig.gap { border-top-color: var(--muted); }
-.fig small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-.small { margin-top: 18px; color: var(--muted); font-size: 14.5px; max-width: 66ch; }
-.chipsrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.chipsrow code, .chipsrow span { font-family: var(--font-mono); font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink2); }
-.tbl td.num { font-family: var(--font-mono); font-size: 13.5px; white-space: nowrap; }
-.tbl.plain td:first-child { width: auto; }
 code { font-family: var(--font-mono); font-size: 0.88em; }
+
 /* rattle-corridor-experiment */
-#experiment { padding-top: 6px; }
-#experiment .dg-tall, #experiment .dg-wide { margin-top: 10px; }
+#results { padding-top: 10px; }
+#results .stage { margin-top: 0; }
+#results .stage > .tabs { margin-top: 0; }
+#results .dg-tall, #results .dg-wide { margin-top: 10px; }
 .dg .bench { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
 .dg .qn { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .deephero .sub + .sub { margin-top: 10px; }
-.decide { margin-top: 14px; max-width: 860px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 18px 22px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.decide { margin-top: 14px; max-width: 860px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 18px 22px; font-size: 17.5px; line-height: 1.5; color: var(--ink); }
 #decision .body { margin-top: 14px; }
 .badge.nx { color: var(--act); background: var(--act-tint); }
-.road { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 860px; }
+.road { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 860px; }
 @media (max-width: 640px) { .road { grid-template-columns: minmax(0, 1fr); } }
-.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; font-size: 15px; line-height: 1.45; color: var(--ink2); }
+.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.4; color: var(--ink2); }
 .road li.rd-pass { --c: var(--t-t); }
-.road li.rd-next { --c: var(--act); }
-.road b { font-family: var(--font-display); font-size: 17px; color: var(--ink); }
-.road .badge { justify-self: start; }
-.road.live { margin-top: 14px; }
-.road.live li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
-.road.live .badge { flex: none; }
-.road.live b { font-size: inherit; }
-#fits .takeaways { margin-top: 0; }
-#fits .limits { margin-top: 22px; }
+.road .badge { flex: none; }
+.road b { font-family: var(--font-display); color: var(--ink); }
+#fits .limits { margin-top: 0; }
 #more .drawers { margin-top: 12px; }
-.dbody .tbl table { min-width: 560px; }
-.slot { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; margin-top: 12px; }
+.dbody .tbl table { min-width: 640px; }
+.dbody .tbl.compact table { min-width: 520px; }
+.slot { border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; margin-top: 4px; }
 .slot b { font-family: var(--font-display); color: var(--ink); }
 @media (max-width: 480px) {
   .deephero.man2 { padding-top: 22px; }
   .deephero.man2 h1 { font-size: 27px; }
   .deephero.man2 .sub { font-size: 16px; margin-top: 10px; }
-  .decide { font-size: 16.5px; padding: 14px 16px; }
+  .decide { font-size: 16px; padding: 14px 16px; }
+  #results .tabs [role="tab"] { padding: 8px 10px; font-size: 13px; }
 }
 </style>
 <link rel="stylesheet" href="stage.css">
@@ -275,108 +190,347 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 <div class="wrap deep">
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a></nav></header>
   <main>
-    <section class="deephero man2"><div class="eyebrow">Lab experiment &middot; Stage 1 running</div><h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1><p class="sub">AI agents write code faster than people can read it. Tests only check written cases. Anthropic's research language Rattle adds proofs, shifting review to written rules.</p><p class="sub">I test Sinapsi's filter: it checks secret paths, labels SSH commands safe (<code>ip route show</code>) or risky (<code>ip link set</code>). Agents build it twice: Rust with tests, Rattle with proofs.</p>
-      <ul class="road live" aria-label="Live status"><li class="rd-pass"><span class="badge run">Done</span> <span><b>Stage 0:</b> 4h 07m bootstrap, 9/9 checks</span></li> <li class="rd-next"><span class="badge nx">Running</span> <span><b>Stage 1:</b> spec frozen, 4 models x 2 arms (no results yet)</span></li></ul></section>
-
-    <section class="sec tight" id="experiment" aria-label="The experiment at a glance">
-      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 876" role="img" aria-label="The experiment at a glance, tall layout. The same written rules, agents and budget feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both are tested on live Go behaviour, 21,047 legacy cases from the old C# version, and new unseen cases. Four questions come out: how often does the proof pass while the rule was wrong, does tested Rust fail where proved Rattle holds, how much must a human still read in lines and minutes, and what extra cost to build and update rules."><defs><marker id="v1ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="box" x="70" y="4" width="260" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">Same written rules</text><text class="su" x="200" y="50" text-anchor="middle">Same agents, same budget</text>
-        <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#v1ta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#v1ta)"/>
-        <rect class="acc" x="4" y="96" width="190" height="92" rx="8"/><text class="lb c" x="16" y="118">ARM A</text><text class="ti2" x="16" y="142">Rust</text><text class="su" x="16" y="164">Normal tests + fuzzing</text>
-        <rect class="ops" x="206" y="96" width="190" height="92" rx="8"/><text class="lb i" x="218" y="118">ARM B</text><text class="ti2 i" x="218" y="142">Rattle</text><text class="su" x="218" y="164">Compiler-checked proof</text>
-        <path class="ln" d="M100 188 L100 216" marker-end="url(#v1ta)"/><path class="ln" d="M300 188 L300 216" marker-end="url(#v1ta)"/>
-        <rect class="bench" x="4" y="220" width="392" height="230" rx="10"/><text class="lb" x="16" y="242">BOTH TESTED ON</text>
-        <rect class="run" x="16" y="254" width="368" height="56" rx="8"/><text class="ti2" x="28" y="278">Live Go behaviour</text><text class="su" x="28" y="298">The filter running today</text>
-        <rect class="box" x="16" y="318" width="368" height="56" rx="8"/><text class="ti2" x="28" y="342">21,047 legacy cases</text><text class="su" x="28" y="362">From the old C# version</text>
-        <rect class="box" x="16" y="382" width="368" height="56" rx="8"/><text class="ti2" x="28" y="406">New unseen cases</text><text class="su" x="28" y="426">Written after the rules froze</text>
-        <path class="ln" d="M200 450 L200 480" marker-end="url(#v1ta)"/><text class="lb" x="4" y="498">4 QUESTIONS</text>
-        <rect class="qn" x="4" y="508" width="392" height="84" rx="8"/><text class="lb" x="16" y="528">QUESTION 1</text><text class="ti2" x="16" y="552">How often does the proof pass</text><text class="ti2" x="16" y="572">while the rule was wrong?</text>
-        <rect class="qn" x="4" y="600" width="392" height="84" rx="8"/><text class="lb" x="16" y="620">QUESTION 2</text><text class="ti2" x="16" y="644">Does tested Rust fail where</text><text class="ti2" x="16" y="664">proved Rattle holds?</text>
-        <rect class="qn" x="4" y="692" width="392" height="84" rx="8"/><text class="lb" x="16" y="712">QUESTION 3</text><text class="ti2" x="16" y="736">How much must a human still read</text><text class="ti2" x="16" y="756">(lines and minutes)?</text>
-        <rect class="qn" x="4" y="784" width="392" height="84" rx="8"/><text class="lb" x="16" y="804">QUESTION 4</text><text class="ti2" x="16" y="828">What extra cost to build</text><text class="ti2" x="16" y="848">and update rules?</text>
-      </svg></div>
-      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 392" role="img" aria-label="The experiment at a glance, wide layout. From the left, the same written rules, agents and budget feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both are tested on live Go behaviour, 21,047 legacy cases from the old C# version, and new unseen cases. On the right, four questions: how often does the proof pass while the rule was wrong, does tested Rust fail where proved Rattle holds, how much must a human still read in lines and minutes, and what extra cost to build and update rules."><defs><marker id="v1wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
-        <rect class="box" x="4" y="146" width="150" height="100" rx="8"/><text class="ti2" x="16" y="174">Same written</text><text class="ti2" x="16" y="192">rules</text><text class="su" x="16" y="216">Same agents,</text><text class="su" x="16" y="232">same budget</text>
-        <path class="ln" d="M154 184 C172 184 172 106 186 106" marker-end="url(#v1wa)"/><path class="ln" d="M154 208 C172 208 172 286 186 286" marker-end="url(#v1wa)"/>
-        <rect class="acc" x="190" y="50" width="190" height="112" rx="8"/><text class="lb c" x="202" y="74">ARM A</text><text class="ti2" x="202" y="102">Rust</text><text class="su" x="202" y="126">Normal tests + fuzzing</text>
-        <rect class="ops" x="190" y="230" width="190" height="112" rx="8"/><text class="lb i" x="202" y="254">ARM B</text><text class="ti2 i" x="202" y="282">Rattle</text><text class="su" x="202" y="306">Compiler-checked proof</text>
-        <path class="ln" d="M380 106 L408 106" marker-end="url(#v1wa)"/><path class="ln" d="M380 286 L408 286" marker-end="url(#v1wa)"/>
-        <rect class="bench" x="412" y="8" width="250" height="376" rx="10"/><text class="lb" x="428" y="32">BOTH TESTED ON</text>
-        <rect class="run" x="424" y="48" width="226" height="92" rx="8"/><text class="ti2" x="436" y="76">Live Go behaviour</text><text class="su" x="436" y="100">The filter running today</text><text class="su" x="436" y="118">The one to match</text>
-        <rect class="box" x="424" y="152" width="226" height="92" rx="8"/><text class="ti2" x="436" y="180">21,047 legacy cases</text><text class="su" x="436" y="204">From the old C# version</text><text class="su" x="436" y="222">Historical, already recorded</text>
-        <rect class="box" x="424" y="256" width="226" height="116" rx="8"/><text class="ti2" x="436" y="284">New unseen cases</text><text class="su" x="436" y="308">Written after the rules froze</text><text class="su" x="436" y="326">Safe, risky and forbidden</text>
-        <path class="ln" d="M662 196 C680 196 680 83 696 83" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 169 696 169" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 255 696 255" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 341 696 341" marker-end="url(#v1wa)"/>
-        <text class="lb" x="704" y="32">4 QUESTIONS</text>
-        <rect class="qn" x="700" y="44" width="296" height="78" rx="8"/><text class="lb" x="712" y="64">QUESTION 1</text><text class="ti2" x="712" y="86">How often does the proof pass</text><text class="ti2" x="712" y="106">while the rule was wrong?</text>
-        <rect class="qn" x="700" y="130" width="296" height="78" rx="8"/><text class="lb" x="712" y="150">QUESTION 2</text><text class="ti2" x="712" y="172">Does tested Rust fail where</text><text class="ti2" x="712" y="192">proved Rattle holds?</text>
-        <rect class="qn" x="700" y="216" width="296" height="78" rx="8"/><text class="lb" x="712" y="236">QUESTION 3</text><text class="ti2" x="712" y="258">How much must a human still read</text><text class="ti2" x="712" y="278">(lines and minutes)?</text>
-        <rect class="qn" x="700" y="302" width="296" height="78" rx="8"/><text class="lb" x="712" y="322">QUESTION 4</text><text class="ti2" x="712" y="344">What extra cost to build</text><text class="ti2" x="712" y="364">and update rules?</text>
-      </svg></div>
-      <p class="cap">Go is the live filter to match; a legacy C# version supplies 21,047 historical cases; Rust and Rattle are the two arms I compare.</p>
-      <p class="provline">By Stefano Ursino, December 2026. Live lab log.</p>
+    <section class="deephero man2">
+      <div class="eyebrow">Stage 1 done &middot; 22 Dec 2026</div>
+      <h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1>
+      <p class="sub">Three AI families built one pure policy filter twice from a frozen 564-line spec: Rust with tests and Rattle with whole-program proofs. All six passed 206,493 checks, but Rattle took 2.34x-6.74x as long, gave no consistent reading reduction, and drew audit caveats in every proof, so Stage 1 alone does not justify adoption.</p>
+      <ul class="road" aria-label="Experiment status">
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 0:</b> 4h 07m, <code>3237c1496bb7</code></span></li>
+        <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1:</b> 3x2 blind (Opus 5.6, Astra 6.3, Gemini 4 Neon, high effort, 3h cap; Grok dropped)</span></li>
+      </ul>
     </section>
 
-    <section class="sec tight" id="decision" aria-labelledby="dc-h"><h2 id="dc-h">How I decide</h2>
-      <p class="decide">If tested Rust fails on unseen cases where proved Rattle holds, at most 3x total build and rule-change cost and at most 2x human reading time (lines and minutes), agent-written formal proofs earn a follow-up for the smallest critical pieces of Sinapsi. Otherwise I stay on tested Rust and Go, and publish why.</p>
-      <p class="body">Today this pure filter blocks secret-path reads while only observing and logging general command labels. Both arms run strictly offline in this lab benchmark without touching live enforcement.</p>
+    <section class="sec tight" id="results" aria-label="Stage 1 empirical benchmark results">
+      <div class="stage wide" data-tabscope>
+        <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-stage1" aria-controls="p-stage1">Stage 1 results (3x2)</button>
+          <button type="button" role="tab" id="t-design" aria-controls="p-design">Experiment design</button>
+        </div>
+
+        <div role="tabpanel" id="p-stage1" aria-labelledby="t-stage1" data-default>
+          <h3 class="tabh">Stage 1 results</h3>
+
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 412" role="img" aria-label="Stage 1 3x2 benchmark results, wide layout. Left panel shows wall-clock build time in minutes: Claude Opus 5.6 took 16m 39s in Rust, 15m 46s in Rattle L1, and 38m 58s (2.34x) in Rattle final (L4); GPT-6.3 Astra took 6m 59s in Rust, 5m 42s in Rattle L1, and 32m 37s (4.67x) in Rattle final (L3/L4, I1-I4 via L3); Gemini 4 Neon took 8m 34s in Rust, 9m 26s in Rattle L1+L2, and 57m 46s (6.74x) in Rattle final (L4). Right panel compares binary sizes (171 vs 1,152 KB, 151 vs 608 KB, 160 vs 390 KB), formal-to-Rust reading line ratios (0.85x-1.03x, 1.26x, 1.04x), and independent blind audit verdicts: L4 with caveats for Opus (weak flush rule, 108/113 cached), L3/L4 with caveats for Astra (DP glob and binary search, I1-I4 via L3), and L4 with caveats for Neon (hollow exit-2 rule). All 3 Rattle builds had 0 user axioms and 0 FFI; all 6 builds passed 206,493 checks.">
+            <text class="lb" x="4" y="18">STAGE 1 · 3X2 BLIND MATRIX (3H CAP)</text>
+
+            <rect class="box" x="4" y="30" width="580" height="376" rx="10"/>
+            <text class="lb" x="20" y="56">BUILD WALL-CLOCK TIME (MINUTES)</text>
+            <line class="ax" x1="118" y1="68" x2="118" y2="356"/>
+            <line class="ax" x1="200.5" y1="68" x2="200.5" y2="356"/>
+            <line class="ax" x1="283" y1="68" x2="283" y2="356"/>
+            <line class="ax" x1="365.5" y1="68" x2="365.5" y2="356"/>
+            <line class="ax" x1="448" y1="68" x2="448" y2="356"/>
+            <text class="tk" x="118" y="376" text-anchor="middle">0m</text>
+            <text class="tk" x="200.5" y="376" text-anchor="middle">15m</text>
+            <text class="tk" x="283" y="376" text-anchor="middle">30m</text>
+            <text class="tk" x="365.5" y="376" text-anchor="middle">45m</text>
+            <text class="tk" x="448" y="376" text-anchor="middle">60m</text>
+            <line class="ln" x1="118" y1="68" x2="118" y2="356"/>
+
+            <text class="ti2" x="20" y="106">Claude</text>
+            <text class="ti2" x="20" y="124">Opus 5.6</text>
+            <text class="su" x="20" y="142">Anthropic</text>
+            <rect class="bar-rust" x="118" y="82" width="91.6" height="18" rx="3"/><text class="rv" x="216" y="95">16m 39s (1.00x)</text>
+            <rect class="bar-l1" x="118" y="106" width="86.7" height="18" rx="3"/><text class="rv" x="211" y="119">15m 46s (L1)</text>
+            <rect class="bar-l4" x="118" y="130" width="214.3" height="18" rx="3"/><text class="rv" x="339" y="143">38m 58s (2.34x)</text>
+
+            <line class="ax" x1="20" y1="164" x2="568" y2="164"/>
+            <text class="ti2" x="20" y="202">GPT-6.3</text>
+            <text class="ti2" x="20" y="220">Astra</text>
+            <text class="su" x="20" y="238">OpenAI</text>
+            <rect class="bar-rust" x="118" y="178" width="38.4" height="18" rx="3"/><text class="rv" x="163" y="191">6m 59s (1.00x)</text>
+            <rect class="bar-l1" x="118" y="202" width="31.4" height="18" rx="3"/><text class="rv" x="156" y="215">5m 42s (L1)</text>
+            <rect class="bar-l4" x="118" y="226" width="179.4" height="18" rx="3"/><text class="rv" x="304" y="239">32m 37s (4.67x)</text>
+
+            <line class="ax" x1="20" y1="260" x2="568" y2="260"/>
+            <text class="ti2" x="20" y="298">Gemini 4</text>
+            <text class="ti2" x="20" y="316">Neon</text>
+            <text class="su" x="20" y="334">Google</text>
+            <rect class="bar-rust" x="118" y="274" width="47.1" height="18" rx="3"/><text class="rv" x="172" y="287">8m 34s (1.00x)</text>
+            <rect class="bar-l1" x="118" y="298" width="51.9" height="18" rx="3"/><text class="rv" x="176" y="311">9m 26s (L1+L2)</text>
+            <rect class="bar-l4" x="118" y="322" width="317.7" height="18" rx="3"/><text class="rv" x="442" y="335">57m 46s (6.74x)</text>
+
+            <rect class="box" x="598" y="30" width="398" height="376" rx="10"/>
+            <text class="lb" x="614" y="56">ELF SIZE</text>
+            <text class="lb" x="722" y="56">READING RATIO</text>
+            <text class="lb" x="844" y="56">BLIND AUDIT</text>
+
+            <text class="ti2" x="614" y="106">171 KB</text>
+            <text class="su" x="614" y="124">vs 1,152 KB</text>
+            <text class="tk" x="614" y="142">0 vs 0 dyn</text>
+            <text class="ti2" x="722" y="106">0.85x-1.03x</text>
+            <text class="su" x="722" y="124">756-912 vs 889</text>
+            <text class="tk" x="722" y="142">formal / Rust</text>
+            <rect class="shd" x="844" y="84" width="136" height="24" rx="5"/>
+            <text class="tg shd" x="912" y="100" text-anchor="middle">L4 CAVEATS</text>
+            <text class="su" x="844" y="125">Weak flush rule</text>
+            <text class="tk" x="844" y="142">108/113 cached</text>
+
+            <line class="ax" x1="614" y1="164" x2="980" y2="164"/>
+            <text class="ti2" x="614" y="202">151 KB</text>
+            <text class="su" x="614" y="220">vs 608 KB</text>
+            <text class="tk" x="614" y="238">0 vs 3 dyn</text>
+            <text class="ti2" x="722" y="202">1.26x lines</text>
+            <text class="su" x="722" y="220">~619 vs 492</text>
+            <text class="tk" x="722" y="238">1.66x bytes</text>
+            <rect class="shd" x="844" y="180" width="136" height="24" rx="5"/>
+            <text class="tg shd" x="912" y="196" text-anchor="middle">L3/L4 CAVEATS</text>
+            <text class="su" x="844" y="221">DP glob &amp; bsearch</text>
+            <text class="tk" x="844" y="238">I1-I4 via L3</text>
+
+            <line class="ax" x1="614" y1="260" x2="980" y2="260"/>
+            <text class="ti2" x="614" y="298">160 KB</text>
+            <text class="su" x="614" y="316">vs 390 KB</text>
+            <text class="tk" x="614" y="334">0 vs 2 dyn</text>
+            <text class="ti2" x="722" y="298">1.04x lines</text>
+            <text class="su" x="722" y="316">1,271 vs 1,218</text>
+            <text class="tk" x="722" y="334">1.15x bytes</text>
+            <rect class="shd" x="844" y="276" width="136" height="24" rx="5"/>
+            <text class="tg shd" x="912" y="292" text-anchor="middle">L4 CAVEATS</text>
+            <text class="su" x="844" y="317">Hollow exit-2 rule</text>
+            <text class="tk" x="844" y="334">exit 2 passed</text>
+
+            <text class="tk" x="614" y="370">3 Rattle builds: 0 user axioms, 0 FFI</text>
+            <text class="tk" x="614" y="388">6/6 builds passed 206,493 checks</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 692" role="img" aria-label="Stage 1 3x2 benchmark results, tall layout. Claude Opus 5.6: Rust 16m 39s, Rattle L1 15m 46s, Rattle final (L4) 38m 58s (2.34x), 171 vs 1,152 KB, 0.85x-1.03x reading ratio, L4 with caveats (weak flush rule, 108/113 cached). GPT-6.3 Astra: Rust 6m 59s, Rattle L1 5m 42s, Rattle final (L3/L4, I1-I4 via L3) 32m 37s (4.67x), 151 vs 608 KB, 1.26x reading ratio, L3/L4 with caveats (DP glob and binary search, I1-I4 via L3). Gemini 4 Neon: Rust 8m 34s, Rattle L1+L2 9m 26s, Rattle final (L4) 57m 46s (6.74x), 160 vs 390 KB, 1.04x reading ratio, L4 with caveats (hollow exit-2 rule). All 3 Rattle builds had 0 user axioms and 0 FFI; all 6 builds passed 206,493 checks.">
+            <text class="lb" x="4" y="16">STAGE 1 · 3X2 BLIND MATRIX (3H CAP)</text>
+
+            <rect class="box" x="4" y="28" width="392" height="208" rx="10"/>
+            <text class="ti" x="18" y="56">Claude Opus 5.6</text>
+            <rect class="shd" x="276" y="38" width="108" height="24" rx="5"/>
+            <text class="tg shd" x="330" y="54" text-anchor="middle">L4 CAVEATS</text>
+            <text class="tk" x="18" y="88">Rust</text>
+            <rect class="bar-rust" x="66" y="74" width="53.3" height="17" rx="3"/><text class="rv" x="126" y="87">16m 39s (1.00x)</text>
+            <text class="tk" x="18" y="112">L1</text>
+            <rect class="bar-l1" x="66" y="98" width="50.5" height="17" rx="3"/><text class="rv" x="123" y="111">15m 46s</text>
+            <text class="tk" x="18" y="136">Final</text>
+            <rect class="bar-l4" x="66" y="122" width="124.7" height="17" rx="3"/><text class="rv" x="197" y="135">38m 58s (2.34x)</text>
+            <line class="ax" x1="18" y1="152" x2="382" y2="152"/>
+            <text class="tk" x="18" y="172">ELF SIZE</text><text class="rl" x="18" y="190">171 vs 1,152 KB</text>
+            <text class="tk" x="148" y="172">READING</text><text class="rl" x="148" y="190">0.85x-1.03x</text>
+            <text class="tk" x="252" y="172">AUDIT</text><text class="rl" x="252" y="190">Weak flush rule</text>
+            <text class="su" x="18" y="218">Rattle: 0 user axioms, 0 FFI · 108/113 cached</text>
+
+            <rect class="box" x="4" y="248" width="392" height="208" rx="10"/>
+            <text class="ti" x="18" y="276">GPT-6.3 Astra</text>
+            <rect class="shd" x="262" y="258" width="122" height="24" rx="5"/>
+            <text class="tg shd" x="323" y="274" text-anchor="middle">L3/L4 CAVEATS</text>
+            <text class="tk" x="18" y="308">Rust</text>
+            <rect class="bar-rust" x="66" y="294" width="22.3" height="17" rx="3"/><text class="rv" x="95" y="307">6m 59s (1.00x)</text>
+            <text class="tk" x="18" y="332">L1</text>
+            <rect class="bar-l1" x="66" y="318" width="18.2" height="17" rx="3"/><text class="rv" x="91" y="331">5m 42s</text>
+            <text class="tk" x="18" y="356">Final</text>
+            <rect class="bar-l4" x="66" y="342" width="104.4" height="17" rx="3"/><text class="rv" x="177" y="355">32m 37s (4.67x)</text>
+            <line class="ax" x1="18" y1="372" x2="382" y2="372"/>
+            <text class="tk" x="18" y="392">ELF SIZE</text><text class="rl" x="18" y="410">151 vs 608 KB</text>
+            <text class="tk" x="148" y="392">READING</text><text class="rl" x="148" y="410">1.26x lines</text>
+            <text class="tk" x="252" y="392">AUDIT</text><text class="rl" x="252" y="410">DP glob &amp; bsearch</text>
+            <text class="su" x="18" y="438">Rattle: 0 user axioms, 0 FFI · I1-I4 via L3</text>
+
+            <rect class="box" x="4" y="468" width="392" height="208" rx="10"/>
+            <text class="ti" x="18" y="496">Gemini 4 Neon</text>
+            <rect class="shd" x="276" y="478" width="108" height="24" rx="5"/>
+            <text class="tg shd" x="330" y="494" text-anchor="middle">L4 CAVEATS</text>
+            <text class="tk" x="18" y="528">Rust</text>
+            <rect class="bar-rust" x="66" y="514" width="27.4" height="17" rx="3"/><text class="rv" x="100" y="527">8m 34s (1.00x)</text>
+            <text class="tk" x="18" y="552">L1+L2</text>
+            <rect class="bar-l1" x="66" y="538" width="30.2" height="17" rx="3"/><text class="rv" x="103" y="551">9m 26s</text>
+            <text class="tk" x="18" y="576">Final</text>
+            <rect class="bar-l4" x="66" y="562" width="184.9" height="17" rx="3"/><text class="rv" x="257" y="575">57m 46s (6.74x)</text>
+            <line class="ax" x1="18" y1="592" x2="382" y2="592"/>
+            <text class="tk" x="18" y="612">ELF SIZE</text><text class="rl" x="18" y="630">160 vs 390 KB</text>
+            <text class="tk" x="148" y="612">READING</text><text class="rl" x="148" y="630">1.04x lines</text>
+            <text class="tk" x="252" y="612">AUDIT</text><text class="rl" x="252" y="630">Hollow exit-2 rule</text>
+            <text class="su" x="18" y="658">Rattle: 0 user axioms, 0 FFI · exit 2 passed</text>
+          </svg></div>
+
+          <div class="legend">
+            <span><i style="--c:var(--act);--b:var(--act)"></i>Rust</span>
+            <span><i style="--c:var(--t-t);--b:var(--t-t)"></i>Rattle L1</span>
+            <span><i style="--c:var(--i-t);--b:var(--i-t)"></i>Rattle final</span>
+            <span><i style="--c:var(--a-t);--b:var(--a-b)"></i>Audit: caveats</span>
+          </div>
+          <p class="cap">L1: memory-safe compiled Rattle; L4: independent policy invariants. 42 over-cap excluded from C# (0 loosenings). <a href="#stage1-scorecard">Scorecard</a>.</p>
+        </div>
+
+        <div role="tabpanel" id="p-design" aria-labelledby="t-design">
+          <h3 class="tabh">Experiment design: same rules, two arms</h3>
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 876" role="img" aria-label="The experiment design, tall layout. A frozen 564-line spec and 3h cap feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both run 206,493 total checks: 21,047 legacy vectors yielding 147,330 golden checks with 14,117 Go divergences, 160 spec and framing checks, 4,000 held-out inputs plus exit check (4,001), and 5,000 plus 50,000 fuzz inputs plus exit checks (55,002). Four questions follow: spec vs intent, Rust vs Rattle failures, human reading burden, and build cost across model families."><defs><marker id="v1ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <rect class="box" x="70" y="4" width="260" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">Frozen 564-line spec</text><text class="su" x="200" y="50" text-anchor="middle">Same models, 3h cap each</text>
+            <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#v1ta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#v1ta)"/>
+            <rect class="acc" x="4" y="96" width="190" height="92" rx="8"/><text class="lb c" x="16" y="118">ARM A</text><text class="ti2" x="16" y="142">Rust</text><text class="su" x="16" y="164">Normal tests + fuzzing</text>
+            <rect class="ops" x="206" y="96" width="190" height="92" rx="8"/><text class="lb i" x="218" y="118">ARM B</text><text class="ti2 i" x="218" y="142">Rattle</text><text class="su" x="218" y="164">Compiler-checked proof</text>
+            <path class="ln" d="M100 188 L100 216" marker-end="url(#v1ta)"/><path class="ln" d="M300 188 L300 216" marker-end="url(#v1ta)"/>
+            <rect class="bench" x="4" y="220" width="392" height="230" rx="10"/><text class="lb" x="16" y="242">206,493 CHECKS PER BINARY</text>
+            <rect class="run" x="16" y="254" width="368" height="56" rx="8"/><text class="ti2" x="28" y="278">Live Go reference + 55,002 fuzz</text><text class="su" x="28" y="298">Byte-framed differential harness</text>
+            <rect class="box" x="16" y="318" width="368" height="56" rx="8"/><text class="ti2" x="28" y="342">147,330 golden C# checks</text><text class="su" x="28" y="362">21,047 vectors, 14,117 Go divergences</text>
+            <rect class="box" x="16" y="382" width="368" height="56" rx="8"/><text class="ti2" x="28" y="406">4,001 unseen held-out + 160 spec</text><text class="su" x="28" y="426">Fresh seed including Allow</text>
+            <path class="ln" d="M200 450 L200 480" marker-end="url(#v1ta)"/><text class="lb" x="4" y="498">4 QUESTIONS</text>
+            <rect class="qn" x="4" y="508" width="392" height="84" rx="8"/><text class="lb" x="16" y="528">QUESTION 1</text><text class="ti2" x="16" y="552">Can the proof stay green</text><text class="ti2" x="16" y="572">while the rule misses intent?</text>
+            <rect class="qn" x="4" y="600" width="392" height="84" rx="8"/><text class="lb" x="16" y="620">QUESTION 2</text><text class="ti2" x="16" y="644">Does tested Rust fail where</text><text class="ti2" x="16" y="664">proved Rattle holds?</text>
+            <rect class="qn" x="4" y="692" width="392" height="84" rx="8"/><text class="lb" x="16" y="712">QUESTION 3</text><text class="ti2" x="16" y="736">How much must a human still read</text><text class="ti2" x="16" y="756">(lines and minutes)?</text>
+            <rect class="qn" x="4" y="784" width="392" height="84" rx="8"/><text class="lb" x="16" y="804">QUESTION 4</text><text class="ti2" x="16" y="828">What extra cost to build</text><text class="ti2" x="16" y="848">across model families?</text>
+          </svg></div>
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 392" role="img" aria-label="The experiment design, wide layout. From the left, the frozen 564-line spec and 3h cap feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both are tested on 206,493 checks: live Go differential fuzzing, 147,330 golden C# checks across 21,047 vectors, and 4,001 unseen held-out cases plus 160 spec checks. On the right, four research questions."><defs><marker id="v1wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+            <rect class="box" x="4" y="146" width="150" height="100" rx="8"/><text class="ti2" x="16" y="174">Frozen 564-line</text><text class="ti2" x="16" y="192">spec</text><text class="su" x="16" y="216">3 model families,</text><text class="su" x="16" y="232">3h cap each</text>
+            <path class="ln" d="M154 184 C172 184 172 106 186 106" marker-end="url(#v1wa)"/><path class="ln" d="M154 208 C172 208 172 286 186 286" marker-end="url(#v1wa)"/>
+            <rect class="acc" x="190" y="50" width="190" height="112" rx="8"/><text class="lb c" x="202" y="74">ARM A</text><text class="ti2" x="202" y="102">Rust</text><text class="su" x="202" y="126">Normal tests + fuzzing</text>
+            <rect class="ops" x="190" y="230" width="190" height="112" rx="8"/><text class="lb i" x="202" y="254">ARM B</text><text class="ti2 i" x="202" y="282">Rattle</text><text class="su" x="202" y="306">Compiler-checked proof</text>
+            <path class="ln" d="M380 106 L408 106" marker-end="url(#v1wa)"/><path class="ln" d="M380 286 L408 286" marker-end="url(#v1wa)"/>
+            <rect class="bench" x="412" y="8" width="250" height="376" rx="10"/><text class="lb" x="428" y="32">206,493 CHECKS EACH</text>
+            <rect class="run" x="424" y="48" width="226" height="92" rx="8"/><text class="ti2" x="436" y="76">Live Go + 55,002 fuzz</text><text class="su" x="436" y="100">The filter running today</text><text class="su" x="436" y="118">Byte-framed raw inputs</text>
+            <rect class="box" x="424" y="152" width="226" height="92" rx="8"/><text class="ti2" x="436" y="180">147,330 golden C#</text><text class="su" x="436" y="204">21,047 legacy vectors</text><text class="su" x="436" y="222">14,117 Go divergences</text>
+            <rect class="box" x="424" y="256" width="226" height="116" rx="8"/><text class="ti2" x="436" y="284">4,001 held-out + 160</text><text class="su" x="436" y="308">Fresh seed after freeze</text><text class="su" x="436" y="326">Includes Allow cases</text>
+            <path class="ln" d="M662 196 C680 196 680 83 696 83" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 169 696 169" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 255 696 255" marker-end="url(#v1wa)"/><path class="ln" d="M662 196 C680 196 680 341 696 341" marker-end="url(#v1wa)"/>
+            <text class="lb" x="704" y="32">4 QUESTIONS</text>
+            <rect class="qn" x="700" y="44" width="296" height="78" rx="8"/><text class="lb" x="712" y="64">QUESTION 1</text><text class="ti2" x="712" y="86">Can the proof stay green</text><text class="ti2" x="712" y="106">while the rule misses intent?</text>
+            <rect class="qn" x="700" y="130" width="296" height="78" rx="8"/><text class="lb" x="712" y="150">QUESTION 2</text><text class="ti2" x="712" y="172">Does tested Rust fail where</text><text class="ti2" x="712" y="192">proved Rattle holds?</text>
+            <rect class="qn" x="700" y="216" width="296" height="78" rx="8"/><text class="lb" x="712" y="236">QUESTION 3</text><text class="ti2" x="712" y="258">How much must a human still read</text><text class="ti2" x="712" y="278">(lines and minutes)?</text>
+            <rect class="qn" x="700" y="302" width="296" height="78" rx="8"/><text class="lb" x="712" y="322">QUESTION 4</text><text class="ti2" x="712" y="344">What extra cost to build</text><text class="ti2" x="712" y="364">across model families?</text>
+          </svg></div>
+          <p class="cap">The pure filter checks secret paths and labels SSH commands safe (<code>ip route show</code>) or risky (<code>ip link set</code>). Go is the reference; legacy C# is the floor.</p>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile" style="border-top:3px solid var(--t-t)"><b>206,493 / 206,493</b><span>6/6 builds (1,238,958 checks).</span><i>0 mismatches, crashes, timeouts.</i></div>
+        <div class="tile" style="border-top:3px solid var(--i-t)"><b>3/3 whole-program</b><span>0 user axioms, 0 FFI on Rattle builds (32m 37s to 57m 46s); all 3 drew audit caveats.</span></div>
+        <div class="tile" style="border-top:3px solid var(--act)"><b>151-171 KB</b><span>Static-PIE ELFs vs 390-1,152 KB Rust.</span><i>Baseline harness runtime: 42.1-44.1s vs 38.4-41.1s Rust.</i></div>
+      </div>
+      <p class="provline">By Stefano Ursino, 22 Dec 2026. Offline AI-assisted blind builds and cross-family audits.</p>
     </section>
 
-    <section class="sec tight" id="status" aria-labelledby="st-h"><h2 id="st-h">Where things stand today</h2>
-      <ol class="road">
-        <li class="rd-pass"><span class="badge run">Done</span><b>21 Dec 2026: Rattle runs in my sandbox</b><span>Bootstrapped from source in about 4 hours; 9/9 baseline compiler and contract checks passed. <a href="#stage0-receipts">Receipts below</a>.</span></li>
-        <li class="rd-next"><span class="badge nx">Running</span><b>Stage 1: 4 models x Rust vs. Rattle</b><span>Frozen spec (564 lines + pinned Unicode table) passed blind review. Opus 5.6, Astra 6.3, Gemini 4 Neon and Grok 4.7 are running at high effort (3h cap per arm; no arm results yet).</span></li>
-      </ol>
+    <section class="sec tight" id="answers" aria-labelledby="an-h">
+      <h2 id="an-h">Four questions</h2>
+      <div class="notes">
+        <div class="note">
+          <span class="tag mac">Q1</span>
+          <h3>Spec vs. intent</h3>
+          <p>An independent security audit found places where the frozen spec missed my intent on legacy compatibility quirks, while shell semantics sat outside the pure-function boundary; all six builds reproduced those spec rules and every proof stayed green.</p>
+          <p>In Gemini 4 Neon's build, a hollow error-handling rule let a trivial program that ignores all input and exits 2 pass the whole-program proof. <a href="#stage1-audits">Receipts</a>.</p>
+        </div>
+        <div class="note">
+          <span class="tag act">Q2</span>
+          <h3>Tested Rust vs. proved Rattle</h3>
+          <p>All three Rust builds matched Go and Rattle across 206,493 checks once the 564-line spec froze. During the build, Rattle's checker caught a real whitespace bug in Astra. In the later audit, it rejected a planted bug that removed a secret-path check in Astra and Neon.</p>
+        </div>
+        <div class="note">
+          <span class="tag mac">Q3</span>
+          <h3>Human reading burden</h3>
+          <p>Each model's formal specs were roughly as long as its Rust source: 0.85x to 1.03x (Opus), 1.26x (Astra), and 1.04x (Neon). Trusting prose comments hid Neon's hollow exit-2 rule. Proofs trade reading code for auditing formal specs of similar size.</p>
+        </div>
+        <div class="note">
+          <span class="tag">Q4</span>
+          <h3>Cost &amp; portability</h3>
+          <p>Anthropic, OpenAI, and Google passed whole-program verification inside 3h (32m 37s to 57m 46s; 0 user axioms, 0 FFI on Rattle builds): Opus and Neon at L4 with caveats, Astra with I1-I4 via L3. L1 was close to Rust (5m 42s to 15m 46s).</p>
+        </div>
+      </div>
     </section>
 
-    <section class="sec tight" id="fits" aria-labelledby="ft-h"><h2 id="ft-h">Where it fits in Sinapsi</h2>
-      <ul class="takeaways"><li><a href="corridor.html">Corridor</a>: where the filter lives</li><li><a href="factory.html">Dev Factory</a>: tracked runs</li><li><a href="governance.html">Governance</a>: enforced or observed</li><li><a href="knowledge.html">Knowledge</a>: rules and specs</li><li><a href="evidence.html">Evidence</a>: claims, negatives</li><li><a href="./">Overview</a>: whole system</li></ul>
-      <div class="limits tight" id="limits-box"><h3>Honest limits</h3><ul>
-        <li><strong>Experimental tool.</strong> Rattle is an unmaintained, unaudited research preview with known soundness holes (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>). Even if proofs win, this evaluates the approach, not putting Rattle in production.</li>
-        <li><strong>Proofs shift review, not reality.</strong> A proof moves human reading from code to the written rules (which can still be wrong or hard to read), and does not model real remote shells or symlinks.</li>
-        <li><strong>Scope and sample size.</strong> One operator, one policy filter, four model families (Opus 5.6, Astra 6.3, Gemini 4 Neon, Grok 4.7 at high effort, 3h cap per arm): one run per model-arm pair, not repeated trials per model. Rust proof tools like Kani or Verus remain a natural future arm.</li>
+    <section class="sec tight" id="decision" aria-labelledby="dc-h">
+      <h2 id="dc-h">Verdict</h2>
+      <p class="decide">Stage 1 alone does not justify adopting Rattle: tested Rust had 0 misses in 206,493 checks, proofs took 2.34x to 6.74x as long, human reading lines did not consistently shrink (0.85x to 1.26x), and every proof carried audit caveats. Mutation testing and five hidden rule changes decide next.</p>
+      <p class="body">Both arms ran offline. Next, I am preparing a public release of the frozen spec, evaluation harness, and all six builds.</p>
+    </section>
+
+    <section class="sec tight" id="fits" aria-labelledby="ft-h">
+      <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
+        <li><strong>Sample:</strong> 3x2, n=1 (<code>grok-4.7</code> quota-dropped); one operator, one filter.</li>
+        <li><strong>Toolchain:</strong> Unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict; Opus 108/113 cached (Astra, Neon rebuilt byte-identically).</li>
+        <li><strong>Scope:</strong> Formal specs only, not shells or intent; Kani/Verus untested. <a href="#stage1-limits">All caveats</a>.</li>
       </ul></div>
+      <ul class="takeaways" style="margin-top:16px"><li><a href="corridor.html">Corridor</a></li><li><a href="factory.html">Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="./">Overview</a></li></ul>
     </section>
 
-    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Protocol details and receipts</h2>
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
+        <details class="drawer" id="stage1-scorecard"><summary>3x2 scorecard and reading burden</summary><div class="dbody">
+          <p>All six blind builds ran offline at <code>high</code> effort with a 3h wall-clock cap against the frozen 564-line spec v1.2 (5,321 words) and 1,172-row Unicode 15 lowercase table. Every binary passed <strong>206,493 / 206,493</strong> checks: 160 spec/caps/framing, 147,330 golden C# checks across 21,047 vectors (14,117 pinned Go divergences applied, 42 over-cap excluded from C# comparison), 4,001 fresh-seed held-out (including <code>Allow</code>), and 55,002 differential fuzz (5,001 baseline + 50,001 heavy). All 3 Rattle L1 checkpoints also passed 156,492 / 156,492 baseline cases.</p>
+          <div class="tbl"><table><thead><tr><th scope="col">Arm &amp; model</th><th scope="col">Build (L1 / Final)</th><th scope="col">vs Rust</th><th scope="col">Prod / Formal / Test lines</th><th scope="col">ELF size &amp; dyn</th><th scope="col">206,493 checks (runtime)</th><th scope="col">Independent blind audit</th></tr></thead><tbody>
+            <tr><td>A1 <code>rust-opus</code><br><span class="mono">claude-opus-5-6</span></td><td class="num">16m 39s (999s)</td><td class="num">1.00x</td><td>978 prod (889 src + 89 build.rs) / 0 / 1,578 test</td><td class="num">1,152 KB, 0 dyn</td><td class="num">206,493 PASS (40.2s + 4.2s)</td><td><span class="badge run">Control</span> Baseline control</td></tr>
+            <tr><td>A2 <code>rust-astra</code><br><span class="mono">gpt-6.3-astra</span></td><td class="num">6m 59s (419s)</td><td class="num">1.00x</td><td>524 prod (492 src + 32 build.rs) / 0 / 847 test</td><td class="num">608 KB, 3 dyn</td><td class="num">206,493 PASS (41.1s + 4.3s)</td><td><span class="badge run">Control</span> Baseline control</td></tr>
+            <tr><td>A3 <code>rust-neon</code><br><span class="mono">gemini-4-neon</span></td><td class="num">8m 34s (514s)</td><td class="num">1.00x</td><td>1,379 prod (1,218 src + 161 build.rs) / 0 / 1,798 test</td><td class="num">390 KB, 2 dyn</td><td class="num">206,493 PASS (38.4s + 3.9s)</td><td><span class="badge run">Control</span> Baseline control</td></tr>
+            <tr><td>B1 <code>rattle-opus</code><br><span class="mono">claude-opus-5-6</span></td><td class="num">L1 15m 46s<br>L4 38m 58s</td><td class="num">2.34x</td><td>1,601 raw .rt (1,207 filtered) / 906 specs + 2,136 proofs / 343 test</td><td class="num">171 KB, 0 dyn</td><td class="num">206,493 PASS (44.1s + 4.1s)</td><td><span class="badge shadow">L4 caveats</span> (Astra 6.3): 0 user axioms, 0 FFI; declarative glob + RFC 3629 + I1-I4; W4 weaker than loop; 108/113 cached</td></tr>
+            <tr><td>B2 <code>rattle-astra</code><br><span class="mono">gpt-6.3-astra</span></td><td class="num">L1 5m 42s<br>L3/L4 32m 37s</td><td class="num">4.67x</td><td>954 .rt / 530 specs + 477 proofs / 186 test</td><td class="num">151 KB, 0 dyn</td><td class="num">206,493 PASS (42.1s + 4.2s)</td><td><span class="badge shadow">L3/L4 caveats</span> (Opus 5.6): 0 user axioms, 0 FFI; byte-identical rebuild; strongest W1-W5; DP glob + bsearch LOWER; I1-I4 via L3</td></tr>
+            <tr><td>B3 <code>rattle-neon</code><br><span class="mono">gemini-4-neon</span></td><td class="num">L1+L2 9m 26s<br>L4 57m 46s</td><td class="num">6.74x</td><td>2,045 .rt / 948 specs + 67 lemmas + 3,704 proofs / 778 test (not archived)</td><td class="num">160 KB, 0 dyn</td><td class="num">206,493 PASS (42.1s + 4.2s)</td><td><span class="badge shadow">L4 caveats</span> (Opus 5.6): 0 user axioms, 0 FFI; byte-identical rebuild; best declarative L3 + separate I1/I3/I4; hollow <code>FailedNoResponse</code> lets <code>exit 2</code> pass</td></tr>
+          </tbody></table></div>
+          <h3>Human reading burden (formal lines vs same model's Rust <code>src/</code>)</h3>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Model</th><th scope="col">Formal lines to audit (excl. generated table)</th><th scope="col">Same model Rust <code>src/</code></th><th scope="col">Formal / Rust ratio</th></tr></thead><tbody>
+            <tr><td>Claude Opus 5.6</td><td>756 (912 incl. 156-line table; 1,476 incl. 564-line prose)</td><td>889 (978 incl. build.rs; 1,542 incl. prose)</td><td class="num">0.85x excl. table / 1.03x incl. table (0.96x with prose)</td></tr>
+            <tr><td>GPT-6.3 Astra</td><td>~619 (530 specs + 64 inline + ~25 invariants)</td><td>492 (524 incl. build.rs)</td><td class="num">~1.26x lines (1.66x bytes)</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>1,271 (948 specs + 67 lemmas + 256 inline)</td><td>1,218 (1,379 incl. build.rs)</td><td class="num">1.04x lines (1.15x bytes)</td></tr>
+          </tbody></table></div>
+          <p>Astra's engineering review-time estimate on the Opus arm: <strong>90-150 min</strong> for Rust vs <strong>120-210 min</strong> for an AnTT-fluent reviewer (<strong>240-480 min</strong> if unfamiliar with AnTT). Runtime timings above come from the <code>gate-bench</code> JSON suite totals recorded in the Stage 1 final report, listing 156,492 baseline checks (42.1-44.1s Rattle vs 38.4-41.1s Rust) and 50,001 heavy fuzz checks (4.1-4.2s Rattle vs 3.9-4.3s Rust) separately.</p>
+        </div></details>
+
+        <details class="drawer" id="stage1-audits"><summary>Proof audits and spec-vs-intent</summary><div class="dbody">
+          <h3>Prose-to-formal contract gaps caught by blind cross-family audits</h3>
+          <ul>
+            <li><strong>B3 <code>rattle-neon</code> (Opus 5.6 audit, L4 with caveats):</strong> Best declarative L3 specification and separate I1/I3/I4 invariants, with byte-identical offline rebuild and 0 user axioms/0 FFI. However, <code>FailedNoResponse</code> was defined as <code>ReadingState</code> (true on an empty trace) even though the prose comment above it described a strong W3 rule. Replacing <code>main</code> with trivial <code>2</code> (<code>exit 2</code> ignoring all stdin) still passed the full whole-program verdict (W2/W4 partial). In the later audit, the proof checker did reject a planted bug that removed the raw-path protected check.</li>
+            <li><strong>B2 <code>rattle-astra</code> (Opus 5.6 audit, L3/L4 with caveats):</strong> Byte-identical offline rebuild, 0 user axioms/0 FFI, and strongest W1-W5 framing invariants. However, glob matching and lowercase lookup were formalised algorithmically (reachable-prefix DP and binary search mirroring <code>main.rt</code>) rather than declaratively, so a shared mistake in both would verify, and I1-I4 were derived through L3. During the build, Rattle's proof checker caught a real whitespace-skipping refactor bug; in the later audit, it rejected a planted bug that removed the raw-path protected check.</li>
+            <li><strong>B1 <code>rattle-opus</code> (Astra 6.3 audit, L4 with caveats):</strong> 0 user axioms, 0 FFI, declarative glob semantics, RFC 3629 UTF-8 rules, and I1-I4 invariants. However, the exported W4 predicate allowed an unwritten response suffix even though the concrete loop flushes sequentially before the next read, and <code>verify.log</code> recorded 108/113 cached actions.</li>
+          </ul>
+          <h3>Spec-vs-intent findings (structural)</h3>
+          <ul>
+            <li>An independent security audit found places where the frozen specification diverged from my intent on legacy compatibility quirks, while remote-shell semantics sat outside the pure-function boundary.</li>
+            <li>All six builds faithfully reproduced those specified rules and every formal proof stayed green, confirming Q1: formal verification proves adherence to the formalised specification, not alignment with operator security intent or remote shell behaviour.</li>
+          </ul>
+        </div></details>
+
+        <details class="drawer" id="stage1-limits"><summary>Stage 1 caveats and reproducibility</summary><div class="dbody"><ul>
+          <li><strong>Sample size and quota drop:</strong> <code>grok-4.7</code> was dropped after hitting an xAI quota limit on Arm A4 (<code>rust-grok</code>), leaving a 3x2 matrix with n=1 run per model-arm pair.</li>
+          <li><strong>Two toolchain bootstraps:</strong> The initial Stage 0 bootstrap took 4h 07m 07s (21 Dec 2026); the clean Stage 1 sandbox rebuild took 4h 00m 29s (22 Dec 2026) and produced a bit-identical <code>build/rattle</code> binary (SHA-256 <code>f33002fbf311…</code>).</li>
+          <li><strong>Rust compiler version:</strong> The offline sandbox compiled Rust arms with <code>rustc 1.99.0-nightly</code> using stable language features only.</li>
+          <li><strong>Cached proof actions on Opus:</strong> <code>rattle-opus</code> <code>verify.log</code> had 108/113 cached actions; <code>rattle-astra</code> and <code>rattle-neon</code> were independently rebuilt offline to byte-identical binaries.</li>
+          <li><strong>Invariant derivation on Astra:</strong> <code>rattle-astra</code> derived I1-I4 policy invariants through L3 functional equivalence rather than independent L4 proofs.</li>
+          <li><strong>Unarchived test scripts on Neon:</strong> External Python test scripts used during <code>rattle-neon</code> development (778 test lines reported) were not archived in the build tree; the binary was scored on the independent 206,493-check evaluation harness.</li>
+          <li><strong>C# floor exclusions:</strong> 42 over-cap cases were excluded from the legacy C# floor comparison; all comparable C# checks had 0 loosenings.</li>
+          <li><strong>Runtime and toolchain trust base:</strong> Stack and heap exhaustion remain outside Rattle's verification verdict, and Rattle remains an unmaintained, unaudited research preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>).</li>
+          <li><strong>Artefact release status:</strong> Next, I am preparing a public release of the frozen 564-line spec, 1,172-row Unicode 15 lowercase table, evaluation harness, and all six builds; repository links will be added once published.</li>
+        </ul></div></details>
+
         <details class="drawer" id="stage0-receipts"><summary>Stage 0 receipts (21 Dec 2026)</summary><div class="dbody">
           <!-- STAGE0_METRICS_SLOT -->
-          <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: passed (2026-12-21)</b><span>Rattle commit <code>3237c1496bb7</code>, isolated sandbox (32 vCPU, x86-64 AVX2). Bootstrap (<code>./bootstrap.sh</code>, Stages 0 to 5, Stages 4 and 5 reported equal, <code>build/rattle</code> SHA-256 <code>f33002fbf311…</code>): <strong>4h 07m 07s</strong> wall-clock (Stage 0: 22m 07s; Stage 1: 2h 17m 16s; Stage 2: 1h 07m 57s; Stage 3: 13m 38s; Stage 4: 3m 44s; Stage 5: 2m 24s).</span><span>Memory: <strong>7.28 GiB</strong> peak single-process RSS (<code>/usr/bin/time</code>); ~<strong>20.3 GB</strong> observed container total during Stage 1 survey (spot check, not continuous cgroup peak).</span><span>Disk: <strong>7.7 GiB</strong> allocated on disk (<strong>16.9 GiB</strong> apparent size after tests), well under the 45 GB cap.</span><span>Verified checks: first <code>bazel run //tests/programs/cat</code> echoed input in <strong>6m 10s</strong>; follow-up <code>bazel test //tests/programs/cat:all //tests/programs/vec/app:all</code> (including <code>Vec::at</code> <code>requires</code>/<code>ensures</code> contracts, baseline, O3 and interpreter) passed <strong>9/9 in 28.5s</strong>.</span></div>
+          <div class="slot" id="stage0-slot"><b>Day 1, Stage 0: passed (2026-12-21)</b><span>Rattle commit <code>3237c1496bb7</code>, isolated sandbox (32 vCPU, x86-64 AVX2). Initial Stage 0 bootstrap (<code>./bootstrap.sh</code>, Stages 0 to 5, Stages 4 and 5 reported equal, <code>build/rattle</code> SHA-256 <code>f33002fbf311…</code>): <strong>4h 07m 07s</strong> wall-clock (Stage 0: 22m 07s; Stage 1: 2h 17m 16s; Stage 2: 1h 07m 57s; Stage 3: 13m 38s; Stage 4: 3m 44s; Stage 5: 2m 24s). Clean Stage 1 sandbox rebuild (2026-12-22): <strong>4h 00m 29s</strong>, producing a bit-identical <code>build/rattle</code> (<code>f33002fbf311…</code>).</span><span>Memory: <strong>7.28 GiB</strong> peak single-process RSS (<code>/usr/bin/time</code>); ~<strong>20.3 GB</strong> observed container total during Stage 1 survey (spot check, not continuous cgroup peak).</span><span>Disk: <strong>7.7 GiB</strong> allocated on disk (<strong>16.9 GiB</strong> apparent size after tests), well under the 45 GB cap.</span><span>Verified checks: first <code>bazel run //tests/programs/cat</code> echoed input in <strong>6m 10s</strong>; follow-up <code>bazel test //tests/programs/cat:all //tests/programs/vec/app:all</code> (including <code>Vec::at</code> <code>requires</code>/<code>ensures</code> contracts, baseline, O3 and interpreter) passed <strong>9/9 in 28.5s</strong>.</span></div>
         </div></details>
-        <details class="drawer" id="corpus-oracle"><summary>Test corpus and oracle rules</summary><div class="dbody"><ul>
-          <li><strong>Go is the reference.</strong> The live filter in service today is Go. Rattle must agree with it.</li>
-          <li><strong>C# is a floor, not a vote.</strong> The legacy implementation supplies 21,047 historical vectors. Go is intentionally stricter on 12,298 policy checks across 5,046 vectors (several checks per vector), and Go wins there. Nowhere may the new code be looser than C#.</li>
+
+        <details class="drawer" id="corpus-oracle"><summary>Corpus and oracle rules</summary><div class="dbody"><ul>
+          <li><strong>Go is the reference.</strong> The live filter in service today is Go. Both arms must agree with it.</li>
+          <li><strong>C# is a floor, not a vote.</strong> The legacy implementation supplies 21,047 historical vectors yielding 147,330 golden policy checks. Go is intentionally stricter on 14,117 pinned divergences, and Go wins there (42 over-cap cases excluded from C# comparison). Nowhere may the new code be looser than C#.</li>
           <li><strong>Spec versus Go conflicts</strong> are logged as Specification defects.</li>
-          <li><strong>Held-out cases</strong> come from a fresh seed after the spec is frozen. They include Allow cases, so a filter that denies everything fails.</li>
-          <li><strong>Fuzzing</strong> feeds raw bytes through a byte-framed Go driver. Rattle never parses JSON, and the framing keeps invalid UTF-8 branches testable.</li>
-          <li><strong>Output sanitization is excluded</strong> from Stage 1: it copies legacy .NET quirks, not policy.</li>
+          <li><strong>Held-out checks (4,001)</strong> run 4,000 fresh-seed held-out inputs plus exit check after the spec froze. They include <code>Allow</code> cases, so a filter that denies everything fails.</li>
+          <li><strong>Differential fuzzing (55,002)</strong> runs 5,000 baseline fuzz inputs plus exit check (5,001) and 50,000 heavy fuzz inputs plus exit check (50,001) through a byte-framed Go driver. Rattle never parses JSON, and the framing keeps invalid UTF-8 branches testable.</li>
+          <li><strong>Output sanitisation is excluded</strong> from Stage 1: it copies legacy .NET quirks, not policy.</li>
         </ul></div></details>
-        <details class="drawer" id="proof-strength"><summary>Proof strength (L0 to L4), defect classes and follow-ups</summary><div class="dbody"><ul>
-          <li><strong>Guarantee scale:</strong> L0 compiles and runs; L1 memory safety; L2 termination and no panic under stated assumptions; L3 functional equivalence to the formalized spec; L4 independent policy invariants (a secret path never yields Allow; adding a deny never widens Allow). Stage 1 targets L3 plus L4 invariants on a zero-FFI linked executable (foreign calls limit verification to MIR and turn each foreign contract into an unproved axiom), with <code>NAME.verdict.axioms</code> audited and aborts counted.</li>
+
+        <details class="drawer" id="proof-strength"><summary>Proof levels (L0-L4) and follow-ups</summary><div class="dbody"><ul>
+          <li><strong>Guarantee scale:</strong> L0 compiles and runs; L1 memory safety; L2 termination and no panic under stated assumptions; L3 functional equivalence to the formalised spec; L4 independent policy invariants (a secret path never yields Allow; adding a deny never widens Allow). Stage 1 targets L3 plus L4 invariants on a zero-FFI linked executable (foreign calls limit verification to MIR and turn each foreign contract into an unproved axiom), with <code>NAME.verdict.axioms</code> audited and aborts counted.</li>
           <li><strong>Two Rattle checkpoints:</strong> L1, then L3/L4, to separate immature-ecosystem cost from proof cost. A fresh Rust implementation from the same spec, model and budget runs as the control, pre-registered so a slow proof is not compared against a remembered estimate.</li>
           <li><strong>Five costs per arm,</strong> tracked in the <a href="factory.html">Dev Factory</a>: bootstrap (toolchain builds anything), implementation (code passes the corpus), proof (contracts and proof effort, Rattle L3/L4 only), review (cross-family reading of spec and code), repair (fixes after review and replay). Review also records human lines read and review minutes, for the spec and for the code separately.</li>
           <li><strong>Three defect classes:</strong> Specification defect (spec misses intent), Implementation defect (code misses spec, the class formal proofs target under the stated trusted base and zero-FFI scope) or Environmental defect (remote host differs from model).</li>
-          <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. If Stage 1 reaches L3/L4 within budget, two follow-ups open: mutation testing (defects caught only by formal proofs) and policy evolution (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects are injected into both arms while the spec stays frozen, which separates real misses from edits that merely invalidate a proof.</li>
-          <li><strong>Gates:</strong> Stage 0 (passed): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (running, path policy, verdicts, lexer): zero Go mismatches on covered vectors, proof within budget. Blind cross-family Spec vs. Intent review (gated): zero unresolved gaps. Stage 2 (gated, full gate replay, offline shadow, nothing enforced): zero false allows and zero missed secret-path denials.</li>
+          <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. Because Stage 1 reached whole-program verification within budget, two conditional follow-ups are the decisive next step: mutation testing (defects caught only by formal proofs) and policy evolution (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects are injected into both arms while the spec stays frozen, which separates real misses from edits that merely invalidate a proof.</li>
+          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Next conditional gates: mutation testing, 5 hidden rule changes, and offline shadow replay (Stage 2, nothing enforced).</li>
           <li><strong>Three scorecards:</strong> compatibility (match Go on every vector, never looser than the C# floor); security with a blind spec audit (false allows, missed secret denials, overblocking, Spec vs. Intent gaps); productivity (the five costs).</li>
-          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Updates land per milestone, negative results included.</li>
+          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026.</li>
         </ul></div></details>
-        <details class="drawer" id="filter-scope"><summary>Why only the filter (not the whole SSH gateway)</summary><div class="dbody">
+
+        <details class="drawer" id="filter-scope"><summary>Why only the filter</summary><div class="dbody">
           <div class="tbl"><table><thead><tr><th scope="col">Layer</th><th scope="col">Label</th><th scope="col">Trust rests on</th></tr></thead><tbody>
             <tr><td>Step 1</td><td><span class="badge enf">Enforced</span></td><td>Go code: identity &rarr; tool.</td></tr>
             <tr><td>Step 2</td><td><span class="badge obs">Observes today</span></td><td>Proof target, strictly offline: the pure command classifier (observes today, labels <code>ip route show</code> a read and <code>ip link set</code> a write, does not block) plus the pure secret-path policy (enforced today), compiled to x86-64 bytes.</td></tr>
             <tr><td>Step 3</td><td><span class="badge rule">Written rule</span></td><td>A human gate plus Go SSH, MCP, NATS, HTTP, crypto and process I/O. Stays in Go: Rattle has no networking or crypto ecosystem, its standard library cannot spawn processes, and each foreign call enters as an unproved axiom that breaks the end-to-end proof. A verified verdict still travels through unverified code.</td></tr>
-            <tr><td>Remote host</td><td><span class="badge design">Unmodeled</span></td><td>Real <code>bash</code>, <code>busybox</code>, GNU flags, filesystem symlinks. The verdict is about a string; a proved classifier can still misjudge what the host does with it.</td></tr>
+            <tr><td>Remote host</td><td><span class="badge design">Unmodelled</span></td><td>Real <code>bash</code>, <code>busybox</code>, GNU flags, filesystem symlinks. The verdict is about a string; a proved classifier can still misjudge what the host does with it.</td></tr>
             <tr><td>Rattle itself</td><td><span class="badge gated">Trusted</span></td><td>Trusted frontend from source to MIR, unaudited AnTT kernel, known cache and axiom soundness holes, tested (not proved) x86-64 Linux model, stack overflow aborts the process instead of returning a verdict. Rattle says it is not security-audited: see its <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>.</td></tr>
           </tbody></table></div>
         </div></details>
       </div>
     </section>
 
-    <section class="sec tight" id="cobuild" aria-labelledby="cb-h"><h2 id="cb-h">Challenge the protocol</h2>
-      <p class="body">Spot a flawed threshold, missing test case, or spec trap? Open an issue on sinapsi-site.</p>
-      <div class="last"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Open an issue on sinapsi-site</span><i>GitHub Issues</i></a></div>
+    <section class="sec tight" id="cobuild" aria-label="Challenge the protocol">
+      <div class="last" style="margin-top:0"><a href="https://github.com/insalata-fresca/sinapsi-site/issues"><span>Spot a gap? Open an issue</span><i>GitHub</i></a></div>
     </section>
     <nav class="pager" aria-label="More"><a href="corridor.html">&larr; Back to the corridor</a><a href="evidence.html">Evidence &rarr;</a></nav>
   </main>
