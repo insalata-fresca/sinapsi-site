@@ -371,13 +371,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <text class="tk" x="18" y="588">Known stays -3.0 pts in all four</text>
             <text class="tk" x="18" y="610">All 102 count as real: +0.10 (meets limit)</text>
           </svg></div>
-          <p class="cap">Added after the primary result was known; not pre-registered. Astra read blinded packets only. <a href="#v32-scorecard">Exact numbers</a>.</p>
+          <p class="cap">Added after the primary result was known; not pre-registered. Astra read only the blinded findings and 20 blinded packets. <a href="#v32-scorecard">Exact numbers</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-pilots" aria-labelledby="t-pilots">
           <h3 class="tabh">Why both synthetic pilots stopped before real changes</h3>
 
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 226" role="img" aria-label="Three experiment designs, wide layout. v1.2 planted bugs: 54 of 54 bugs caught pooled (18 of 18 per family, under 20 minutes), stopped at ceiling gate above 48 of 54. v2.1 models' own Python code: 48 of 48 modules passed hidden tests plus 10,000 extra cases (24 high effort of 101 to 697 lines, 24 low effort), 0 oracle failures to review, stopped before reviews. v3 real changes: 19% to 22% known defects caught plus 34 distinct new real defects across 80 main-set reviews (main set 89 minutes; v3.1 trial 15 minutes, 5 of 9 known and 15 new).">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 226" role="img" aria-label="Three experiment designs, wide layout. v1.2 planted bugs: 54 of 54 bugs caught pooled (18 of 18 per family, under 20 minutes), stopped at ceiling gate above 48 of 54. v2.1 models' own Python code: 48 of 48 modules passed hidden tests plus 10,000 extra cases (24 high effort of 101 to 697 lines, 24 low effort), 0 oracle failures to review, stopped before reviews. v3 real changes: 19% to 22% raw known hits plus 34 distinct new real defects across 80 main-set reviews (89 minutes for reviews and judging: 75 minutes reviews plus 14 minutes judging; v3.1 trial 15 minutes, 5 of 9 known and 15 new).">
             <rect class="box" x="4" y="8" width="318" height="210" rx="10"/>
             <text class="lb a" x="22" y="34">V1.2 · PLANTED BUGS</text>
             <rect class="shd" x="202" y="20" width="104" height="20" rx="5"/><text class="tg shd" x="254" y="34" text-anchor="middle">STOP: TOO EASY</text>
@@ -400,16 +400,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
             <rect class="can" x="676" y="8" width="320" height="210" rx="10"/>
             <text class="lb k" x="694" y="34">V3 · REAL CHANGES</text>
-            <rect class="run" x="868" y="20" width="112" height="20" rx="5"/><text class="tg run" x="924" y="34" text-anchor="middle">USABLE SIGNAL</text>
+            <rect class="run" x="880" y="20" width="100" height="20" rx="5"/><text class="tg run" x="930" y="34" text-anchor="middle">RAN IN FULL</text>
             <text class="big" x="694" y="82">19-22% known</text>
-            <text class="su" x="694" y="104">Known recall + 34 new real defects</text>
+            <text class="su" x="694" y="104">Raw known hits + 34 new real defects</text>
             <line class="ax" x1="694" y1="124" x2="978" y2="124"/>
-            <text class="tk" x="694" y="152">v3.2 main: 80 reviews (89 min)</text>
+            <text class="tk" x="694" y="152">v3.2 main: 80 reviews + judging (89 min)</text>
             <text class="tk" x="694" y="174">v3.1 trial: 5/9 + 15 new (15 min)</text>
             <text class="tk" x="694" y="196">Well off both floor and ceiling</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 444" role="img" aria-label="Three experiment designs, tall layout. v1.2 planted bugs: 54 of 54 bugs caught (18/18 per family, under 20 min), stopped. v2.1 own Python code: 48 of 48 modules passed hidden tests, 0 oracle failures, stopped. v3 real changes: 19% to 22% known defects caught plus 34 new real defects (main set 89 min; v3.1 trial 15 min).">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 444" role="img" aria-label="Three experiment designs, tall layout. v1.2 planted bugs: 54 of 54 bugs caught (18/18 per family, under 20 min), stopped. v2.1 own Python code: 48 of 48 modules passed hidden tests, 0 oracle failures, stopped. v3 real changes: 19% to 22% raw known hits plus 34 new real defects (89 minutes for main-set reviews and judging; v3.1 trial 15 min).">
             <rect class="box" x="4" y="8" width="392" height="134" rx="10"/>
             <text class="lb a" x="18" y="34">V1.2 · PLANTED BUGS</text>
             <rect class="shd" x="276" y="20" width="106" height="20" rx="5"/><text class="tg shd" x="329" y="34" text-anchor="middle">STOP: TOO EASY</text>
@@ -426,10 +426,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
             <rect class="can" x="4" y="300" width="392" height="136" rx="10"/>
             <text class="lb k" x="18" y="326">V3 · REAL CHANGES</text>
-            <rect class="run" x="270" y="312" width="112" height="20" rx="5"/><text class="tg run" x="326" y="326" text-anchor="middle">USABLE SIGNAL</text>
+            <rect class="run" x="282" y="312" width="100" height="20" rx="5"/><text class="tg run" x="332" y="326" text-anchor="middle">RAN IN FULL</text>
             <text class="big" x="18" y="368">19-22% known</text>
-            <text class="su" x="18" y="390">Known recall + 34 new real (main: 89 min)</text>
-            <text class="tk" x="18" y="416">v3.1 trial (15 min): 5/9 + 15 new</text>
+            <text class="su" x="18" y="390">Raw known hits + 34 new real defects</text>
+            <text class="tk" x="18" y="416">Reviews + judging: 89 min · trial: 15 min</text>
           </svg></div>
           <p class="cap">Both synthetic pilots stopped on pre-registered gates before main runs. <a href="#checkpoint-log">Checkpoint log</a>.</p>
         </div>
