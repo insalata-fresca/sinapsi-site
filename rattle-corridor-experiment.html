@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks. Stage 1.5: a 33/33 tie on neutral planted bugs. Stage 2: 0/123,354 divergences replaying recorded traffic, which also exposed a rule change that every proof had passed. Audit caveats in every proof.">
+<meta name="description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter from a frozen spec in five arms: tested Rust, Rattle, Rust with Verus, Rust with Kani, and Lean 4. All 15 builds passed 206,493/206,493 checks and matched Go on 20,559 real frames each. Verus (3/3) and Lean 4 (2/3) earned valid unbounded core proofs, Kani stayed bounded, and only Rattle proved the wrapper. One build per cell, caveats in every proof.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Agents Prove Their Own Code? Testing Rattle Against Rust | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter twice from a frozen spec, in Rust with tests and in Rattle with compiler-checked proofs. Stage 1: 6/6 builds passed 206,493/206,493 checks. Stage 1.5: a 33/33 tie on neutral planted bugs. Stage 2: 0/123,354 divergences replaying recorded traffic, which also exposed a rule change that every proof had passed. Audit caveats in every proof.">
+<meta property="og:description" content="Lab benchmark: 3 AI model families built one Sinapsi policy filter from a frozen spec in five arms: tested Rust, Rattle, Rust with Verus, Rust with Kani, and Lean 4. All 15 builds passed 206,493/206,493 checks and matched Go on 20,559 real frames each. Verus (3/3) and Lean 4 (2/3) earned valid unbounded core proofs, Kani stayed bounded, and only Rattle proved the wrapper. One build per cell, caveats in every proof.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-corridor-experiment.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -173,6 +173,14 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 .road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.4; color: var(--ink2); }
 .road li.rd-pass { --c: var(--t-t); }
 .road .badge { flex: none; }
+.road li.rd-last { grid-column: 1 / -1; }
+#results .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { #results .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { #results .tiles { grid-template-columns: minmax(0, 1fr); } }
+.dg .goref { stroke: var(--g-t); stroke-width: 2; stroke-dasharray: 3 2; }
+.dg .d3 { stroke: var(--paper); stroke-width: 1.5; }
+.dg .d3-rust { fill: var(--act); } .dg .d3-rattle { fill: var(--i-t); } .dg .d3-verus { fill: var(--k-t); } .dg .d3-lean4 { fill: var(--d-t); }
+.dg .d3-kani { fill: var(--paper); stroke: var(--a-t); stroke-width: 2.2; }
 .road b { font-family: var(--font-display); color: var(--ink); }
 #fits .limits { margin-top: 0; }
 #more .drawers { margin-top: 12px; }
@@ -197,27 +205,97 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
   <main>
     <section class="deephero man2">
-      <div class="eyebrow">All four stages done &middot; 22 Dec 2026</div>
+      <div class="eyebrow">All five stages done &middot; 23 Dec 2026</div>
       <h1>Can Agents Prove Their Own Code? Testing Rattle Against Rust</h1>
-      <p class="sub">Three AI families built one policy filter twice from a frozen spec: Rust with tests, Rattle with whole-program proofs. On 20,559 frames from recorded traffic, all six matched Go exactly. Replay then caught a synthetic rule change refusing harmless commands while every proof stayed green. Proofs carry audit caveats; adoption is still not justified.</p>
+      <p class="sub">Three AI families built one policy filter from a frozen spec, five ways. All 15 builds passed every check and matched Go on recorded traffic. Verus (3/3) and Lean 4 (2/3) earned valid, unbounded proofs; Kani stayed bounded. Every proof carries caveats. Adopting Rattle remains unjustified.</p>
       <ul class="road" aria-label="Experiment status">
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 0:</b> toolchain</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1:</b> six blind builds</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 1.5:</b> planted bugs, rule changes</span></li>
         <li class="rd-pass"><span class="badge run">Done</span><span><b>Stage 2:</b> shadow replay, Maraca</span></li>
+        <li class="rd-pass rd-last"><span class="badge run">Done</span><span><b>Stage 3:</b> Verus, Kani, Lean 4</span></li>
       </ul>
     </section>
 
-    <section class="sec tight" id="results" aria-label="Stage 2, Stage 1.5 and Stage 1 benchmark results">
+    <section class="sec tight" id="results" aria-label="Stage 3, Stage 2, Stage 1.5 and Stage 1 benchmark results">
       <div class="stage wide" data-tabscope>
         <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-stage3" aria-controls="p-stage3">Stage 3: five arms</button>
           <button type="button" role="tab" id="t-stage2" aria-controls="p-stage2">Stage 2 replay &amp; Maraca</button>
           <button type="button" role="tab" id="t-stage15" aria-controls="p-stage15">Stage 1.5 follow-ups</button>
           <button type="button" role="tab" id="t-stage1" aria-controls="p-stage1">Stage 1 results (3x2)</button>
-          <button type="button" role="tab" id="t-design" aria-controls="p-design">Experiment design</button>
+          <button type="button" role="tab" id="t-design" aria-controls="p-design">Stage 1 design</button>
         </div>
 
-        <div role="tabpanel" id="p-stage2" aria-labelledby="t-stage2" data-default>
+        <div role="tabpanel" id="p-stage3" aria-labelledby="t-stage3" data-default>
+          <h3 class="tabh">Stage 3 results</h3>
+
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 552" role="img" aria-label="Stage 3 five-arm comparison, wide layout. All 15 builds passed 206,493 checks and had 0 divergences from Go on 20,559 real frames each. 5 of the 9 Stage 3 builds were graded valid: unbounded, independent invariants. Values are listed for Opus, Astra and Neon in that order. Rust: Opus no proof, Astra no proof, Neon no proof; tests only; wrapper tested, no proof; must-read lines 810, 482, 1,205; frames per second 83,764, 80,777, 70,481. Rattle: Opus caveats, Astra caveats, Neon caveats; proof to machine code; wrapper proved, weak in 2 of 3; must-read lines 593, 455, 886; frames per second 17,964, 21,280, 20,194. Rust + Verus: Opus valid, Astra valid, Neon valid; unbounded core proof; wrapper tested, unproved shim; must-read lines 954, 1,074, 1,421; frames per second 28,916, 12,606, 33,396. Lean 4: Opus valid, Astra valid, Neon downgraded; unbounded core proof; wrapper tested, unproved shim; must-read lines 409, 327, 1,069; frames per second 21,029, 4,827, 5,653. Rust + Kani: Opus invalid, Astra downgraded, Neon downgraded; bounded, 8 to 16 bytes; wrapper tested, unproved shim; must-read lines 1,770, 1,523, 2,936; frames per second 34,739, 27,506, 33,087. Kani results are bounded and are not ranked with unbounded results. Go reference: 22,630 frames per second.">
+            <text class="lb" x="4" y="18">STAGE 3 · ONE FROZEN SPEC, FIVE ARMS, 15 BUILDS</text>
+            <rect class="box" x="4" y="30" width="992" height="80" rx="10"/>
+            <text class="big" x="20" y="70">15 / 15 builds</text><text class="su" x="20" y="92">pass all 206,493 checks</text>
+            <text class="big" x="300" y="70">0 divergences</text><text class="su" x="300" y="92">from Go, 20,559 real frames per build</text>
+            <text class="big" x="640" y="70">5 / 9 new proofs valid</text><text class="su" x="640" y="92">unbounded, independent invariants</text>
+            <rect class="box" x="4" y="122" width="992" height="426" rx="10"/>
+            <text class="lb" x="20" y="146">ARM</text><text class="lb" x="190" y="146">AUDIT GRADE, ONE BUILD EACH</text><text class="lb" x="506" y="146">WRAPPER</text><text class="lb" x="624" y="146">MUST-READ LINES</text><text class="lb" x="812" y="146">FRAMES/S</text>
+            <text class="tk" x="237" y="166" text-anchor="middle">Opus</text>
+            <text class="tk" x="337" y="166" text-anchor="middle">Astra</text>
+            <text class="tk" x="437" y="166" text-anchor="middle">Neon</text>
+            <text class="tk" x="624" y="166">fewer is lighter</text><text class="tk" x="812" y="166">more is faster</text>
+            <text class="ti2" x="20" y="204">Rust</text><text class="su" x="20" y="222">Tests only</text><rect class="gat" x="190" y="196" width="94" height="24" rx="5"/><text class="tg gat" x="237" y="212" text-anchor="middle">NO PROOF</text><rect class="gat" x="290" y="196" width="94" height="24" rx="5"/><text class="tg gat" x="337" y="212" text-anchor="middle">NO PROOF</text><rect class="gat" x="390" y="196" width="94" height="24" rx="5"/><text class="tg gat" x="437" y="212" text-anchor="middle">NO PROOF</text><text class="rl" x="506" y="204">Tested</text><text class="su" x="506" y="222">no proof</text><text class="rv" x="624" y="200">482 to 1,205</text><line class="ln" x1="624" y1="217" x2="784" y2="217"/><circle class="d3 d3-rust" cx="649.7" cy="217" r="5.5"/><circle class="d3 d3-rust" cx="667.2" cy="217" r="5.5"/><circle class="d3 d3-rust" cx="688.3" cy="217" r="5.5"/><text class="rv" x="812" y="200">70,481 to 83,764</text><line class="ln" x1="812" y1="217" x2="980" y2="217"/><line class="goref" x1="854.2" y1="207" x2="854.2" y2="227"/><circle class="d3 d3-rust" cx="943.6" cy="217" r="5.5"/><circle class="d3 d3-rust" cx="962.8" cy="217" r="5.5"/><circle class="d3 d3-rust" cx="968.4" cy="217" r="5.5"/>
+            <line class="ax" x1="20" y1="238" x2="980" y2="238"/>
+            <text class="ti2" x="20" y="266">Rattle</text><text class="su" x="20" y="284">Proof to machine code</text><rect class="shd" x="190" y="258" width="94" height="24" rx="5"/><text class="tg shd" x="237" y="274" text-anchor="middle">CAVEATS</text><rect class="shd" x="290" y="258" width="94" height="24" rx="5"/><text class="tg shd" x="337" y="274" text-anchor="middle">CAVEATS</text><rect class="shd" x="390" y="258" width="94" height="24" rx="5"/><text class="tg shd" x="437" y="274" text-anchor="middle">CAVEATS</text><text class="rl" x="506" y="266">Proved</text><text class="su" x="506" y="284">weak in 2 of 3</text><text class="rv" x="624" y="262">455 to 886</text><line class="ln" x1="624" y1="279" x2="784" y2="279"/><circle class="d3 d3-rattle" cx="648.3" cy="279" r="5.5"/><circle class="d3 d3-rattle" cx="655.6" cy="279" r="5.5"/><circle class="d3 d3-rattle" cx="671.3" cy="279" r="5.5"/><text class="rv" x="812" y="262">17,964 to 21,280</text><line class="ln" x1="812" y1="279" x2="980" y2="279"/><line class="goref" x1="854.2" y1="269" x2="854.2" y2="289"/><circle class="d3 d3-rattle" cx="845.5" cy="279" r="5.5"/><circle class="d3 d3-rattle" cx="849.7" cy="279" r="5.5"/><circle class="d3 d3-rattle" cx="851.7" cy="279" r="5.5"/>
+            <line class="ax" x1="20" y1="300" x2="980" y2="300"/>
+            <text class="ti2" x="20" y="328">Rust + Verus</text><text class="su" x="20" y="346">Unbounded core proof</text><rect class="run" x="190" y="320" width="94" height="24" rx="5"/><text class="tg run" x="237" y="336" text-anchor="middle">VALID</text><rect class="run" x="290" y="320" width="94" height="24" rx="5"/><text class="tg run" x="337" y="336" text-anchor="middle">VALID</text><rect class="run" x="390" y="320" width="94" height="24" rx="5"/><text class="tg run" x="437" y="336" text-anchor="middle">VALID</text><text class="rl" x="506" y="328">Tested</text><text class="su" x="506" y="346">unproved shim</text><text class="rv" x="624" y="324">954 to 1,421</text><line class="ln" x1="624" y1="341" x2="784" y2="341"/><circle class="d3 d3-verus" cx="674.9" cy="341" r="5.5"/><circle class="d3 d3-verus" cx="681.3" cy="341" r="5.5"/><circle class="d3 d3-verus" cx="699.8" cy="341" r="5.5"/><text class="rv" x="812" y="324">12,606 to 33,396</text><line class="ln" x1="812" y1="341" x2="980" y2="341"/><line class="goref" x1="854.2" y1="331" x2="854.2" y2="351"/><circle class="d3 d3-verus" cx="835.5" cy="341" r="5.5"/><circle class="d3 d3-verus" cx="866.0" cy="341" r="5.5"/><circle class="d3 d3-verus" cx="874.3" cy="341" r="5.5"/>
+            <line class="ax" x1="20" y1="362" x2="980" y2="362"/>
+            <text class="ti2" x="20" y="390">Lean 4</text><text class="su" x="20" y="408">Unbounded core proof</text><rect class="run" x="190" y="382" width="94" height="24" rx="5"/><text class="tg run" x="237" y="398" text-anchor="middle">VALID</text><rect class="run" x="290" y="382" width="94" height="24" rx="5"/><text class="tg run" x="337" y="398" text-anchor="middle">VALID</text><rect class="shd" x="390" y="382" width="94" height="24" rx="5"/><text class="tg shd" x="437" y="398" text-anchor="middle">DOWNGRADED</text><text class="rl" x="506" y="390">Tested</text><text class="su" x="506" y="408">unproved shim</text><text class="rv" x="624" y="386">327 to 1,069</text><line class="ln" x1="624" y1="403" x2="784" y2="403"/><circle class="d3 d3-lean4" cx="641.4" cy="403" r="5.5"/><circle class="d3 d3-lean4" cx="645.8" cy="403" r="5.5"/><circle class="d3 d3-lean4" cx="681.0" cy="403" r="5.5"/><text class="rv" x="812" y="386">4,827 to 21,029</text><line class="ln" x1="812" y1="403" x2="980" y2="403"/><line class="goref" x1="854.2" y1="393" x2="854.2" y2="413"/><circle class="d3 d3-lean4" cx="821.0" cy="403" r="5.5"/><circle class="d3 d3-lean4" cx="822.6" cy="403" r="5.5"/><circle class="d3 d3-lean4" cx="851.3" cy="403" r="5.5"/>
+            <line class="lnd" x1="20" y1="432" x2="980" y2="432"/><text class="lb a" x="20" y="452">BOUNDED: NOT RANKED WITH THE ARMS ABOVE</text>
+            <text class="ti2" x="20" y="484">Rust + Kani</text><text class="su" x="20" y="502">Bounded, 8 to 16 bytes</text><rect class="bad" x="190" y="476" width="94" height="24" rx="5"/><text class="tg bad" x="237" y="492" text-anchor="middle">INVALID</text><rect class="shd" x="290" y="476" width="94" height="24" rx="5"/><text class="tg shd" x="337" y="492" text-anchor="middle">DOWNGRADED</text><rect class="shd" x="390" y="476" width="94" height="24" rx="5"/><text class="tg shd" x="437" y="492" text-anchor="middle">DOWNGRADED</text><text class="rl" x="506" y="484">Tested</text><text class="su" x="506" y="502">unproved shim</text><text class="rv" x="624" y="480">1,523 to 2,936</text><line class="ln" x1="624" y1="497" x2="784" y2="497"/><circle class="d3 d3-kani" cx="705.2" cy="497" r="5.5"/><circle class="d3 d3-kani" cx="718.4" cy="497" r="5.5"/><circle class="d3 d3-kani" cx="780.6" cy="497" r="5.5"/><text class="rv" x="812" y="480">27,506 to 34,739</text><line class="ln" x1="812" y1="497" x2="980" y2="497"/><line class="goref" x1="854.2" y1="487" x2="854.2" y2="507"/><circle class="d3 d3-kani" cx="863.3" cy="497" r="5.5"/><circle class="d3 d3-kani" cx="873.8" cy="497" r="5.5"/><circle class="d3 d3-kani" cx="876.8" cy="497" r="5.5"/>
+            <text class="tk" x="624" y="534">0</text><text class="tk" x="784" y="534" text-anchor="end">3,000</text><text class="tk" x="812" y="534">0</text><text class="tk" x="980" y="534" text-anchor="end">90,000</text><line class="goref" x1="506" y1="522" x2="506" y2="538"/><text class="tk" x="514" y="534">Go 22,630</text><text class="tk" x="20" y="534">Rattle rows keep their Stage 1 audit grades</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 1158" role="img" aria-label="Stage 3 five-arm comparison, tall layout. All 15 builds passed 206,493 checks and had 0 divergences from Go on 20,559 real frames each. 5 of the 9 Stage 3 builds were graded valid: unbounded, independent invariants. Values are listed for Opus, Astra and Neon in that order. Rust: Opus no proof, Astra no proof, Neon no proof; tests only; wrapper tested, no proof; must-read lines 810, 482, 1,205; frames per second 83,764, 80,777, 70,481. Rattle: Opus caveats, Astra caveats, Neon caveats; proof to machine code; wrapper proved, weak in 2 of 3; must-read lines 593, 455, 886; frames per second 17,964, 21,280, 20,194. Rust + Verus: Opus valid, Astra valid, Neon valid; unbounded core proof; wrapper tested, unproved shim; must-read lines 954, 1,074, 1,421; frames per second 28,916, 12,606, 33,396. Lean 4: Opus valid, Astra valid, Neon downgraded; unbounded core proof; wrapper tested, unproved shim; must-read lines 409, 327, 1,069; frames per second 21,029, 4,827, 5,653. Rust + Kani: Opus invalid, Astra downgraded, Neon downgraded; bounded, 8 to 16 bytes; wrapper tested, unproved shim; must-read lines 1,770, 1,523, 2,936; frames per second 34,739, 27,506, 33,087. Kani results are bounded and are not ranked with unbounded results. Go reference: 22,630 frames per second.">
+            <text class="lb" x="4" y="16">STAGE 3 · FIVE ARMS, 15 BUILDS</text>
+            <rect class="box" x="4" y="28" width="392" height="172" rx="10"/>
+            <text class="big" x="18" y="62">15 / 15 builds</text><text class="su" x="18" y="79">pass all 206,493 checks</text>
+            <text class="big" x="18" y="118">0 divergences</text><text class="su" x="18" y="135">from Go, 20,559 real frames per build</text>
+            <text class="big" x="18" y="174">5 / 9 new proofs valid</text><text class="su" x="18" y="191">unbounded, independent invariants</text>
+            <rect class="box" x="4" y="212" width="392" height="942" rx="10"/><text class="lb" x="18" y="236">ONE BUILD PER MODEL</text>
+            <text class="ti2" x="18" y="268">Rust</text><text class="su" x="18" y="285">Tests only</text><text class="rl" x="382" y="268" text-anchor="end">Wrapper: tested</text><text class="su" x="382" y="285" text-anchor="end">no proof</text>
+            <text class="tk" x="77" y="306" text-anchor="middle">Opus</text><rect class="gat" x="18" y="312" width="118" height="24" rx="5"/><text class="tg gat" x="77" y="328" text-anchor="middle">NO PROOF</text>
+            <text class="tk" x="200" y="306" text-anchor="middle">Astra</text><rect class="gat" x="141" y="312" width="118" height="24" rx="5"/><text class="tg gat" x="200" y="328" text-anchor="middle">NO PROOF</text>
+            <text class="tk" x="323" y="306" text-anchor="middle">Neon</text><rect class="gat" x="264" y="312" width="118" height="24" rx="5"/><text class="tg gat" x="323" y="328" text-anchor="middle">NO PROOF</text>
+            <text class="tk" x="18" y="356">Must-read lines</text><text class="tk" x="212" y="356">Frames/s</text><text class="rv" x="18" y="372">482 to 1,205</text><line class="ln" x1="18" y1="389" x2="182" y2="389"/><circle class="d3 d3-rust" cx="44.3" cy="389" r="5.5"/><circle class="d3 d3-rust" cx="62.3" cy="389" r="5.5"/><circle class="d3 d3-rust" cx="83.9" cy="389" r="5.5"/><text class="rv" x="212" y="372">70,481 to 83,764</text><line class="ln" x1="212" y1="389" x2="382" y2="389"/><line class="goref" x1="254.7" y1="379" x2="254.7" y2="399"/><circle class="d3 d3-rust" cx="345.1" cy="389" r="5.5"/><circle class="d3 d3-rust" cx="364.6" cy="389" r="5.5"/><circle class="d3 d3-rust" cx="370.2" cy="389" r="5.5"/>
+            <line class="ax" x1="18" y1="410" x2="382" y2="410"/>
+            <text class="ti2" x="18" y="436">Rattle</text><text class="su" x="18" y="453">Proof to machine code</text><text class="rl" x="382" y="436" text-anchor="end">Wrapper: proved</text><text class="su" x="382" y="453" text-anchor="end">weak in 2 of 3</text>
+            <text class="tk" x="77" y="474" text-anchor="middle">Opus</text><rect class="shd" x="18" y="480" width="118" height="24" rx="5"/><text class="tg shd" x="77" y="496" text-anchor="middle">CAVEATS</text>
+            <text class="tk" x="200" y="474" text-anchor="middle">Astra</text><rect class="shd" x="141" y="480" width="118" height="24" rx="5"/><text class="tg shd" x="200" y="496" text-anchor="middle">CAVEATS</text>
+            <text class="tk" x="323" y="474" text-anchor="middle">Neon</text><rect class="shd" x="264" y="480" width="118" height="24" rx="5"/><text class="tg shd" x="323" y="496" text-anchor="middle">CAVEATS</text>
+            <text class="tk" x="18" y="524">Must-read lines</text><text class="tk" x="212" y="524">Frames/s</text><text class="rv" x="18" y="540">455 to 886</text><line class="ln" x1="18" y1="557" x2="182" y2="557"/><circle class="d3 d3-rattle" cx="42.9" cy="557" r="5.5"/><circle class="d3 d3-rattle" cx="50.4" cy="557" r="5.5"/><circle class="d3 d3-rattle" cx="66.4" cy="557" r="5.5"/><text class="rv" x="212" y="540">17,964 to 21,280</text><line class="ln" x1="212" y1="557" x2="382" y2="557"/><line class="goref" x1="254.7" y1="547" x2="254.7" y2="567"/><circle class="d3 d3-rattle" cx="245.9" cy="557" r="5.5"/><circle class="d3 d3-rattle" cx="250.1" cy="557" r="5.5"/><circle class="d3 d3-rattle" cx="252.2" cy="557" r="5.5"/>
+            <line class="ax" x1="18" y1="578" x2="382" y2="578"/>
+            <text class="ti2" x="18" y="604">Rust + Verus</text><text class="su" x="18" y="621">Unbounded core proof</text><text class="rl" x="382" y="604" text-anchor="end">Wrapper: tested</text><text class="su" x="382" y="621" text-anchor="end">unproved shim</text>
+            <text class="tk" x="77" y="642" text-anchor="middle">Opus</text><rect class="run" x="18" y="648" width="118" height="24" rx="5"/><text class="tg run" x="77" y="664" text-anchor="middle">VALID</text>
+            <text class="tk" x="200" y="642" text-anchor="middle">Astra</text><rect class="run" x="141" y="648" width="118" height="24" rx="5"/><text class="tg run" x="200" y="664" text-anchor="middle">VALID</text>
+            <text class="tk" x="323" y="642" text-anchor="middle">Neon</text><rect class="run" x="264" y="648" width="118" height="24" rx="5"/><text class="tg run" x="323" y="664" text-anchor="middle">VALID</text>
+            <text class="tk" x="18" y="692">Must-read lines</text><text class="tk" x="212" y="692">Frames/s</text><text class="rv" x="18" y="708">954 to 1,421</text><line class="ln" x1="18" y1="725" x2="182" y2="725"/><circle class="d3 d3-verus" cx="70.2" cy="725" r="5.5"/><circle class="d3 d3-verus" cx="76.7" cy="725" r="5.5"/><circle class="d3 d3-verus" cx="95.7" cy="725" r="5.5"/><text class="rv" x="212" y="708">12,606 to 33,396</text><line class="ln" x1="212" y1="725" x2="382" y2="725"/><line class="goref" x1="254.7" y1="715" x2="254.7" y2="735"/><circle class="d3 d3-verus" cx="235.8" cy="725" r="5.5"/><circle class="d3 d3-verus" cx="266.6" cy="725" r="5.5"/><circle class="d3 d3-verus" cx="275.1" cy="725" r="5.5"/>
+            <line class="ax" x1="18" y1="746" x2="382" y2="746"/>
+            <text class="ti2" x="18" y="772">Lean 4</text><text class="su" x="18" y="789">Unbounded core proof</text><text class="rl" x="382" y="772" text-anchor="end">Wrapper: tested</text><text class="su" x="382" y="789" text-anchor="end">unproved shim</text>
+            <text class="tk" x="77" y="810" text-anchor="middle">Opus</text><rect class="run" x="18" y="816" width="118" height="24" rx="5"/><text class="tg run" x="77" y="832" text-anchor="middle">VALID</text>
+            <text class="tk" x="200" y="810" text-anchor="middle">Astra</text><rect class="run" x="141" y="816" width="118" height="24" rx="5"/><text class="tg run" x="200" y="832" text-anchor="middle">VALID</text>
+            <text class="tk" x="323" y="810" text-anchor="middle">Neon</text><rect class="shd" x="264" y="816" width="118" height="24" rx="5"/><text class="tg shd" x="323" y="832" text-anchor="middle">DOWNGRADED</text>
+            <text class="tk" x="18" y="860">Must-read lines</text><text class="tk" x="212" y="860">Frames/s</text><text class="rv" x="18" y="876">327 to 1,069</text><line class="ln" x1="18" y1="893" x2="182" y2="893"/><circle class="d3 d3-lean4" cx="35.9" cy="893" r="5.5"/><circle class="d3 d3-lean4" cx="40.4" cy="893" r="5.5"/><circle class="d3 d3-lean4" cx="76.4" cy="893" r="5.5"/><text class="rv" x="212" y="876">4,827 to 21,029</text><line class="ln" x1="212" y1="893" x2="382" y2="893"/><line class="goref" x1="254.7" y1="883" x2="254.7" y2="903"/><circle class="d3 d3-lean4" cx="221.1" cy="893" r="5.5"/><circle class="d3 d3-lean4" cx="222.7" cy="893" r="5.5"/><circle class="d3 d3-lean4" cx="251.7" cy="893" r="5.5"/>
+            <line class="lnd" x1="18" y1="920" x2="382" y2="920"/><text class="lb a" x="18" y="940">BOUNDED: NOT RANKED WITH THE ARMS ABOVE</text>
+            <text class="ti2" x="18" y="966">Rust + Kani</text><text class="su" x="18" y="983">Bounded, 8 to 16 bytes</text><text class="rl" x="382" y="966" text-anchor="end">Wrapper: tested</text><text class="su" x="382" y="983" text-anchor="end">unproved shim</text>
+            <text class="tk" x="77" y="1004" text-anchor="middle">Opus</text><rect class="bad" x="18" y="1010" width="118" height="24" rx="5"/><text class="tg bad" x="77" y="1026" text-anchor="middle">INVALID</text>
+            <text class="tk" x="200" y="1004" text-anchor="middle">Astra</text><rect class="shd" x="141" y="1010" width="118" height="24" rx="5"/><text class="tg shd" x="200" y="1026" text-anchor="middle">DOWNGRADED</text>
+            <text class="tk" x="323" y="1004" text-anchor="middle">Neon</text><rect class="shd" x="264" y="1010" width="118" height="24" rx="5"/><text class="tg shd" x="323" y="1026" text-anchor="middle">DOWNGRADED</text>
+            <text class="tk" x="18" y="1054">Must-read lines</text><text class="tk" x="212" y="1054">Frames/s</text><text class="rv" x="18" y="1070">1,523 to 2,936</text><line class="ln" x1="18" y1="1087" x2="182" y2="1087"/><circle class="d3 d3-kani" cx="101.3" cy="1087" r="5.5"/><circle class="d3 d3-kani" cx="114.8" cy="1087" r="5.5"/><circle class="d3 d3-kani" cx="178.5" cy="1087" r="5.5"/><text class="rv" x="212" y="1070">27,506 to 34,739</text><line class="ln" x1="212" y1="1087" x2="382" y2="1087"/><line class="goref" x1="254.7" y1="1077" x2="254.7" y2="1097"/><circle class="d3 d3-kani" cx="264.0" cy="1087" r="5.5"/><circle class="d3 d3-kani" cx="274.5" cy="1087" r="5.5"/><circle class="d3 d3-kani" cx="277.6" cy="1087" r="5.5"/>
+            <text class="tk" x="18" y="1122">0</text><text class="tk" x="182" y="1122" text-anchor="end">3,000</text><text class="tk" x="212" y="1122">0</text><text class="tk" x="382" y="1122" text-anchor="end">90,000</text><line class="goref" x1="212" y1="1130" x2="212" y2="1146"/><text class="tk" x="220" y="1142">Go 22,630</text><text class="tk" x="18" y="1142">Rattle: Stage 1 grades</text>
+          </svg></div>
+          <p class="cap">One build per cell ranks no prover or model. &ldquo;Valid&rdquo; covers the core, not the wrapper. Receipts: <a href="#stage3-scorecard">grades</a>, <a href="#stage3-reading">reading</a>, <a href="#stage3-runtime">speed</a>.</p>
+        </div>
+
+        <div role="tabpanel" id="p-stage2" aria-labelledby="t-stage2">
           <h3 class="tabh">Stage 2 results</h3>
 
           <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 454" role="img" aria-label="Stage 2 results, wide layout. Track A, recorded traffic replayed offline against the Go reference: 0 divergences in 123,354 D0 comparisons, 20,559 real frames for each of six builds at the default 8 MiB stack; 0 divergences and 0 crashes on 1,700 derived stress frames per build, which were also run at a 1 MiB stack limit. Median path round trip in microseconds: Go 69.4; Rust 35.7 (Opus), 38.8 (Astra), 41.9 (Neon); Rattle 169.7 (Opus), 123.6 (Astra), 152.3 (Neon). Median command lexer round trip: Go 17.7; Rust 9.4, 8.9, 8.7; Rattle 10.1, 14.5, 12.4. Streaming frames per second: Go 28,906; Rust 58,627, 50,849, 50,511; Rattle 14,823, 18,374, 16,707. Peak memory in KiB: Go 9,380; Rust 784, 1,556, 1,536; Rattle 2,636, 276, 300. Synthetic rule change D4 refused 16 of 1,748 allowed read-only commands (0.9%), false positives on question marks, asterisks and square brackets in URL queries and regexes, while every proof stayed green. Track B, Maraca v0.1.3 at commit 8a98421a, 201 offline runs: native builds and public API inventory worked; the built-in checks flagged 0 of 4 known gaps (Neon M12, Opus W4, L4 resting on L3, Astra glob mirroring); an empty-toolchain control reported 9/9 kills in 6.3 ms; 42/42 core rechecks failed on input format. Couplet, a separate checker that shake runs by default when installed and skips silently with JSON output, was not installed or tested, so its behaviour on M12 is unknown.">
@@ -897,11 +975,11 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <span><i style="--c:var(--i-t);--b:var(--i-t)"></i>Rattle final</span>
             <span><i style="--c:var(--a-t);--b:var(--a-b)"></i>Audit: caveats</span>
           </div>
-          <p class="cap">L1: memory-safe compiled Rattle; L4: independent policy invariants. 42 over-cap excluded from C# (0 loosenings). <a href="#stage1-scorecard">Scorecard</a>.</p>
+          <p class="cap">L1: memory-safe compiled Rattle; L4: independent policy invariants. 42 over-cap excluded from C# (0 loosenings). Reading ratios use Stage 1 counting rules. <a href="#stage1-scorecard">Scorecard</a>.</p>
         </div>
 
         <div role="tabpanel" id="p-design" aria-labelledby="t-design">
-          <h3 class="tabh">Experiment design: same rules, two arms</h3>
+          <h3 class="tabh">Stage 1 design: same rules, two arms</h3>
           <div class="dg-tall"><svg class="dg" viewBox="0 0 400 876" role="img" aria-label="The experiment design, tall layout. A frozen 564-line spec and 3h cap feed two builds: Rust with normal tests and fuzzing, and Rattle with a compiler-checked proof. Both run 206,493 total checks: 21,047 legacy vectors yielding 147,330 golden checks with 14,117 Go divergences, 160 spec and framing checks, 4,000 held-out inputs plus exit check (4,001), and 5,000 plus 50,000 fuzz inputs plus exit checks (55,002). Four questions follow: spec vs intent, Rust vs Rattle failures, human reading burden, and build cost across model families."><defs><marker id="v1ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
             <rect class="box" x="70" y="4" width="260" height="60" rx="8"/><text class="ti2" x="200" y="30" text-anchor="middle">Frozen 564-line spec</text><text class="su" x="200" y="50" text-anchor="middle">Same models, 3h cap each</text>
             <path class="ln" d="M170 64 C170 80 100 76 100 90" marker-end="url(#v1ta)"/><path class="ln" d="M230 64 C230 80 300 76 300 90" marker-end="url(#v1ta)"/>
@@ -940,11 +1018,12 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </div>
 
       <div class="tiles">
-        <div class="tile" style="border-top:3px solid var(--t-t)"><b>206,493 / 206,493</b><span>Stage 1: 6/6 builds, 0 mismatches.</span></div>
-        <div class="tile" style="border-top:3px solid var(--act)"><b>0 / 186,588</b><span>Stage 1.5: oracle mismatches, all 30 cells.</span></div>
-        <div class="tile" style="border-top:3px solid var(--i-t)"><b>0 / 123,354</b><span>Stage 2: divergences from Go on real frames.</span><i>All 3 proofs drew audit caveats.</i></div>
+        <div class="tile" style="border-top:3px solid var(--t-t)"><b>6 / 6</b><span>Stage 1: builds passing 206,493 checks.</span></div>
+        <div class="tile" style="border-top:3px solid var(--act)"><b>0 / 186,588</b><span>Stage 1.5: oracle mismatches.</span></div>
+        <div class="tile" style="border-top:3px solid var(--i-t)"><b>0 / 123,354</b><span>Stage 2: divergences from Go.</span></div>
+        <div class="tile" style="border-top:3px solid var(--k-t)"><b>0 / 185,031</b><span>Stage 3: divergences from Go.</span></div>
       </div>
-      <p class="provline">By Stefano Ursino, 22 Dec 2026. Offline AI-assisted blind builds and cross-family audits.</p>
+      <p class="provline">By Stefano Ursino, 23 Dec 2026. AI models wrote and audited every build and helped draft this page.</p>
     </section>
 
     <section class="sec tight" id="answers" aria-labelledby="an-h">
@@ -953,40 +1032,40 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
         <div class="note">
           <span class="tag mac">Q1</span>
           <h3>Spec vs. intent</h3>
-          <p>All six builds reproduced spec gaps with every proof green (<a href="#stage1-audits">receipts</a>). Bug 12 was a second trap: Neon's proof refused it, its contract allowed it.</p>
-          <p>Stage 2 found a third: D4 refused 16 of 1,748 allowed read-only commands (0.9%), misreading <code>?</code>, <code>*</code> and <code>[</code> in URL queries and regexes.</p>
+          <p>All six Stage 1 builds reproduced spec gaps (<a href="#stage1-audits">receipts</a>); replay caught rule D4 refusing 16 of 1,748 allowed read-only commands (0.9%). Stage 3 tests caught a rule <code>verus-opus</code> misread in model and code.</p>
         </div>
         <div class="note">
           <span class="tag act">Q2</span>
-          <h3>Tested Rust vs. proved Rattle</h3>
-          <p>A dead tie on 11 neutral bugs: 33/33 caught by Rust tests, 33/33 forbidden by Rattle contracts, though 7 of those 33 rested on one test. Both arms matched Go on recorded traffic.</p>
+          <h3>Tested Rust vs. proofs</h3>
+          <p>A tie on 11 neutral bugs: Rust tests caught 33/33, 7 through a single test; Rattle contracts forbade 33/33. The other provers faced none.</p>
         </div>
         <div class="note">
           <span class="tag mac">Q3</span>
           <h3>Human reading burden</h3>
-          <p>Formal specs ran about as long as the same model's Rust: 0.85x to 1.03x (Opus), 1.26x (Astra), 1.04x (Neon). Proofs trade reading code for auditing specs of similar size.</p>
+          <p>Must-read lines, one script: Lean 4 327 to 1,069, Rattle 455 to 886, Rust 482 to 1,205, Verus 954 to 1,421, Kani 1,523 to 2,936. Nobody was timed.</p>
         </div>
         <div class="note">
           <span class="tag">Q4</span>
           <h3>Cost &amp; upkeep</h3>
-          <p>First builds took 2.34x to 6.74x as long as Rust. Five rule changes took 2.14x to 2.84x, with no proof blowup. At runtime, median path checks took 3.19x to 4.75x as long as the same model's Rust.</p>
+          <p>Build time against Rust: Lean 4 1.79x to 5.97x, Verus 1.91x to 10.80x, Rattle 2.34x to 6.74x, Kani 7.27x to 21.10x. Rule changes, tested on Rust and Rattle only: Rattle took 2.14x to 2.84x as long. Plain Rust ran fastest.</p>
         </div>
       </div>
     </section>
 
     <section class="sec tight" id="decision" aria-labelledby="dc-h">
       <h2 id="dc-h">Verdict</h2>
-      <p class="decide">The evidence still does not justify adopting Rattle: tested Rust matched Go throughout, tied on neutral bugs, and was faster to build, change and run. Every proof carried audit caveats, and replay found a spec error they all missed.</p>
-      <p class="body">The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">evaluation harness</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">all six builds and scorecards</a> are published on GitHub. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5 mutations, deltas and evolved builds</a> are there too. The <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage2">Stage 2 reports, metrics and manifests</a> are published too.</p>
+      <p class="decide">The evidence still does not justify adopting Rattle: tested Rust matched Go, tied on neutral bugs, and was faster to build, change and run. Verus and Lean 4 proved this core without bounds but left the wrapper to tests. Only Rattle proved both, with weak spots.</p>
+      <p class="body">On GitHub: <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/main/docs/rattle-stage1-spec.md">frozen spec</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/cmd/gate-bench">harness</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1">Stage 1</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage1-followups">Stage 1.5</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage2">Stage 2</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage3">Stage 3</a>.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
-        <li><strong>Sample:</strong> 3x2, n=1 (<code>grok-4.7</code> quota-dropped); one operator, one filter.</li>
-        <li><strong>Stage 1.5:</strong> 12 small bugs, not chosen blind to the builds; five synthetic changes.</li>
+        <li><strong>Sample:</strong> n=1 per cell (<code>grok-4.7</code> quota-dropped); one operator, one filter.</li>
+        <li><strong>Stage 1.5:</strong> 12 small bugs, not chosen blind; five synthetic changes.</li>
         <li><strong>Stage 2:</strong> Cooperating agents only; most paths derived from commands.</li>
-        <li><strong>Toolchain:</strong> Unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict.</li>
-        <li><strong>Scope:</strong> Formal specs only, not shells or intent; Kani/Verus untested. <a href="#stage1-limits">All caveats</a>.</li>
+        <li><strong>Stage 3:</strong> One auditor-planted fault passed all 206,493 checks. <code>kani-opus</code> is invalid on procedure; <code>verus-neon</code> was restarted. <a href="#stage3-limits">Details</a>.</li>
+        <li><strong>Toolchain:</strong> Rattle is an unaudited preview (<a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">threat model</a>); stack/heap outside verdict.</li>
+        <li><strong>Scope:</strong> Formal specs only, not shells or intent. <a href="#stage1-limits">All caveats</a>.</li>
       </ul></div>
       <ul class="takeaways" style="margin-top:16px"><li><a href="corridor.html">Corridor</a></li><li><a href="factory.html">Factory</a></li><li><a href="governance.html">Governance</a></li><li><a href="knowledge.html">Knowledge</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="./">Overview</a></li></ul>
     </section>
@@ -994,6 +1073,93 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">Receipts &amp; protocol</h2>
       <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
       <div class="drawers">
+        <details class="drawer" id="stage3-scorecard"><summary>Stage 3: scorecard and trusted base</summary><div class="dbody">
+          <p>The same three models built the filter again with three more provers, blind and offline, against the same frozen 564-line spec and 3h cap. All nine binaries passed <strong>206,493 / 206,493</strong> checks, eight of them on the first scoring call. Against Go they showed <strong>0 / 20,559</strong> divergences each on real frames (8 MiB stack) and 0 / 1,700 on derived stress frames at both 8 MiB and 1 MiB. Every binary was rebuilt offline byte for byte. A different model family audited each build blind.</p>
+          <div class="tbl"><table><thead><tr><th scope="col">Build</th><th scope="col">Audit</th><th scope="col">Final time (vs Rust)</th><th scope="col">Clean verify / peak memory</th><th scope="col">What was proved</th></tr></thead><tbody>
+            <tr><td>Verus Opus</td><td><span class="badge run">Valid</span></td><td class="num">1,905s (1.91x)</td><td class="num">12.92s / 490 MiB</td><td>Unbounded, all four invariants independent. Failed its first scoring call (180 L1 and 462 Final mismatches), passed the second.</td></tr>
+            <tr><td>Verus Astra</td><td><span class="badge run">Valid</span></td><td class="num">1,033s (2.47x)</td><td class="num">10.34s / 402 MiB</td><td>Unbounded, all four invariants independent.</td></tr>
+            <tr><td>Verus Neon</td><td><span class="badge run">Valid</span></td><td class="num">5,550s (10.80x)</td><td class="num">35.41s / 482 MiB</td><td>Unbounded, all four invariants independent, with two extra caveats on the <code>I1</code> hypothesis and the <code>I2</code> allow model. Restarted once; about 1,660s active.</td></tr>
+            <tr><td>Lean 4 Opus</td><td><span class="badge run">Valid</span></td><td class="num">1,789s (1.79x)</td><td class="num">70.07s / 7,645 MiB</td><td>Unbounded, all four invariants independent.</td></tr>
+            <tr><td>Lean 4 Astra</td><td><span class="badge run">Valid</span></td><td class="num">1,262s (3.01x)</td><td class="num">28.92s / 5,342 MiB</td><td>Unbounded, all four invariants independent.</td></tr>
+            <tr><td>Lean 4 Neon</td><td><span class="badge shadow">Downgraded</span></td><td class="num">~3,070s (5.97x)</td><td class="num">124.24s / 7,623 MiB</td><td>Unbounded <code>L3</code> plus <code>I2</code> to <code>I4</code>. <code>I1</code> voided because its claim sheet left out an exclusion; the auditor proved that <code>I1</code> holds on the core.</td></tr>
+            <tr><td>Kani Opus</td><td><span class="badge open">Invalid</span></td><td class="num">10,678s (10.69x)</td><td class="num">556.90s / 3,037 MiB</td><td>Invalid on procedure: scratch files outside its workspace and more parallel containers than its slot allowed. No contamination between arms found. Uncredited bounds: 10 to 16 bytes.</td></tr>
+            <tr><td>Kani Astra</td><td><span class="badge shadow">Downgraded</span></td><td class="num">3,048s (7.27x)</td><td class="num">1,555.76s / 1,779 MiB</td><td><code>L2</code> to 14 bytes, <code>L3</code> to 9. <code>I4</code> independent in part, <code>I1</code> and <code>I3</code> reduced, <code>I2</code> void: it accepted truncated replies.</td></tr>
+            <tr><td>Kani Neon</td><td><span class="badge shadow">Downgraded</span></td><td class="num">10,846s (21.10x)</td><td class="num">292.99s / 892 MiB</td><td>Aggregation only: <code>L2</code> to 16 bytes, <code>L3</code> and <code>L4</code> to 8. Ran 46s over the 3h cap. Its lowercase rule was checked against the implementation itself. Counts as <code>L1</code> under the literal cap rule.</td></tr>
+          </tbody></table></div>
+          <p><strong>In every row:</strong> the framing wrapper (<code>W1</code> to <code>W5</code>) is tested, not proved, and the spec side uses an algorithmic model or shared definitions, so a mistake shared with the code can still verify. Kani verified no general glob matching, and 16 bytes is a small slice of the 65,535-byte cap. Versions: Verus 0.2026.12.20, Lean 4.37.1 with its standard library only (no Mathlib; clean verify includes <code>leanchecker</code>), Kani 0.68.0 with CBMC 6.11.0.</p>
+          <h3>Same level, different trust</h3>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Arm</th><th scope="col">What the checker verifies</th><th scope="col">What stays trusted</th><th scope="col">Unproved wrapper, lines</th></tr></thead><tbody>
+            <tr><td>Rust</td><td>Types and borrows; behaviour is tested</td><td>Compiler, standard library, test coverage, OS</td><td class="num">32 to 79</td></tr>
+            <tr><td>Rattle</td><td>The program down to x86-64 machine code</td><td>AnTT checker, toolchain axioms, input and output primitives, OS, meaning of the contracts</td><td class="num">0</td></tr>
+            <tr><td>Verus</td><td>Rust source, through verification conditions</td><td>Verus, Z3, <code>vstd</code>, Rust compiler, wrapper, OS</td><td class="num">30 to 86</td></tr>
+            <tr><td>Lean 4</td><td>Lean definitions, in the kernel</td><td>Lean kernel and compiler, C compiler, C runtime, wrapper, OS</td><td class="num">23 to 48</td></tr>
+            <tr><td>Kani</td><td>Rust source, up to a fixed input size</td><td>Kani, CBMC, SAT solver, Rust compiler, wrapper, OS and everything above the bound</td><td class="num">27 to 90</td></tr>
+          </tbody></table></div>
+          <p>Rattle is the only arm whose proof covers the wrapper. Two of its three wrapper contracts are weak: <code>W4</code> in Rattle Opus, <code>W2</code> and <code>W4</code> in Rattle Neon. Its invariant grades come from the Stage 1 audits; the Stage 3 independence test was not run on them.</p>
+        </div></details>
+
+        <details class="drawer" id="stage3-reading"><summary>Stage 3: reading burden</summary><div class="dbody">
+          <p>What a careful reviewer must still read: one script and one set of rules for all 15 builds, counting lines that are neither blank nor only comment. The 564 lines of prose are the same for every arm and are left out, as are generated tables. These counts replace the Stage 1 reading ratios, which used other rules.</p>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Arm</th><th scope="col">Opus</th><th scope="col">Astra</th><th scope="col">Neon</th><th scope="col">What counts</th></tr></thead><tbody>
+            <tr><td>Rust</td><td class="num">810</td><td class="num">482</td><td class="num">1,205</td><td>Code + wrapper</td></tr>
+            <tr><td>Rattle</td><td class="num">593</td><td class="num">455</td><td class="num">886</td><td>Spec (no unproved wrapper)</td></tr>
+            <tr><td>Rust + Verus</td><td class="num">954</td><td class="num">1,074</td><td class="num">1,421</td><td>Spec + wrapper</td></tr>
+            <tr><td>Lean 4</td><td class="num">409</td><td class="num">327</td><td class="num">1,069</td><td>Spec + wrapper</td></tr>
+            <tr><td>Rust + Kani</td><td class="num">1,770</td><td class="num">1,523</td><td class="num">2,936</td><td>Spec + wrapper + code: bounded proofs do not replace reading it</td></tr>
+          </tbody></table></div>
+          <ul>
+            <li><strong>Sensitivity, Rattle:</strong> reading the wrapper as well gives 666, 501 and 980 lines; reading all internal contracts gives 704, 516 and 1,108. For Astra either choice puts Rattle above Rust (482).</li>
+            <li><strong>Sensitivity, others:</strong> without the build script Rust drops to 735, 452 and 1,063. With all internal contracts Verus rises to 1,128, 1,181 and 1,710.</li>
+            <li><strong>A low count is not an easy check.</strong> Lean 4 Astra shares its grammar, text primitives and lexer step between model and code. The proof cannot see a defect in a shared line, so those lines must be read against the prose.</li>
+            <li><strong>Check of the script:</strong> 50 sampled lines agreed 50/50 with labels given by its author, itself an AI model, and a blind audit by another model family confirmed them. Two earlier samples gave 49/50, which led to a corrected rule, and 50/50.</li>
+          </ul>
+        </div></details>
+
+        <details class="drawer" id="stage3-runtime"><summary>Stage 3: runtime</summary><div class="dbody">
+          <p>One session timed all 15 builds, the Go reference and an empty pipe echo over the 20,559 real frames: five interleaved rounds, 308,385 timed round trips per binary. Cells are medians across rounds; brackets give the lowest and highest round.</p>
+          <div class="tbl"><table><thead><tr><th scope="col">Build</th><th scope="col">Path p50 / p99, <span style="text-transform:none">&micro;s</span></th><th scope="col">Lexer p50, <span style="text-transform:none">&micro;s</span></th><th scope="col">Aggregation p50, <span style="text-transform:none">&micro;s</span></th><th scope="col">Streaming frames/s</th><th scope="col">Peak RSS, <span style="text-transform:none">KiB</span></th></tr></thead><tbody>
+            <tr><td>Pipe echo, no work</td><td class="num">16.3 / 33.4</td><td class="num">16.5</td><td class="num">16.5</td><td class="num">321,588 (293,336 to 330,797)</td><td class="num">720</td></tr>
+            <tr><td>Go reference</td><td class="num">109.8 / 459.8</td><td class="num">29.1</td><td class="num">28.4</td><td class="num">22,630 (22,134 to 23,305)</td><td class="num">9,008</td></tr>
+            <tr><td>Rust Opus</td><td class="num">55.7 / 121.9</td><td class="num">17.9</td><td class="num">17.3</td><td class="num">83,764 (83,039 to 102,645)</td><td class="num">780</td></tr>
+            <tr><td>Rust Astra</td><td class="num">54.0 / 104.4</td><td class="num">17.0</td><td class="num">16.6</td><td class="num">80,777 (73,734 to 88,521)</td><td class="num">1,364</td></tr>
+            <tr><td>Rust Neon</td><td class="num">56.3 / 179.5</td><td class="num">17.3</td><td class="num">17.1</td><td class="num">70,481 (65,783 to 74,136)</td><td class="num">1,336</td></tr>
+            <tr><td>Rattle Opus</td><td class="num">188.5 / 449.5</td><td class="num">16.6</td><td class="num">16.6</td><td class="num">17,964 (17,517 to 18,183)</td><td class="num">2,632</td></tr>
+            <tr><td>Rattle Astra</td><td class="num">139.5 / 442.5</td><td class="num">16.5</td><td class="num">17.6</td><td class="num">21,280 (15,173 to 22,424)</td><td class="num">268</td></tr>
+            <tr><td>Rattle Neon</td><td class="num">173.1 / 407.2</td><td class="num">16.6</td><td class="num">16.7</td><td class="num">20,194 (19,171 to 20,524)</td><td class="num">300</td></tr>
+            <tr><td>Verus Opus</td><td class="num">126.6 / 250.1</td><td class="num">17.0</td><td class="num">18.7</td><td class="num">28,916 (28,294 to 29,138)</td><td class="num">1,432</td></tr>
+            <tr><td>Verus Astra</td><td class="num">260.7 / 606.6</td><td class="num">18.6</td><td class="num">24.7</td><td class="num">12,606 (10,584 to 12,952)</td><td class="num">1,416</td></tr>
+            <tr><td>Verus Neon</td><td class="num">116.2 / 232.0</td><td class="num">16.4</td><td class="num">16.5</td><td class="num">33,396 (30,458 to 34,569)</td><td class="num">1,184</td></tr>
+            <tr><td>Lean 4 Opus</td><td class="num">142.2 / 306.9</td><td class="num">32.2</td><td class="num">32.4</td><td class="num">21,029 (20,499 to 21,773)</td><td class="num">13,424</td></tr>
+            <tr><td>Lean 4 Astra</td><td class="num">612.4 / 1,037.1</td><td class="num">40.6</td><td class="num">48.4</td><td class="num">4,827 (4,809 to 4,838)</td><td class="num">11,408</td></tr>
+            <tr><td>Lean 4 Neon</td><td class="num">529.7 / 1,549.1</td><td class="num">18.2</td><td class="num">27.1</td><td class="num">5,653 (5,596 to 5,683)</td><td class="num">11,328</td></tr>
+            <tr><td>Kani Opus</td><td class="num">110.3 / 201.7</td><td class="num">16.2</td><td class="num">16.5</td><td class="num">34,739 (34,149 to 35,841)</td><td class="num">1,244</td></tr>
+            <tr><td>Kani Astra</td><td class="num">121.1 / 308.3</td><td class="num">17.5</td><td class="num">17.8</td><td class="num">27,506 (27,267 to 27,619)</td><td class="num">1,368</td></tr>
+            <tr><td>Kani Neon</td><td class="num">103.5 / 424.5</td><td class="num">16.7</td><td class="num">16.3</td><td class="num">33,087 (31,330 to 33,853)</td><td class="num">1,428</td></tr>
+          </tbody></table></div>
+          <ul>
+            <li><strong>Clear:</strong> plain Rust streamed fastest. Its slowest round beat the best round of every other build.</li>
+            <li><strong>Close:</strong> Lean 4 Opus came within about 7% of Go, and Go was faster in every round. Rattle Astra, Rattle Neon and Lean 4 Opus show no clear difference in streaming.</li>
+            <li><strong>Wide spread inside one arm:</strong> the other two Lean 4 builds had 4.3 and 3.7 times the median path latency of Lean 4 Opus, so these figures describe builds, not languages.</li>
+            <li><strong>Pipe floor:</strong> times include the pipe round trip, 16.3 &micro;s at the median with no work done. The host was shared and the run order was not recorded. This is a new session, so do not compare it with the Stage 2 timings.</li>
+          </ul>
+        </div></details>
+
+        <details class="drawer" id="stage3-limits"><summary>Stage 3: limits and AI disclosure</summary><div class="dbody"><ul>
+          <li><strong>One build per cell.</strong> The results describe these builds. They support no statistical claim about a prover or a model, and the models may know these tools to different degrees from training.</li>
+          <li><strong>Bounded is not unbounded.</strong> Kani results hold only up to a small input size, so they are not ranked with the other arms on one scale.</li>
+          <li><strong>Different starting lines.</strong> Stage 3 builders received explicit gates; Stage 1 builders had only the spec. This may have helped or slowed them.</li>
+          <li><strong>Different first checkpoint.</strong> Stage 1 checked 156,492 cases at <code>L1</code> and ran the heavy fuzz later. Stage 3 required all 206,493 at <code>L1</code>.</li>
+          <li><strong>Scoring feedback.</strong> Stage 1 may have limited it less strictly than Stage 3. In Stage 3 only <code>verus-opus</code> used a second scoring call, and it received neutral suite counts only.</li>
+          <li><strong>A hole in the checks.</strong> In the Kani Neon audit, a planted Cyrillic lowercase fault passed all 11 Kani harnesses and all 206,493 checks. Passing every check is strong evidence, not proof.</li>
+          <li><strong>A misreading the proof could not see.</strong> Verus Opus misread the set notation of one rule. Its first scoring call failed with 180 L1 and 462 Final mismatches; it fixed the rule and passed the second.</li>
+          <li><strong>Restart of <code>verus-neon</code> (audit finding P1).</strong> Its first attempt hung in its own test helper. The restart was justified as an outside fault, but the auditor saw no evidence of one. A second hang cost about 65 minutes. The technical grade did not change.</li>
+          <li><strong><code>kani-opus</code> stays in the tables.</strong> It broke the isolation rules, so its proofs earn no credit, but its measurements are shown.</li>
+          <li><strong>Not run:</strong> planted bugs and rule changes on Verus, Kani and Lean 4. Token cost was recorded for one Stage 3 build of nine, and no reviewer was timed.</li>
+          <li><strong>Outside every proof:</strong> stack and heap exhaustion, the remote shell, and whether the spec says what I meant.</li>
+          <li><strong>AI disclosure:</strong> AI models wrote the builds, proofs, audits and counting script, and drafted this page from the stored results. Cross-family blind audits reduce shared blind spots; they do not remove them.</li>
+          <li><strong>Published artefacts:</strong> report, builds and data on GitHub: <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage3">Stage 3</a>.</li>
+        </ul></div></details>
+
         <details class="drawer" id="stage2-replay"><summary>Stage 2: offline shadow replay (6 builds)</summary><div class="dbody">
           <p>I had recorded agent traffic replayed offline through the Go reference and all six Stage 1 builds, with nothing enforced. One model family ran it, another audited it blind. The traffic stays private: this page holds only aggregates and synthetic examples.</p>
           <ul>
@@ -1103,6 +1269,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <tr><td>B3 <code>rattle-neon</code><br><span class="mono">gemini-4-neon</span></td><td class="num">L1+L2 9m 26s<br>L4 57m 46s</td><td class="num">6.74x</td><td>2,045 .rt / 948 specs + 67 lemmas + 3,704 proofs / 778 test (not archived)</td><td class="num">160 KB, 0 dyn</td><td class="num">206,493 PASS (42.1s + 4.2s)</td><td><span class="badge shadow">L4 caveats</span> (Opus 5.6): 0 user axioms, 0 FFI; byte-identical rebuild; best declarative L3 + separate I1/I3/I4; hollow <code>FailedNoResponse</code> lets <code>exit 2</code> pass</td></tr>
           </tbody></table></div>
           <h3>Human reading burden (formal lines vs same model's Rust <code>src/</code>)</h3>
+          <p>Stage 1 counting rules. The <a href="#stage3-reading">Stage 3 recount</a> puts all 15 builds on one basis and replaces these ratios for any comparison between arms.</p>
           <div class="tbl compact"><table><thead><tr><th scope="col">Model</th><th scope="col">Formal lines to audit (excl. generated table)</th><th scope="col">Same model Rust <code>src/</code></th><th scope="col">Formal / Rust ratio</th></tr></thead><tbody>
             <tr><td>Claude Opus 5.6</td><td>756 (912 incl. 156-line table; 1,476 incl. 564-line prose)</td><td>889 (978 incl. build.rs; 1,542 incl. prose)</td><td class="num">0.85x excl. table / 1.03x incl. table (0.96x with prose)</td></tr>
             <tr><td>GPT-6.3 Astra</td><td>~619 (530 specs + 64 inline + ~25 invariants)</td><td>492 (524 incl. build.rs)</td><td class="num">~1.26x lines (1.66x bytes)</td></tr>
@@ -1157,9 +1324,9 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <li><strong>Five costs per arm,</strong> tracked in the <a href="factory.html">Dev Factory</a>: bootstrap (toolchain builds anything), implementation (code passes the corpus), proof (contracts and proof effort, Rattle L3/L4 only), review (cross-family reading of spec and code), repair (fixes after review and replay). Review also records human lines read and review minutes, for the spec and for the code separately.</li>
           <li><strong>Three defect classes:</strong> Specification defect (spec misses intent), Implementation defect (code misses spec, the class formal proofs target under the stated trusted base and zero-FFI scope) or Environmental defect (remote host differs from model).</li>
           <li><strong>Precedent and follow-ups:</strong> AWS Cedar (Lean model, Rust engine, differential testing) is the industrial precedent. Because Stage 1 reached whole-program verification within budget, two conditional follow-ups ran as Stage 1.5: <a href="#stage15-mutation">mutation testing</a> (defects caught only by formal proofs) and <a href="#stage15-evolution">policy evolution</a> (five hidden rule changes measuring maintenance cost). In mutation testing, equivalent logical defects were injected into both arms while the spec stayed frozen, which separates real misses from edits that merely invalidate a proof.</li>
-          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Stage 1.5 (done): 72 mutation cells and 30 evolution cells, with blind cross-family audits of the mutation results and the three final proofs. Stage 2 (done, nothing enforced): <a href="#stage2-replay">offline shadow replay</a> of 20,559 real frames per build with 0 divergences, and an evaluation of <a href="#stage2-maraca">Maraca</a>, both audited blind by another model family.</li>
+          <li><strong>Gates:</strong> Stage 0 (done): sandbox bootstrap of Rattle and AnTT on x86-64-v3 within 45 GB of disk, the <code>cat</code> test and a minimal contract passing. Stage 1 (done, path policy, verdicts, lexer): zero Go mismatches across 206,493 checks on all 6/6 builds, whole-program verification reached within the 3h cap across all 3 families, cross-family audits logged with caveats. Stage 1.5 (done): 72 mutation cells and 30 evolution cells, with blind cross-family audits of the mutation results and the three final proofs. Stage 2 (done, nothing enforced): <a href="#stage2-replay">offline shadow replay</a> of 20,559 real frames per build with 0 divergences, and an evaluation of <a href="#stage2-maraca">Maraca</a>, both audited blind by another model family. Stage 3 (done): nine more blind builds with <a href="#stage3-scorecard">Verus, Kani and Lean 4</a>, one shared <a href="#stage3-reading">reading count</a> and one shared <a href="#stage3-runtime">runtime session</a>.</li>
           <li><strong>Three scorecards:</strong> compatibility (match Go on every vector, never looser than the C# floor); security with a blind spec audit (false allows, missed secret denials, overblocking, Spec vs. Intent gaps); productivity (the five costs).</li>
-          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026, followed by both Stage 1.5 follow-ups and Stage 2.</li>
+          <li><strong>Protocol history, December 2026:</strong> v1 drafted Rattle for the corridor's effect classifier only. v2 after cross-family review added staged scope, Go as reference and C# as floor, held-out Allow cases, a byte-framed fuzzing driver and three separate axes. v2.1 fixed Rust as control arm, added the L0 to L4 scale, three defect classes, the AWS Cedar reference, and gated mutation testing and policy evolution after Stage 1. Stage 1 results published 22 December 2026, followed by both Stage 1.5 follow-ups and Stage 2. Stage 3 ran under its own frozen protocol (v1.1) and finished on 23 December 2026.</li>
         </ul></div></details>
 
         <details class="drawer" id="filter-scope"><summary>Why only the filter</summary><div class="dbody">
