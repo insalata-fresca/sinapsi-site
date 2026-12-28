@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can AI agents prove their own code? | Sinapsi</title>
+<meta name="description" content="From Rust vs. Rattle to 21 AI-built implementations across seven toolchains: a visual research story of how planted faults and traffic replay revealed what formal proofs catch and what they cannot guarantee.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-extended-core.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can AI agents prove their own code? | Sinapsi">
+<meta property="og:description" content="From Rust vs. Rattle to 21 AI-built implementations across seven toolchains: how planted faults and traffic replay exposed the gap between tests, partial proofs, exact proofs, and human intent.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-extended-core.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.015em; color: var(--ink); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--g-b); padding: 0.08em 0.32em; border-radius: 4px; }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* story sections */
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec { padding-block: 42px; border-bottom: 1px solid var(--line); }
+.sec-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sec > h2 { font-size: clamp(25px, 3.8vw, 36px); margin-top: 6px; max-width: 30ch; }
+.sec-lead { margin-top: 12px; font-size: 16.5px; color: var(--ink2); max-width: 66ch; text-wrap: pretty; }
+.sec-lead + .sec-lead { margin-top: 10px; }
+.sec-lead strong { color: var(--ink); }
+
+/* 1. hero / problem in one screen */
+.story-hero { padding-block: 26px 26px; border-bottom: 1px solid var(--line); }
+.story-hero h1 { font-size: clamp(30px, 4.8vw, 48px); margin-top: 8px; max-width: 22ch; line-height: 1.08; }
+.story-hero .sub { margin-top: 10px; font-family: var(--font-display); font-size: clamp(18px, 2.2vw, 21px); font-weight: 500; line-height: 1.32; color: var(--ink2); max-width: 52ch; }
+.hook { margin-top: 16px; max-width: 66ch; display: grid; gap: 8px; }
+.hook .hook-lead { font-size: 17.5px; font-weight: 500; color: var(--ink); line-height: 1.48; }
+.hook p { color: var(--ink2); text-wrap: pretty; }
+
+.visual-card { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.visual-card-head { margin-bottom: 12px; display: grid; gap: 3px; }
+.visual-card-head h3 { font-size: 17px; }
+.visual-card-head p { font-size: 14px; color: var(--muted); max-width: 72ch; line-height: 1.48; }
+.figcap { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); max-width: 80ch; }
+
+/* diagrams */
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.3; }
+.dg .box-soft { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.dg .box-act { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .box-ok { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .box-warn { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
+.dg .box-bad { fill: var(--r-b); stroke: var(--r-t); stroke-width: 1.5; }
+.dg .box-ind { fill: var(--i-b); stroke: var(--i-t); stroke-width: 1.5; }
+.dg .ti { font: 600 15px var(--font-display); fill: var(--ink); }
+.dg .ti2 { font: 600 13.5px var(--font-display); fill: var(--ink); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--ink2); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.07em; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .arr { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.dg .arr-ok { stroke: var(--t-t); stroke-width: 1.8; fill: none; }
+.dg .arr-act { stroke: var(--act); stroke-width: 1.8; fill: none; }
+.dg .arr-warn { stroke: var(--a-t); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+.dg .arr-bad { stroke: var(--r-t); stroke-width: 1.8; fill: none; }
+.dg .t-ok { fill: var(--t-t); }
+.dg .t-act { fill: var(--act); }
+.dg .t-warn { fill: var(--a-t); }
+.dg .t-bad { fill: var(--r-t); }
+.dg .t-ind { fill: var(--i-t); }
+.dg .c-ex { fill: var(--t-t); }
+.dg .c-st { fill: var(--i-t); }
+.dg .c-pt { fill: var(--a-t); }
+.dg .c-ts { fill: var(--act); }
+.dg .c-tr { fill: var(--g-b); }
+.dg .c-save { font: 600 11px var(--font-mono); fill: var(--t-t); }
+.dg .c-full-ok { font: 700 12px var(--font-mono); fill: var(--t-t); }
+.dg .c-full { font: 500 12px var(--font-mono); fill: var(--ink2); }
+.dg .c-div { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
+.dg-wide { display: none; }
+@media (min-width: 820px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+/* 2. visual timeline */
+.scope-banner { margin-top: 18px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-family: var(--font-mono); font-size: 12px; color: var(--ink2); background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 6px; padding: 8px 14px; }
+.timeline { list-style: none; margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .timeline { grid-template-columns: minmax(0, 1fr); } }
+.tstep-card { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--act)); border-radius: 8px; padding: 14px 15px; display: grid; gap: 8px; align-content: start; }
+.tstep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tstep-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c, var(--act)); font-weight: 600; }
+.tstep-links { font-family: var(--font-mono); font-size: 11.5px; display: inline-flex; gap: 8px; }
+.tstep-card h3 { font-size: 16.5px; }
+.tstep-q { font-size: 13.5px; color: var(--muted); font-style: italic; line-height: 1.45; }
+.tstep-r { font-size: 14px; color: var(--ink2); line-height: 1.48; }
+.tstep-r strong { color: var(--ink); }
+.tstep-next { margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--ink); line-height: 1.4; }
+.tstep-next span { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+
+.pivot-callout { margin-top: 18px; background: var(--act-tint); border: 1px solid var(--act); border-left: 4px solid var(--act); border-radius: 8px; padding: 14px 18px; max-width: 82ch; font-size: 15px; color: var(--ink); line-height: 1.55; }
+.pivot-callout strong { font-family: var(--font-display); }
+
+/* 3. mechanisms strip */
+.mech-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .mech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .mech-grid { grid-template-columns: minmax(0, 1fr); } }
+.mech { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--act)); border-radius: 8px; padding: 13px 14px; display: grid; gap: 5px; align-content: start; }
+.mech-kind { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c, var(--act)); }
+.mech h3 { font-size: 15.5px; }
+.mech p { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+
+/* 4. three discovery charts */
+.disc-stack { margin-top: 20px; display: grid; gap: 18px; }
+.disc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 860px) { .disc-pair { grid-template-columns: minmax(0, 1fr); } }
+.disc-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; align-content: start; }
+.disc-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--c, var(--act)); }
+.disc-card h3 { font-size: 19px; }
+.disc-card .disc-body { font-size: 14.5px; color: var(--ink2); line-height: 1.55; }
+.disc-card .disc-body strong { color: var(--ink); }
+.disc-note { font-size: 13px; color: var(--muted); line-height: 1.48; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* 5. three visual lessons */
+.lessons { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .lessons { grid-template-columns: minmax(0, 1fr); } }
+.lesson { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--act)); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; }
+.lesson-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--c, var(--act)); }
+.lesson h3 { font-size: 18px; line-height: 1.22; }
+.lesson-fig { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 10px; }
+.lesson p { font-size: 14.5px; color: var(--ink2); line-height: 1.55; }
+.lesson p strong { color: var(--ink); }
+
+.principle { margin-top: 24px; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--t-t); border-radius: 8px; padding: 18px 22px; max-width: 78ch; display: grid; gap: 6px; }
+.principle h3 { font-size: 18px; color: var(--t-t); }
+.principle p { font-size: 16px; color: var(--ink); line-height: 1.58; }
+
+/* tables & appendix */
+.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+
+.tbl { margin-top: 14px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; line-height: 1.5; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
+.tbl td.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+.dbody .tbl table { min-width: 640px; }
+.dbody .tbl.compact table { min-width: 480px; }
+.dbody p, .dbody li { max-width: 74ch; }
+.build-cards { position: relative; }
+
+#lessons .limits { margin-top: 22px; max-width: 78ch; }
+#appendix .drawers { margin-top: 14px; }
+
+.last { margin-top: 22px; display: grid; gap: 10px; max-width: 640px; }
+.last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.last a:hover { border-color: var(--act); }
+.last i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--act); white-space: nowrap; }
+
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+footer details { margin-top: 6px; }
+footer details summary { cursor: pointer; font-weight: 500; color: var(--ink2); min-height: 44px; display: inline-flex; align-items: center; }
+footer details p { margin-top: 8px; max-width: 72ch; }
+footer button { margin-top: 10px; font: 600 13.5px var(--font-body); min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+
+@media (max-width: 640px) {
+  .mast { padding-block: 12px; gap: 6px 14px; }
+  .nav { gap: 2px 12px; font-size: 11.5px; line-height: 1.4; }
+  .story-hero { padding-block: 24px 22px; }
+  .sec { padding-block: 30px; }
+  .visual-card, .disc-card, .lesson { padding: 14px; }
+  #table21 .dbody { grid-template-columns: minmax(0, 1fr); }
+  #table21 .build-cards { overflow-x: visible; }
+  #table21 .build-cards table, .build-cards tbody { display: block; min-width: 0; }
+  .build-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .build-cards tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+  .build-cards tbody td { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; padding: 2px 0; white-space: normal; overflow-wrap: anywhere; }
+  .build-cards tbody td.num { white-space: normal; }
+  .build-cards tbody td:first-child { display: block; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+  .build-cards tbody td[data-label]::before { content: attr(data-label); color: var(--muted); font: 12.5px/1.4 var(--font-body); }
+}
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
+
+  <main>
+    <article>
+      <!-- 1. THE PROBLEM, IN ONE SCREEN -->
+      <header class="story-hero" id="problem">
+        <div class="eyebrow">Sinapsi research story &middot; 21&ndash;28 Dec 2026 &middot; AI-built, audited, and drafted</div>
+        <h1>Can AI agents prove their own code?</h1>
+        <p class="sub">From Rust vs. Rattle to 21 AI-built implementations across seven toolchains.</p>
+
+        <div class="hook">
+          <p class="hook-lead">AI agents can write software faster than humans can review it. What if they could also produce machine-checkable evidence that their code is correct?</p>
+          <p>In Sinapsi, my personal research platform, policy filters decide which SSH commands agents may run. Across 21 AI-built implementations, three with exact formal proofs caught all 16 hard faults, including one to three their own tests missed.</p>
+        </div>
+
+        <figure class="visual-card" aria-label="Verification chain from human intent to specification to implementation">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 960 226" role="img" aria-label="Diagram showing Intent leading to Specification leading to Implementation. Tests check selected examples against the implementation, and formal proofs check compliance with the specification across all modeled inputs. Between Intent and Specification sits an unproved gap: neither tests nor proofs automatically guarantee that the specification captures human intent.">
+            <defs>
+              <marker id="m-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker>
+              <marker id="m-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--t-t)"/></marker>
+              <marker id="m-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--act)"/></marker>
+            </defs>
+            <rect class="box-warn" x="14" y="24" width="248" height="84" rx="10"/>
+            <text class="lb t-warn" x="32" y="47">1 · HUMAN JUDGMENT</text>
+            <text class="ti" x="32" y="72">Intent</text>
+            <text class="su" x="32" y="92">What commands should be allowed</text>
+
+            <line class="arr-warn" x1="264" y1="66" x2="346" y2="66" marker-end="url(#m-ink)"/>
+            <text class="tk t-warn" x="305" y="54" text-anchor="middle">open gap</text>
+
+            <rect class="box-act" x="356" y="24" width="248" height="84" rx="10"/>
+            <text class="lb t-act" x="374" y="47">2 · WRITTEN RULES</text>
+            <text class="ti" x="374" y="72">Specification</text>
+            <text class="su" x="374" y="92">Frozen contract and formal model</text>
+
+            <line class="arr" x1="606" y1="66" x2="688" y2="66" marker-end="url(#m-ink)"/>
+
+            <rect class="box-ok" x="698" y="24" width="248" height="84" rx="10"/>
+            <text class="lb t-ok" x="716" y="47">3 · AI-BUILT CODE</text>
+            <text class="ti" x="716" y="72">Implementation</text>
+            <text class="su" x="716" y="92">Compiled binary running the rules</text>
+
+            <rect class="box-warn" x="14" y="136" width="332" height="74" rx="8"/>
+            <text class="lb t-warn" x="30" y="158">NOT CHECKED BY TOOLS</text>
+            <text class="su" x="30" y="178">Neither tests nor proofs guarantee</text>
+            <text class="su" x="30" y="196">that the specification matches intent.</text>
+
+            <rect class="box-soft" x="366" y="136" width="280" height="74" rx="8"/>
+            <text class="lb t-act" x="382" y="158">TESTS CHECK EXAMPLES</text>
+            <text class="su" x="382" y="178">Verify sampled inputs at runtime.</text>
+            <text class="su" x="382" y="196">Untested edge cases can slip past.</text>
+
+            <rect class="box-soft" x="666" y="136" width="280" height="74" rx="8"/>
+            <text class="lb t-ok" x="682" y="158">PROOFS CHECK COMPLIANCE</text>
+            <text class="su" x="682" y="178">Check every modeled input against</text>
+            <text class="su" x="682" y="196">the formal specification statically.</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 354" role="img" aria-label="Mobile diagram showing Intent leading to Specification leading to Implementation. Tests check sampled examples; formal proofs check compliance with the specification across all modeled inputs; neither automatically proves the specification matches human intent.">
+            <rect class="box-warn" x="8" y="8" width="344" height="62" rx="8"/>
+            <text class="lb t-warn" x="22" y="29">1 · HUMAN JUDGMENT</text>
+            <text class="ti" x="22" y="52">Intent</text>
+            <text class="su" x="104" y="52">What should be allowed</text>
+
+            <line class="arr-warn" x1="180" y1="72" x2="180" y2="104"/>
+            <text class="tk t-warn" x="192" y="92">unproved gap</text>
+
+            <rect class="box-act" x="8" y="108" width="344" height="62" rx="8"/>
+            <text class="lb t-act" x="22" y="129">2 · WRITTEN RULES</text>
+            <text class="ti" x="22" y="152">Specification</text>
+            <text class="su" x="150" y="152">Frozen formal contract</text>
+
+            <line class="arr" x1="180" y1="172" x2="180" y2="204"/>
+            <text class="tk" x="192" y="192">checked by tests or proofs</text>
+
+            <rect class="box-ok" x="8" y="208" width="344" height="62" rx="8"/>
+            <text class="lb t-ok" x="22" y="229">3 · AI-BUILT CODE</text>
+            <text class="ti" x="22" y="252">Implementation</text>
+            <text class="su" x="166" y="252">Compiled binary</text>
+
+            <rect class="box-soft" x="8" y="286" width="344" height="60" rx="8"/>
+            <text class="su" x="20" y="309">Tests check examples. Proofs check spec</text>
+            <text class="su" x="20" y="329">compliance. Neither proves intent.</text>
+          </svg></div>
+        </figure>
+      </header>
+
+      <!-- 2. THE STORY SO FAR: VISUAL TIMELINE -->
+      <section class="sec" id="story">
+        <div class="sec-kicker">Part 1 &middot; How the question evolved</div>
+        <h2>The story so far: four surprises</h2>
+        <p class="sec-lead">This investigation did not start with 21 builds. It evolved across four public rounds on an earlier, smaller 564-line SSH filter (<a href="rattle-corridor-experiment.html">18 builds across six arms</a>), where each answer exposed a sharper question.</p>
+
+        <div class="scope-banner">
+          <span><strong>Earlier study:</strong> 564-line corridor filter &middot; 18 builds (6 toolchains &times; 3 models) &middot; 21&ndash;24 Dec 2026</span>
+        </div>
+
+        <ol class="timeline" aria-label="Four earlier experimental rounds">
+          <li class="tstep-card" style="--c:var(--act)">
+            <div class="tstep-head">
+              <span class="tstep-tag">Round 1</span>
+              <span class="tstep-links"><a href="https://x.com/insalata_fresca/status/2135272475999031598">X post &rarr;</a></span>
+            </div>
+            <h3>Rust vs. Rattle</h3>
+            <p class="tstep-q">Can AI agents build and prove the same filter in Rattle?</p>
+            <p class="tstep-r"><strong>6 builds, all green</strong> on 206,493 checks. Yet cross-family audits found caveats in every proof: in one build, replacing <code>main</code> with <code>exit 2</code> still verified.</p>
+            <p class="tstep-next"><span>Next question</span>Do proofs pull ahead if faults are planted on purpose?</p>
+          </li>
+
+          <li class="tstep-card" style="--c:var(--i-t)">
+            <div class="tstep-head">
+              <span class="tstep-tag">Round 2</span>
+              <span class="tstep-links"><a href="https://x.com/insalata_fresca/status/2135361970383527980">X post &rarr;</a></span>
+            </div>
+            <h3>Planted faults</h3>
+            <p class="tstep-q">Will formal proofs stop deliberate bugs that tests miss?</p>
+            <p class="tstep-r"><strong>33/33 tie</strong> on 11 neutral bugs. On bug 12, all three archived Rattle proofs refused the edit, yet one contract still permitted the fault (a two-line proof edit plus one import made it verify).</p>
+            <p class="tstep-next"><span>Next question</span>A failing proof is not a strong contract. What about real traffic?</p>
+          </li>
+
+          <li class="tstep-card" style="--c:var(--a-t)">
+            <div class="tstep-head">
+              <span class="tstep-tag">Round 3</span>
+              <span class="tstep-links"><a href="https://x.com/insalata_fresca/status/2135405678449586671">X post &rarr;</a></span>
+            </div>
+            <h3>Recorded traffic</h3>
+            <p class="tstep-q">Do verified filters behave safely on real operational traffic?</p>
+            <p class="tstep-r"><strong>0 divergences</strong> on original rules, yet after a synthetic rule change, tests and proofs stayed green while refusing <strong>16 of 1,748</strong> allowed read-only commands.</p>
+            <p class="tstep-next"><span>Next question</span>Proofs check specs, not intent. How do other tools compare?</p>
+          </li>
+
+          <li class="tstep-card" style="--c:var(--t-t)">
+            <div class="tstep-head">
+              <span class="tstep-tag">Expansion</span>
+              <span class="tstep-links"><a href="https://x.com/insalata_fresca/status/2135735307169394740">Tools</a> <a href="https://x.com/insalata_fresca/status/2136841810970333466">Blood</a></span>
+            </div>
+            <h3>Verus, Kani, Lean &amp; Blood</h3>
+            <p class="tstep-q">Does every tool called "verification" prove the same thing?</p>
+            <p class="tstep-r"><strong>18 builds total</strong>, all passing. Yet Verus and Lean left wrappers to tests, Kani stopped at 16 bytes, and Blood checked contracts at runtime (32/33 neutral bugs caught).</p>
+            <p class="tstep-next"><span>Next step</span>Build a harder benchmark where tests and proofs can actually diverge.</p>
+          </li>
+        </ol>
+
+        <div class="pivot-callout">
+          <strong>Why a new experiment:</strong> The earlier 564-line corridor filter ended in a 33/33 tie between Rust tests and Rattle contracts on neutral bugs. Separating strong proofs from conventional testing required a separate, harder benchmark: a brand-new <strong>588-line SSH pipeline policy engine</strong>, built fresh across <strong>21 implementations</strong> (24&ndash;27 Dec 2026).
+        </div>
+      </section>
+
+      <!-- 3. THE NEW EXPERIMENT, ILLUSTRATED -->
+      <section class="sec" id="experiment">
+        <div class="sec-kicker">Part 2 &middot; The 588-line benchmark (24&ndash;27 Dec 2026)</div>
+        <h2>The new experiment, illustrated</h2>
+        <p class="sec-lead">Every builder received the same frozen 588-line specification (<code>commands-spec.md</code>) for an SSH pipeline classifier using invented command tables, and at most three hours in a networkless container.</p>
+
+        <figure class="visual-card" aria-label="Experimental pipeline: 1 spec times 3 models times 7 toolchains yields 21 builds checked against 606,017 functional cases and 32 deliberate faults">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 960 132" role="img" aria-label="Pipeline diagram: 1 frozen 588-line spec times 3 AI model families (Opus 5.6, Astra 6.3, Gemini 4 Neon) times 7 toolchains produces 21 independent builds, scored on 606,017 functional checks plus 9 framing checks, then probed with 32 deliberate faults (16 basic and 16 hard breaking zero specification examples).">
+            <defs><marker id="m-pipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker></defs>
+            <rect class="box-soft" x="8" y="18" width="140" height="94" rx="9"/>
+            <text class="lb" x="22" y="42">SPEC</text>
+            <text class="ti" x="22" y="68">1 spec</text>
+            <text class="su" x="22" y="88">588 lines frozen</text>
+            <text class="ti" x="160" y="70" text-anchor="middle">&times;</text>
+
+            <rect class="box-soft" x="174" y="18" width="154" height="94" rx="9"/>
+            <text class="lb" x="188" y="42">AI MODELS</text>
+            <text class="ti" x="188" y="68">3 families</text>
+            <text class="su" x="188" y="88">Opus, Astra, Gemini</text>
+            <text class="ti" x="340" y="70" text-anchor="middle">&times;</text>
+
+            <rect class="box-soft" x="354" y="18" width="166" height="94" rx="9"/>
+            <text class="lb" x="368" y="42">TOOLCHAINS</text>
+            <text class="ti" x="368" y="68">7 approaches</text>
+            <text class="su" x="368" y="88">4 check mechanisms</text>
+            <line class="arr" x1="522" y1="65" x2="554" y2="65" marker-end="url(#m-pipe)"/>
+
+            <rect class="box-act" x="562" y="18" width="164" height="94" rx="9"/>
+            <text class="lb t-act" x="576" y="42">IMPLEMENTATIONS</text>
+            <text class="ti" x="576" y="68">21 builds</text>
+            <text class="su" x="576" y="88">606,017 checks each</text>
+            <line class="arr" x1="728" y1="65" x2="760" y2="65" marker-end="url(#m-pipe)"/>
+
+            <rect class="box-warn" x="768" y="18" width="184" height="94" rx="9"/>
+            <text class="lb t-warn" x="782" y="42">DELIBERATE FAULTS</text>
+            <text class="ti" x="782" y="68">32 faults</text>
+            <text class="su" x="782" y="88">16 basic + 16 hard</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 360 226" role="img" aria-label="Mobile pipeline diagram: 1 frozen 588-line spec times 3 AI models times 7 toolchains yields 21 builds passing 606,017 checks, then tested with 32 deliberate faults (16 basic and 16 hard).">
+            <rect class="box-soft" x="6" y="8" width="106" height="72" rx="8"/>
+            <text class="lb" x="16" y="28">SPEC</text>
+            <text class="ti2" x="16" y="49">1 frozen</text>
+            <text class="tk" x="16" y="66">588 lines</text>
+
+            <rect class="box-soft" x="127" y="8" width="106" height="72" rx="8"/>
+            <text class="lb" x="137" y="28">MODELS</text>
+            <text class="ti2" x="137" y="49">3 families</text>
+            <text class="tk" x="137" y="66">Opus/Astra/Gemini</text>
+
+            <rect class="box-soft" x="248" y="8" width="106" height="72" rx="8"/>
+            <text class="lb" x="258" y="28">TOOLS</text>
+            <text class="ti2" x="258" y="49">7 chains</text>
+            <text class="tk" x="258" y="66">4 mechanisms</text>
+
+            <line class="arr" x1="180" y1="84" x2="180" y2="110"/>
+
+            <rect class="box-act" x="6" y="114" width="166" height="102" rx="8"/>
+            <text class="lb t-act" x="18" y="136">BUILDS</text>
+            <text class="ti" x="18" y="162">21 builds</text>
+            <text class="su" x="18" y="182">All 21 pass</text>
+            <text class="su" x="18" y="199">606,017 checks</text>
+
+            <line class="arr" x1="174" y1="165" x2="192" y2="165"/>
+
+            <rect class="box-warn" x="194" y="114" width="160" height="102" rx="8"/>
+            <text class="lb t-warn" x="206" y="136">FAULTS</text>
+            <text class="ti" x="206" y="162">32 faults</text>
+            <text class="su" x="206" y="182">16 basic + 16 hard</text>
+            <text class="su" x="206" y="199">planted 1 at a time</text>
+          </svg></div>
+        </figure>
+
+        <div class="mech-grid" aria-label="Four distinct verification mechanisms">
+          <div class="mech" style="--c:var(--act)">
+            <span class="mech-kind">1 · Tests only</span>
+            <h3>Go &amp; Rust</h3>
+            <p>Verify concrete and randomized inputs at runtime. No static proof.</p>
+          </div>
+          <div class="mech" style="--c:var(--g-t)">
+            <span class="mech-kind">2 · Runtime contracts</span>
+            <h3>Blood v0.0.20</h3>
+            <p>Pairs tests with <code>ensures</code> checks evaluated during execution, not statically.</p>
+          </div>
+          <div class="mech" style="--c:var(--a-t)">
+            <span class="mech-kind">3 · Bounded checking</span>
+            <h3>Kani (BMC)</h3>
+            <p>Exhaustively explores Rust paths up to fixed byte and loop bounds. Not an unbounded proof.</p>
+          </div>
+          <div class="mech" style="--c:var(--t-t)">
+            <span class="mech-kind">4 · Deductive proofs</span>
+            <h3>Rattle, Verus &amp; Lean 4</h3>
+            <p>Statically prove mathematical properties across all modeled inputs before execution.</p>
+          </div>
+        </div>
+
+        <p class="sec-lead"><strong>First result: 21 of 21 builds passed all 606,017 functional checks</strong> (plus nine wire-framing checks) against an independent Go reference, with zero wrong answers, crashes, or timeouts. Functional testing could not tell them apart.</p>
+        <p class="sec-lead">To see what each build's own safeguards actually caught, I injected one deliberate, compiling fault at a time while leaving tests, contracts, and proofs untouched. Each injected fault is a <strong>mutation</strong>. Sixteen basic mutations violate specification examples; sixteen <strong>hard mutations</strong> break zero examples and supply the real test.</p>
+      </section>
+
+      <!-- 4. THE DISCOVERY, NOT A LEADERBOARD -->
+      <section class="sec" id="discovery">
+        <div class="sec-kicker">Part 3 &middot; What the 16 hard faults revealed</div>
+        <h2>The discovery, not a leaderboard</h2>
+        <p class="sec-lead">Separating static checks from combined scores reveals three clear patterns across the 21 builds, without crowning a single toolchain.</p>
+
+        <div class="disc-stack">
+          <!-- Chart 4A: All green baseline -->
+          <div class="disc-card" style="--c:var(--t-t)">
+            <span class="disc-kicker">1 · Routine checks hide the gap</span>
+            <h3>All 21 builds look identical on functional checks and basic faults</h3>
+            <div class="dg-wide"><svg class="dg" viewBox="0 0 920 112" role="img" aria-label="Baseline chart: all 21 of 21 builds passed 606,017 functional checks with zero wrong answers, and all 21 caught 16 of 16 basic mutations in combined checks. On the 16 hard mutations, tests and runtime checks alone missed 1 to 4 faults in 19 of 21 builds; only 2 of 21 (Go Opus tests and Blood Opus tests plus runtime contracts) caught all 16.">
+              <text class="rl" x="0" y="24">606,017 functional checks</text>
+              <rect class="c-tr" x="230" y="11" width="460" height="18" rx="4"/>
+              <rect class="c-ex" x="230" y="11" width="460" height="18" rx="4"/>
+              <text class="c-full-ok" x="704" y="25">21 / 21 passed (0 errors)</text>
+
+              <text class="rl" x="0" y="58">16 basic faults (combined)</text>
+              <rect class="c-tr" x="230" y="45" width="460" height="18" rx="4"/>
+              <rect class="c-ex" x="230" y="45" width="460" height="18" rx="4"/>
+              <text class="c-full-ok" x="704" y="59">21 / 21 caught 16/16</text>
+
+              <text class="rl" x="0" y="92">16 hard faults (tests / runtime)</text>
+              <rect class="c-tr" x="230" y="79" width="460" height="18" rx="4"/>
+              <rect class="c-pt" x="230" y="79" width="44" height="18" rx="4"/>
+              <text class="rv t-warn" x="704" y="93">only 2 / 21 caught 16/16</text>
+            </svg></div>
+            <div class="dg-tall"><svg class="dg" viewBox="0 0 340 162" role="img" aria-label="Mobile baseline chart: 21 of 21 builds passed 606,017 checks and caught 16 of 16 basic faults combined. On 16 hard faults, tests and runtime checks alone caught all 16 in only 2 of 21 builds (Go Opus tests and Blood Opus tests plus runtime contracts).">
+              <text class="rl" x="0" y="16">606,017 functional checks</text>
+              <rect class="c-tr" x="0" y="24" width="230" height="14" rx="3"/>
+              <rect class="c-ex" x="0" y="24" width="230" height="14" rx="3"/>
+              <text class="c-full-ok" x="240" y="36">21/21 pass</text>
+
+              <text class="rl" x="0" y="68">16 basic faults (combined)</text>
+              <rect class="c-tr" x="0" y="76" width="230" height="14" rx="3"/>
+              <rect class="c-ex" x="0" y="76" width="230" height="14" rx="3"/>
+              <text class="c-full-ok" x="240" y="88">21/21 full</text>
+
+              <text class="rl" x="0" y="120">16 hard faults (tests / runtime)</text>
+              <rect class="c-tr" x="0" y="128" width="230" height="14" rx="3"/>
+              <rect class="c-pt" x="0" y="128" width="22" height="14" rx="3"/>
+              <text class="rv t-warn" x="240" y="140">2/21 full</text>
+            </svg></div>
+            <p class="disc-body">Tests and runtime checks alone missed 1 to 4 hard faults in <strong>19 of 21 builds</strong>. One single boundary fault, <code>H14</code> (failing to lowercase uppercase <code>Z</code> in a URL scheme), escaped 19 of 21 test and runtime suites and 14 of 21 combined checks.</p>
+          </div>
+
+          <!-- Charts 4B and 4C side by side on desktop -->
+          <div class="disc-pair">
+            <!-- Chart 4B: Three exact-proof pairs -->
+            <div class="disc-card" style="--c:var(--t-t)">
+              <span class="disc-kicker">2 · Guarantees diverge on hard faults</span>
+              <h3>Three exact proofs beat their own test suites</h3>
+              <svg class="dg" viewBox="0 0 440 206" role="img" aria-label="Three exact-proof builds on the 16 hard mutations: Rattle Opus caught 16/16 by proof vs 14/16 by its own tests (+2 by proof); Verus Opus caught 16/16 by proof vs 15/16 by tests (+1); Verus Gemini caught 16/16 by proof vs 13/16 by tests (+3).">
+                <text class="lb" x="0" y="16">16 HARD FAULTS · PROOF VS OWN TESTS</text>
+                <text class="tk" x="304" y="16" text-anchor="end">16</text>
+                <line class="ax" x1="0" y1="24" x2="440" y2="24"/>
+                <line class="c-div" x1="304" y1="28" x2="304" y2="176"/>
+
+                <text class="ti2" x="0" y="48">Rattle, Opus</text>
+                <rect class="c-tr" x="112" y="34" width="192" height="11" rx="3"/>
+                <rect class="c-ex" x="112" y="34" width="192" height="11" rx="3"/>
+                <text class="rv" x="314" y="44">Proof 16/16</text>
+                <rect class="c-tr" x="112" y="49" width="192" height="11" rx="3"/>
+                <rect class="c-ts" x="112" y="49" width="168" height="11" rx="3"/>
+                <text class="rv" x="314" y="59">Tests 14/16</text>
+                <text class="c-save" x="438" y="44" text-anchor="end">+2</text>
+
+                <text class="ti2" x="0" y="102">Verus, Opus</text>
+                <rect class="c-tr" x="112" y="88" width="192" height="11" rx="3"/>
+                <rect class="c-ex" x="112" y="88" width="192" height="11" rx="3"/>
+                <text class="rv" x="314" y="98">Proof 16/16</text>
+                <rect class="c-tr" x="112" y="103" width="192" height="11" rx="3"/>
+                <rect class="c-ts" x="112" y="103" width="180" height="11" rx="3"/>
+                <text class="rv" x="314" y="113">Tests 15/16</text>
+                <text class="c-save" x="438" y="98" text-anchor="end">+1</text>
+
+                <text class="ti2" x="0" y="156">Verus, Gemini</text>
+                <rect class="c-tr" x="112" y="142" width="192" height="11" rx="3"/>
+                <rect class="c-ex" x="112" y="142" width="192" height="11" rx="3"/>
+                <text class="rv" x="314" y="152">Proof 16/16</text>
+                <rect class="c-tr" x="112" y="157" width="192" height="11" rx="3"/>
+                <rect class="c-ts" x="112" y="157" width="156" height="11" rx="3"/>
+                <text class="rv" x="314" y="167">Tests 13/16</text>
+                <text class="c-save" x="438" y="152" text-anchor="end">+3</text>
+
+                <rect class="c-ex" x="0" y="191" width="12" height="10" rx="2"/><text class="tk" x="18" y="200">Exact static proof</text>
+                <rect class="c-ts" x="150" y="191" width="12" height="10" rx="2"/><text class="tk" x="168" y="200">Same build's own tests</text>
+              </svg>
+              <p class="disc-body">In these three builds, proving exact byte-level output caught every hard fault, rescuing bugs their own tests missed. Static proofs also rescued <code>H14</code> in five builds total (these three plus Rattle Gemini and Verus Astra).</p>
+              <p class="disc-note">Lean 4 Opus hit 15/16 by proof vs 14/16 by tests (missing <code>H14</code>). Partial deductive builds flagged 1&ndash;9/16 statically (Lean 4 Gemini's 6* includes raw script breaks); Kani BMC caught 3&ndash;8/16 and +0 beyond its own tests. <a href="#chart21">See all 21 builds &rarr;</a></p>
+            </div>
+
+            <!-- Chart 4C: Five builds at 32/32 combined -->
+            <div class="disc-card" style="--c:var(--act)">
+              <span class="disc-kicker">3 · Tests can excel too</span>
+              <h3>Five builds reached 32/32 combined (not static-only)</h3>
+              <svg class="dg" viewBox="0 0 440 206" role="img" aria-label="Five builds reached 32 of 32 combined mutations (16 basic plus 16 hard): Rattle Opus (exact proof with 31 isolated static catches plus tests, 32/32 combined), Verus Opus (exact proof with 32 static catches plus tests), Verus Gemini (exact proof with 31 static catches plus tests), Go Opus (tests only, self-mutation hardened), and Blood Opus (tests plus runtime contracts, self-mutation hardened).">
+                <text class="lb" x="0" y="16">COMBINED SCORE /32 · MECHANISM</text>
+                <text class="tk" x="348" y="16" text-anchor="end">32</text>
+                <line class="ax" x1="0" y1="24" x2="440" y2="24"/>
+
+                <text class="rl" x="0" y="47">Rattle, Opus</text>
+                <rect class="c-ex" x="112" y="36" width="236" height="14" rx="3"/>
+                <text class="tk" x="120" y="47" style="fill:var(--on-act)">Exact proof (31 isolated) + tests</text>
+                <text class="c-full-ok" x="438" y="47" text-anchor="end">32/32</text>
+
+                <text class="rl" x="0" y="79">Verus, Opus</text>
+                <rect class="c-ex" x="112" y="68" width="236" height="14" rx="3"/>
+                <text class="tk" x="120" y="79" style="fill:var(--on-act)">Exact proof (32 static) + tests</text>
+                <text class="c-full-ok" x="438" y="79" text-anchor="end">32/32</text>
+
+                <text class="rl" x="0" y="111">Verus, Gemini</text>
+                <rect class="c-ex" x="112" y="100" width="236" height="14" rx="3"/>
+                <text class="tk" x="120" y="111" style="fill:var(--on-act)">Exact proof (31 static) + tests</text>
+                <text class="c-full-ok" x="438" y="111" text-anchor="end">32/32</text>
+
+                <text class="rl" x="0" y="143">Go, Opus</text>
+                <rect class="c-ts" x="112" y="132" width="236" height="14" rx="3"/>
+                <text class="tk" x="120" y="143" style="fill:var(--on-act)">Tests only (self-mutated)</text>
+                <text class="c-full-ok" x="438" y="143" text-anchor="end">32/32</text>
+
+                <text class="rl" x="0" y="175">Blood, Opus</text>
+                <rect class="c-ts" x="112" y="164" width="236" height="14" rx="3"/>
+                <text class="tk" x="120" y="175" style="fill:var(--on-act)">Tests + runtime ensures</text>
+                <text class="c-full-ok" x="438" y="175" text-anchor="end">32/32</text>
+
+                <text class="tk" x="0" y="200">No universal winner: different evidence scopes</text>
+              </svg>
+              <p class="disc-body"><strong>Go Opus</strong> (tests alone) and <strong>Blood Opus</strong> (tests plus runtime <code>ensures</code> contracts) also reached 32/32 combined after their builders ran self-mutation cycles to harden their suites.</p>
+              <p class="disc-note">In Rattle Opus, 31/32 faults are isolated static catches: B14 is excluded by its formal spec, while an uncontracted helper leaves rejection unisolated (basic tests caught B14, yielding 32/32 combined). Verus Gemini B12 sat in an unproved Rust shim. <a href="#table21">Full table &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. WHAT THIS TAUGHT ME -->
+      <section class="sec" id="lessons">
+        <div class="sec-kicker">Part 4 &middot; Three lessons from the audits</div>
+        <h2>What this experiment taught me</h2>
+        <p class="sec-lead">Independent adversarial audits of all 12 verified and bounded builds exposed three distinct limits that separate useful verification from false confidence.</p>
+
+        <div class="lessons">
+          <!-- Lesson 1 -->
+          <article class="lesson" style="--c:var(--a-t)">
+            <span class="lesson-num">Lesson 1</span>
+            <h3>A weak proof is not an exact-behavior proof</h3>
+            <div class="lesson-fig"><svg class="dg" viewBox="0 0 280 96" role="img" aria-label="Conceptual diagram: a loose partial-property box accepts both the right answer and a broken unknown answer as green; a tight exact-output box accepts only the exact bytes and rejects broken answers.">
+              <rect class="box-warn" x="4" y="8" width="128" height="80" rx="7"/>
+              <text class="lb t-warn" x="14" y="25">PARTIAL PROPERTY</text>
+              <text class="tk" x="14" y="45">Right answer ✓</text>
+              <text class="tk t-bad" x="14" y="63">All "unknown" ✓</text>
+              <text class="tk t-bad" x="14" y="79">Empty body ✓</text>
+
+              <rect class="box-ok" x="148" y="8" width="128" height="80" rx="7"/>
+              <text class="lb t-ok" x="158" y="25">EXACT OUTPUT</text>
+              <text class="tk t-ok" x="158" y="48">Exact bytes ✓</text>
+              <text class="tk t-bad" x="158" y="70">Any mismatch ✗</text>
+            </svg></div>
+            <p>All 12 verified and bounded builds passed with zero hidden axioms, yet static catches spanned 7/32 to 32/32. Safety properties alone (<code>P1</code>&ndash;<code>P6</code>) let broken binaries answering "unknown" pass in Verus Astra, Kani Opus, and Kani Gemini. Rattle Gemini claimed 11/12 promises proved; audit confirmed 1, because contracts only required <em>some</em> valid reading.</p>
+          </article>
+
+          <!-- Lesson 2 -->
+          <article class="lesson" style="--c:var(--i-t)">
+            <span class="lesson-num">Lesson 2</span>
+            <h3>A broken proof does not prove a violated contract</h3>
+            <div class="lesson-fig"><svg class="dg" viewBox="0 0 280 96" role="img" aria-label="Conceptual diagram: a verifier exiting non-zero after an edit splits into two causes. Left: brittle tactic script fails even on a no-op edit while the contract still allows the bug. Right: the contract genuinely forbids the fault.">
+              <rect class="box-soft" x="62" y="4" width="156" height="24" rx="5"/>
+              <text class="tk" x="140" y="20" text-anchor="middle">Edit fails verifier</text>
+              <line class="arr" x1="108" y1="28" x2="68" y2="46"/>
+              <line class="arr" x1="172" y1="28" x2="212" y2="46"/>
+
+              <rect class="box-warn" x="4" y="46" width="128" height="46" rx="6"/>
+              <text class="lb t-warn" x="12" y="63">SCRIPT BROKE</text>
+              <text class="tk" x="12" y="81">No-op fails too</text>
+
+              <rect class="box-ok" x="148" y="46" width="128" height="46" rx="6"/>
+              <text class="lb t-ok" x="156" y="63">CONTRACT FORBIDS</text>
+              <text class="tk" x="156" y="81">Bug excluded</text>
+            </svg></div>
+            <p>Automated tactics break on harmless edits. On Rattle Gemini <code>B16</code>, a no-op rewrite on the same line also failed, so it counts as missed. Lean 4 Gemini had three extra basic script breaks (two repairable) and <code>6*/16</code> raw hard failures. On Rattle Opus <code>B14</code>, an uncontracted helper left rejection unisolated (31/32 isolated).</p>
+          </article>
+
+          <!-- Lesson 3 -->
+          <article class="lesson" style="--c:var(--r-t)">
+            <span class="lesson-num">Lesson 3</span>
+            <h3>An exact proof against a wrong spec misses intent</h3>
+            <div class="lesson-fig"><svg class="dg" viewBox="0 0 280 96" role="img" aria-label="Conceptual diagram: Intent differs from Formal Spec, yet an exact proof passes green, allowing wrong behavior to ship, as seen in Lean 4 Opus H14, co-mutated Rattle Opus specs, and Round 3 D4.">
+              <rect class="box-bad" x="4" y="10" width="116" height="44" rx="6"/>
+              <text class="lb t-bad" x="14" y="27">SPEC GAP</text>
+              <text class="tk" x="14" y="45">Intent &ne; Spec</text>
+
+              <line class="arr-bad" x1="122" y1="32" x2="152" y2="32"/>
+
+              <rect class="box-ok" x="154" y="10" width="122" height="44" rx="6"/>
+              <text class="lb t-ok" x="164" y="27">PROOF GREEN</text>
+              <text class="tk" x="164" y="45">Code = Spec ✓</text>
+
+              <rect class="box-soft" x="4" y="64" width="272" height="26" rx="5"/>
+              <text class="tk t-bad" x="140" y="81" text-anchor="middle">Wrong behavior still passes</text>
+            </svg></div>
+            <p>Lean 4 Opus reused executable <code>toLower</code> inside its formal spec, letting <code>H14</code> pass both proofs and tests. In two Rattle Opus trials, planting the same fault in code and spec verified cleanly. Outside the core model, unproved I/O liveness (Rattle Opus hang 3/3) and 1 MiB stack recursion (Verus Gemini) still failed at runtime.</p>
+          </article>
+        </div>
+
+        <div class="principle">
+          <h3>Architectural principle</h3>
+          <p>Trustworthy agentic software requires complementary evidence: tests and runtime checks for broad operational coverage, exact functional proofs where silent edge cases are unacceptable, and independent validation of the specification itself against human intent.</p>
+        </div>
+
+        <aside class="limits" id="limits" aria-label="Study limits and scope">
+          <h3>Limits and scope of evidence</h3>
+          <ul>
+            <li><strong>No ranking or universal winner:</strong> One 588-line module, one build per model and toolchain pair, varied effort (including builder self-mutation hardening), and varied proof depth.</li>
+            <li><strong>Shared reference oracle:</strong> One author wrote the shared Go reference and external scorer; any misreading shared with all 21 builds stays invisible.</li>
+            <li><strong>Public artifacts:</strong> The 588-line specification, reference scorer, 12 Round 1 builds, mutation diffs, and 3 Rattle audits are public in <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/commands-round1"><code>benchmarks/commands-round1</code></a>; the 9 later Verus, Kani, and Lean 4 build sources and audits stay private.</li>
+            <li><strong>Operational gateway separate:</strong> This page studies offline benchmark builds; the public <code>sinapsi-sshgw</code> <code>v0.4.0</code> pre-release is separate (<a href="#provenance">Appendix 7</a>).</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- 6. PROGRESSIVE DISCLOSURE: FULL APPENDIX -->
+      <section class="sec" id="appendix">
+        <div class="sec-kicker">Part 5 &middot; Progressive disclosure</div>
+        <h2>Appendix: Full 21-build data, audits, and method</h2>
+        <p class="sec-lead">Every claim above rests on the complete tables, charts, audit records, mutation lists, toolchain versions, and protocol exceptions below. Open individual drawers or expand all to inspect or print.</p>
+
+        <div class="drawerbar" hidden data-scope="appendix"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+
+        <div class="drawers">
+          <details class="drawer" id="chart21"><summary>1. Full 21-build visual comparison <small>all 7 toolchains, static vs tests vs combined</small></summary><div class="dbody">
+            <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 724" role="img" aria-label="Full comparison of 32 planted faults across all 21 builds. All 21 combined checks caught 16 of 16 basic faults. On 16 hard faults breaking zero spec examples, exact static proofs caught 16 of 16 in Rattle Opus (tests 14, 31 isolated static with B14 unisolated, combined 32), Verus Opus (tests 15, combined 32), and Verus Gemini (tests 13, combined 32). Lean 4 Opus caught 15 by proof and 14 by tests (combined 31). Static checks in partial-proof builds flagged 1 to 9 hard faults: Rattle Gemini (9 proof, 14 tests, 31 combined), Rattle Astra (1, 12, 28), Verus Astra (6, 13, 31), Lean 4 Gemini (6 observed Lean failures including possible proof-script breaks, 14 tests, 31 combined), Lean 4 Astra (1, 14, 31). Bounded model checking in Kani caught 3 to 8 hard faults alone and zero beyond tests: Kani Opus (8, 15, 31), Kani Gemini (5, 14, 30), Kani Astra (3, 15, 31). Test-only hard catches: Go Opus 16 (32 combined), Go Gemini 15 (31), Go Astra 14 (30), Rust Opus/Gemini/Astra 15 each (31). Tests plus runtime contracts in Blood: Blood Opus 16 (32), Blood Gemini 12 (28), Blood Astra 14 (30).">
+<text class="lb" x="6" y="22">BUILD</text>
+<text class="lb" x="132" y="22">BASIC (16) · STATIC ALONE</text>
+<text class="lb" x="436" y="22">HARD (16) · STATIC (TOP) VS TESTS</text>
+<text class="lb" x="994" y="22" text-anchor="end">COMBINED /32</text>
+<text class="tk" x="132" y="38">All 21 combined: 16/16</text>
+<line class="c-div" x1="340" y1="52" x2="340" y2="438"/>
+<line class="c-div" x1="724" y1="52" x2="724" y2="708"/>
+<text class="tk" x="340" y="38" text-anchor="end">16</text>
+<text class="tk" x="436" y="38">Break 0 spec examples</text>
+<text class="tk" x="724" y="38" text-anchor="end">16</text>
+<text class="tk" x="994" y="38" text-anchor="end">Basic + Hard</text>
+<line class="ax" x1="6" y1="48" x2="994" y2="48"/>
+<text class="ti2" x="6" y="66">Rattle</text>
+<text class="rl" x="16" y="87">Opus</text>
+<rect class="c-tr" x="132" y="77" width="208" height="12" rx="3"/>
+<rect class="c-ex" x="132" y="77" width="195" height="12" rx="3"/>
+<text class="rv" x="348" y="87">15/16†</text>
+<rect class="c-tr" x="436" y="74" width="288" height="8" rx="2"/>
+<rect class="c-ex" x="436" y="74" width="288" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="84" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="84" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="87">P 16 · T 14</text>
+<text class="c-save" x="832" y="87">+2 by proof</text>
+<text class="c-full-ok" x="994" y="87" text-anchor="end">32/32</text>
+<text class="rl" x="16" y="111">Gemini</text>
+<rect class="c-tr" x="132" y="101" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="101" width="143" height="12" rx="3"/>
+<text class="rv" x="348" y="111">11/16</text>
+<rect class="c-tr" x="436" y="98" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="98" width="162" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="108" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="108" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="111">P 9 · T 14</text>
+<text class="c-save" x="832" y="111">+1 by proof</text>
+<text class="c-full" x="994" y="111" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="135">Astra</text>
+<rect class="c-tr" x="132" y="125" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="125" width="91" height="12" rx="3"/>
+<text class="rv" x="348" y="135">7/16</text>
+<rect class="c-tr" x="436" y="122" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="122" width="18" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="132" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="132" width="216" height="8" rx="2"/>
+<text class="rv" x="734" y="135">P 1 · T 12</text>
+<text class="tk" x="832" y="135">+0 by proof</text>
+<text class="c-full" x="994" y="135" text-anchor="end">28/32</text>
+<text class="ti2" x="6" y="160">Verus</text>
+<text class="rl" x="16" y="181">Opus</text>
+<rect class="c-tr" x="132" y="171" width="208" height="12" rx="3"/>
+<rect class="c-ex" x="132" y="171" width="208" height="12" rx="3"/>
+<text class="rv" x="348" y="181">16/16</text>
+<rect class="c-tr" x="436" y="168" width="288" height="8" rx="2"/>
+<rect class="c-ex" x="436" y="168" width="288" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="178" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="178" width="270" height="8" rx="2"/>
+<text class="rv" x="734" y="181">P 16 · T 15</text>
+<text class="c-save" x="832" y="181">+1 by proof</text>
+<text class="c-full-ok" x="994" y="181" text-anchor="end">32/32</text>
+<text class="rl" x="16" y="205">Gemini</text>
+<rect class="c-tr" x="132" y="195" width="208" height="12" rx="3"/>
+<rect class="c-ex" x="132" y="195" width="195" height="12" rx="3"/>
+<text class="rv" x="348" y="205">15/16</text>
+<rect class="c-tr" x="436" y="192" width="288" height="8" rx="2"/>
+<rect class="c-ex" x="436" y="192" width="288" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="202" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="202" width="234" height="8" rx="2"/>
+<text class="rv" x="734" y="205">P 16 · T 13</text>
+<text class="c-save" x="832" y="205">+3 by proof</text>
+<text class="c-full-ok" x="994" y="205" text-anchor="end">32/32</text>
+<text class="rl" x="16" y="229">Astra</text>
+<rect class="c-tr" x="132" y="219" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="219" width="130" height="12" rx="3"/>
+<text class="rv" x="348" y="229">10/16</text>
+<rect class="c-tr" x="436" y="216" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="216" width="108" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="226" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="226" width="234" height="8" rx="2"/>
+<text class="rv" x="734" y="229">P 6 · T 13</text>
+<text class="c-save" x="832" y="229">+2 by proof</text>
+<text class="c-full" x="994" y="229" text-anchor="end">31/32</text>
+<text class="ti2" x="6" y="254">Lean 4</text>
+<text class="rl" x="16" y="275">Opus</text>
+<rect class="c-tr" x="132" y="265" width="208" height="12" rx="3"/>
+<rect class="c-st" x="132" y="265" width="208" height="12" rx="3"/>
+<text class="rv" x="348" y="275">16/16</text>
+<rect class="c-tr" x="436" y="262" width="288" height="8" rx="2"/>
+<rect class="c-st" x="436" y="262" width="270" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="272" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="272" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="275">P 15 · T 14</text>
+<text class="c-save" x="832" y="275">+1 by proof</text>
+<text class="c-full" x="994" y="275" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="299">Gemini</text>
+<rect class="c-tr" x="132" y="289" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="289" width="130" height="12" rx="3"/>
+<text class="rv" x="348" y="299">10/16</text>
+<rect class="c-tr" x="436" y="286" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="286" width="108" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="296" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="296" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="299">P 6* · T 14</text>
+<text class="c-save" x="832" y="299">+1 static*</text>
+<text class="c-full" x="994" y="299" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="323">Astra</text>
+<rect class="c-tr" x="132" y="313" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="313" width="78" height="12" rx="3"/>
+<text class="rv" x="348" y="323">6/16</text>
+<rect class="c-tr" x="436" y="310" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="310" width="18" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="320" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="320" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="323">P 1 · T 14</text>
+<text class="c-save" x="832" y="323">+1 by proof</text>
+<text class="c-full" x="994" y="323" text-anchor="end">31/32</text>
+<text class="ti2" x="6" y="348">Kani (BMC)</text>
+<text class="rl" x="16" y="369">Opus</text>
+<rect class="c-tr" x="132" y="359" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="359" width="117" height="12" rx="3"/>
+<text class="rv" x="348" y="369">9/16</text>
+<rect class="c-tr" x="436" y="356" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="356" width="144" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="366" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="366" width="270" height="8" rx="2"/>
+<text class="rv" x="734" y="369">B 8 · T 15</text>
+<text class="tk" x="832" y="369">+0 by BMC</text>
+<text class="c-full" x="994" y="369" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="393">Gemini</text>
+<rect class="c-tr" x="132" y="383" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="383" width="78" height="12" rx="3"/>
+<text class="rv" x="348" y="393">6/16</text>
+<rect class="c-tr" x="436" y="380" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="380" width="90" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="390" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="390" width="252" height="8" rx="2"/>
+<text class="rv" x="734" y="393">B 5 · T 14</text>
+<text class="tk" x="832" y="393">+0 by BMC</text>
+<text class="c-full" x="994" y="393" text-anchor="end">30/32</text>
+<text class="rl" x="16" y="417">Astra</text>
+<rect class="c-tr" x="132" y="407" width="208" height="12" rx="3"/>
+<rect class="c-pt" x="132" y="407" width="91" height="12" rx="3"/>
+<text class="rv" x="348" y="417">7/16</text>
+<rect class="c-tr" x="436" y="404" width="288" height="8" rx="2"/>
+<rect class="c-pt" x="436" y="404" width="54" height="8" rx="2"/>
+<rect class="c-tr" x="436" y="414" width="288" height="8" rx="2"/>
+<rect class="c-ts" x="436" y="414" width="270" height="8" rx="2"/>
+<text class="rv" x="734" y="417">B 3 · T 15</text>
+<text class="tk" x="832" y="417">+0 by BMC</text>
+<text class="c-full" x="994" y="417" text-anchor="end">31/32</text>
+<line class="c-div" x1="6" y1="438" x2="994" y2="438"/>
+<text class="lb" x="6" y="454">TESTS ONLY / RUNTIME CONTRACTS (NO STATIC PROOF)</text>
+<text class="ti2" x="6" y="472">Go</text>
+<text class="rl" x="16" y="491">Opus</text>
+<text class="tk" x="132" y="491">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="482" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="482" width="288" height="10" rx="2"/>
+<text class="rv" x="734" y="491">T 16/16</text>
+<text class="c-full-ok" x="994" y="491" text-anchor="end">32/32</text>
+<text class="rl" x="16" y="511">Gemini</text>
+<text class="tk" x="132" y="511">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="502" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="502" width="270" height="10" rx="2"/>
+<text class="rv" x="734" y="511">T 15/16</text>
+<text class="c-full" x="994" y="511" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="531">Astra</text>
+<text class="tk" x="132" y="531">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="522" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="522" width="252" height="10" rx="2"/>
+<text class="rv" x="734" y="531">T 14/16</text>
+<text class="c-full" x="994" y="531" text-anchor="end">30/32</text>
+<text class="ti2" x="6" y="554">Rust</text>
+<text class="rl" x="16" y="573">Opus</text>
+<text class="tk" x="132" y="573">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="564" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="564" width="270" height="10" rx="2"/>
+<text class="rv" x="734" y="573">T 15/16</text>
+<text class="c-full" x="994" y="573" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="593">Gemini</text>
+<text class="tk" x="132" y="593">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="584" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="584" width="270" height="10" rx="2"/>
+<text class="rv" x="734" y="593">T 15/16</text>
+<text class="c-full" x="994" y="593" text-anchor="end">31/32</text>
+<text class="rl" x="16" y="613">Astra</text>
+<text class="tk" x="132" y="613">tests only: 16/16</text>
+<rect class="c-tr" x="436" y="604" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="604" width="270" height="10" rx="2"/>
+<text class="rv" x="734" y="613">T 15/16</text>
+<text class="c-full" x="994" y="613" text-anchor="end">31/32</text>
+<text class="ti2" x="6" y="636">Blood</text>
+<text class="rl" x="16" y="655">Opus</text>
+<text class="tk" x="132" y="655">tests + runtime: 16/16</text>
+<rect class="c-tr" x="436" y="646" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="646" width="288" height="10" rx="2"/>
+<text class="rv" x="734" y="655">C/T 16/16</text>
+<text class="c-full-ok" x="994" y="655" text-anchor="end">32/32</text>
+<text class="rl" x="16" y="675">Gemini</text>
+<text class="tk" x="132" y="675">tests + runtime: 16/16</text>
+<rect class="c-tr" x="436" y="666" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="666" width="216" height="10" rx="2"/>
+<text class="rv" x="734" y="675">C/T 12/16</text>
+<text class="c-full" x="994" y="675" text-anchor="end">28/32</text>
+<text class="rl" x="16" y="695">Astra</text>
+<text class="tk" x="132" y="695">tests + runtime: 16/16</text>
+<rect class="c-tr" x="436" y="686" width="288" height="10" rx="2"/>
+<rect class="c-ts" x="436" y="686" width="252" height="10" rx="2"/>
+<text class="rv" x="734" y="695">C/T 14/16</text>
+<text class="c-full" x="994" y="695" text-anchor="end">30/32</text>
+</svg></div>
+            <div class="dg-tall"><svg class="dg" viewBox="0 0 400 663" role="img" aria-label="Mobile summary of 16 hard faults (static proof or bounded check vs tests) and 32-fault combined check across all 21 builds. Exact static proofs hit 16/16 hard (32/32 combined) in Rattle Opus, Verus Opus, and Verus Gemini; Go Opus (tests) and Blood Opus (tests plus runtime contracts) also reached 32/32 combined. Lean 4 Gemini's 6* hard count records observed Lean failures including possible proof-script breaks. Tests and runtime checks alone missed 1 to 4 hard faults in 19 of 21 builds.">
+<text class="lb" x="4" y="18">16 HARD FAULTS · STATIC VS TESTS</text>
+<text class="lb" x="396" y="18" text-anchor="end">FULL /32</text>
+<text class="tk" x="4" y="34">Top: proof/BMC · Bottom: tests</text>
+<text class="tk" x="240" y="34" text-anchor="end">16</text>
+<line class="ax" x1="4" y1="42" x2="396" y2="42"/>
+<text class="ti2" x="4" y="58">Rattle</text>
+<text class="rl" x="10" y="78">Opus</text>
+<rect class="c-tr" x="80" y="66" width="160" height="7" rx="2"/>
+<rect class="c-ex" x="80" y="66" width="160" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="75" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="75" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="78">P16 T14</text>
+<text class="c-save" x="318" y="78">+2</text>
+<text class="c-full-ok" x="396" y="78" text-anchor="end">32/32</text>
+<text class="rl" x="10" y="100">Gemini</text>
+<rect class="c-tr" x="80" y="88" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="88" width="90" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="97" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="97" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="100">P9 T14</text>
+<text class="c-save" x="318" y="100">+1</text>
+<text class="c-full" x="396" y="100" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="122">Astra</text>
+<rect class="c-tr" x="80" y="110" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="110" width="10" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="119" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="119" width="120" height="7" rx="2"/>
+<text class="rv" x="248" y="122">P1 T12</text>
+<text class="c-full" x="396" y="122" text-anchor="end">28/32</text>
+<text class="ti2" x="4" y="144">Verus</text>
+<text class="rl" x="10" y="164">Opus</text>
+<rect class="c-tr" x="80" y="152" width="160" height="7" rx="2"/>
+<rect class="c-ex" x="80" y="152" width="160" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="161" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="161" width="150" height="7" rx="2"/>
+<text class="rv" x="248" y="164">P16 T15</text>
+<text class="c-save" x="318" y="164">+1</text>
+<text class="c-full-ok" x="396" y="164" text-anchor="end">32/32</text>
+<text class="rl" x="10" y="186">Gemini</text>
+<rect class="c-tr" x="80" y="174" width="160" height="7" rx="2"/>
+<rect class="c-ex" x="80" y="174" width="160" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="183" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="183" width="130" height="7" rx="2"/>
+<text class="rv" x="248" y="186">P16 T13</text>
+<text class="c-save" x="318" y="186">+3</text>
+<text class="c-full-ok" x="396" y="186" text-anchor="end">32/32</text>
+<text class="rl" x="10" y="208">Astra</text>
+<rect class="c-tr" x="80" y="196" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="196" width="60" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="205" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="205" width="130" height="7" rx="2"/>
+<text class="rv" x="248" y="208">P6 T13</text>
+<text class="c-save" x="318" y="208">+2</text>
+<text class="c-full" x="396" y="208" text-anchor="end">31/32</text>
+<text class="ti2" x="4" y="230">Lean 4</text>
+<text class="rl" x="10" y="250">Opus</text>
+<rect class="c-tr" x="80" y="238" width="160" height="7" rx="2"/>
+<rect class="c-st" x="80" y="238" width="150" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="247" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="247" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="250">P15 T14</text>
+<text class="c-save" x="318" y="250">+1</text>
+<text class="c-full" x="396" y="250" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="272">Gemini</text>
+<rect class="c-tr" x="80" y="260" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="260" width="60" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="269" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="269" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="272">P6* T14</text>
+<text class="c-save" x="318" y="272">+1*</text>
+<text class="c-full" x="396" y="272" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="294">Astra</text>
+<rect class="c-tr" x="80" y="282" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="282" width="10" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="291" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="291" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="294">P1 T14</text>
+<text class="c-save" x="318" y="294">+1</text>
+<text class="c-full" x="396" y="294" text-anchor="end">31/32</text>
+<text class="ti2" x="4" y="316">Kani (BMC)</text>
+<text class="rl" x="10" y="336">Opus</text>
+<rect class="c-tr" x="80" y="324" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="324" width="80" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="333" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="333" width="150" height="7" rx="2"/>
+<text class="rv" x="248" y="336">B8 T15</text>
+<text class="c-full" x="396" y="336" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="358">Gemini</text>
+<rect class="c-tr" x="80" y="346" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="346" width="50" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="355" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="355" width="140" height="7" rx="2"/>
+<text class="rv" x="248" y="358">B5 T14</text>
+<text class="c-full" x="396" y="358" text-anchor="end">30/32</text>
+<text class="rl" x="10" y="380">Astra</text>
+<rect class="c-tr" x="80" y="368" width="160" height="7" rx="2"/>
+<rect class="c-pt" x="80" y="368" width="30" height="7" rx="2"/>
+<rect class="c-tr" x="80" y="377" width="160" height="7" rx="2"/>
+<rect class="c-ts" x="80" y="377" width="150" height="7" rx="2"/>
+<text class="rv" x="248" y="380">B3 T15</text>
+<text class="c-full" x="396" y="380" text-anchor="end">31/32</text>
+<line class="c-div" x1="4" y1="398" x2="396" y2="398"/>
+<text class="lb" x="4" y="412">TESTS / RUNTIME (NO PROOF)</text>
+<text class="ti2" x="4" y="428">Go</text>
+<text class="rl" x="10" y="446">Opus</text>
+<rect class="c-tr" x="80" y="438" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="438" width="160" height="9" rx="2"/>
+<text class="rv" x="248" y="446">T16/16</text>
+<text class="c-full-ok" x="396" y="446" text-anchor="end">32/32</text>
+<text class="rl" x="10" y="465">Gemini</text>
+<rect class="c-tr" x="80" y="457" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="457" width="150" height="9" rx="2"/>
+<text class="rv" x="248" y="465">T15/16</text>
+<text class="c-full" x="396" y="465" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="484">Astra</text>
+<rect class="c-tr" x="80" y="476" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="476" width="140" height="9" rx="2"/>
+<text class="rv" x="248" y="484">T14/16</text>
+<text class="c-full" x="396" y="484" text-anchor="end">30/32</text>
+<text class="ti2" x="4" y="505">Rust</text>
+<text class="rl" x="10" y="523">Opus</text>
+<rect class="c-tr" x="80" y="515" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="515" width="150" height="9" rx="2"/>
+<text class="rv" x="248" y="523">T15/16</text>
+<text class="c-full" x="396" y="523" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="542">Gemini</text>
+<rect class="c-tr" x="80" y="534" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="534" width="150" height="9" rx="2"/>
+<text class="rv" x="248" y="542">T15/16</text>
+<text class="c-full" x="396" y="542" text-anchor="end">31/32</text>
+<text class="rl" x="10" y="561">Astra</text>
+<rect class="c-tr" x="80" y="553" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="553" width="150" height="9" rx="2"/>
+<text class="rv" x="248" y="561">T15/16</text>
+<text class="c-full" x="396" y="561" text-anchor="end">31/32</text>
+<text class="ti2" x="4" y="582">Blood</text>
+<text class="rl" x="10" y="600">Opus</text>
+<rect class="c-tr" x="80" y="592" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="592" width="160" height="9" rx="2"/>
+<text class="rv" x="248" y="600">C/T16</text>
+<text class="c-full-ok" x="396" y="600" text-anchor="end">32/32</text>
+<text class="rl" x="10" y="619">Gemini</text>
+<rect class="c-tr" x="80" y="611" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="611" width="120" height="9" rx="2"/>
+<text class="rv" x="248" y="619">C/T12</text>
+<text class="c-full" x="396" y="619" text-anchor="end">28/32</text>
+<text class="rl" x="10" y="638">Astra</text>
+<rect class="c-tr" x="80" y="630" width="160" height="9" rx="2"/>
+<rect class="c-ts" x="80" y="630" width="140" height="9" rx="2"/>
+<text class="rv" x="248" y="638">C/T14</text>
+<text class="c-full" x="396" y="638" text-anchor="end">30/32</text>
+</svg></div>
+            <div class="legend">
+              <span><i style="--c:var(--t-t);--b:var(--t-t)"></i>Exact functional proof</span>
+              <span><i style="--c:var(--i-t);--b:var(--i-t)"></i>Exact proof with shared helper</span>
+              <span><i style="--c:var(--a-t);--b:var(--a-t)"></i>Partial proof or bounded check</span>
+              <span><i style="--c:var(--act);--b:var(--act)"></i>Tests (Blood: tests + runtime contracts)</span>
+            </div>
+            <p class="figcap">Combined totals (right column) pair static checks with tests and must not be read as static-proof-only scores. &dagger;Rattle Opus has 31 isolated static catches (15/16 basic + 16/16 hard; B14 is excluded by its formal spec, while an uncontracted helper left rejection unisolated, whereas basic tests caught B14 for 32/32 combined). *Lean 4 Gemini hard static count records observed Lean failures and can include broken proof scripts.</p>
+          </div></details>
+
+          <details class="drawer" id="table21"><summary>2. Complete 21-build mutation matrix <small>32 faults (16 basic, 16 hard)</small></summary><div class="dbody">
+            <div class="tbl build-cards"><table role="table" aria-label="Combined and separate mutation detection results for all 21 builds">
+              <thead role="rowgroup"><tr role="row">
+                <th scope="col" role="columnheader">Build</th>
+                <th scope="col" role="columnheader">Mechanism</th>
+                <th scope="col" role="columnheader">Basic static</th>
+                <th scope="col" role="columnheader">Basic tests/ctr</th>
+                <th scope="col" role="columnheader">Hard static</th>
+                <th scope="col" role="columnheader">Hard tests/ctr</th>
+                <th scope="col" role="columnheader">Hard combined</th>
+                <th scope="col" role="columnheader">Total combined</th>
+                <th scope="col" role="columnheader">Escaped combined</th>
+              </tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">Rattle, Opus</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">15/16&dagger;</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">16/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">16/16</td><td role="cell" data-label="Total combined" class="num"><strong>32/32</strong></td><td role="cell" data-label="Escaped combined" class="num">none</td></tr>
+                <tr role="row"><td role="cell">Rattle, Gemini</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">11/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">9/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H16</td></tr>
+                <tr role="row"><td role="cell">Rattle, Astra</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">7/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">1/16</td><td role="cell" data-label="Hard tests/ctr" class="num">12/16</td><td role="cell" data-label="Hard combined" class="num">12/16</td><td role="cell" data-label="Total combined" class="num">28/32</td><td role="cell" data-label="Escaped combined" class="num">H01, H08, H09, H14</td></tr>
+                <tr role="row"><td role="cell">Verus, Opus</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">16/16</td><td role="cell" data-label="Basic tests/ctr" class="num">not run alone</td><td role="cell" data-label="Hard static" class="num">16/16</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">16/16</td><td role="cell" data-label="Total combined" class="num"><strong>32/32</strong></td><td role="cell" data-label="Escaped combined" class="num">none</td></tr>
+                <tr role="row"><td role="cell">Verus, Gemini</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">15/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">16/16</td><td role="cell" data-label="Hard tests/ctr" class="num">13/16</td><td role="cell" data-label="Hard combined" class="num">16/16</td><td role="cell" data-label="Total combined" class="num"><strong>32/32</strong></td><td role="cell" data-label="Escaped combined" class="num">none</td></tr>
+                <tr role="row"><td role="cell">Verus, Astra</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">10/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">6/16</td><td role="cell" data-label="Hard tests/ctr" class="num">13/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H08</td></tr>
+                <tr role="row"><td role="cell">Lean 4, Opus</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">16/16</td><td role="cell" data-label="Basic tests/ctr" class="num">not run alone</td><td role="cell" data-label="Hard static" class="num">15/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Lean 4, Gemini</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">10/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">6*/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Lean 4, Astra</td><td role="cell" data-label="Mechanism">Deductive proof</td><td role="cell" data-label="Basic static" class="num">6/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">1/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Kani, Opus</td><td role="cell" data-label="Mechanism">Bounded model check</td><td role="cell" data-label="Basic static" class="num">9/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">8/16</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Kani, Gemini</td><td role="cell" data-label="Mechanism">Bounded model check</td><td role="cell" data-label="Basic static" class="num">6/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">5/16</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">14/16</td><td role="cell" data-label="Total combined" class="num">30/32</td><td role="cell" data-label="Escaped combined" class="num">H14, H15</td></tr>
+                <tr role="row"><td role="cell">Kani, Astra</td><td role="cell" data-label="Mechanism">Bounded model check</td><td role="cell" data-label="Basic static" class="num">7/16</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">3/16</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Go, Opus</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard combined" class="num">16/16</td><td role="cell" data-label="Total combined" class="num"><strong>32/32</strong></td><td role="cell" data-label="Escaped combined" class="num">none</td></tr>
+                <tr role="row"><td role="cell">Go, Gemini</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Go, Astra</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">14/16</td><td role="cell" data-label="Total combined" class="num">30/32</td><td role="cell" data-label="Escaped combined" class="num">H14, H15</td></tr>
+                <tr role="row"><td role="cell">Rust, Opus</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Rust, Gemini</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Rust, Astra</td><td role="cell" data-label="Mechanism">Tests only</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">15/16</td><td role="cell" data-label="Hard combined" class="num">15/16</td><td role="cell" data-label="Total combined" class="num">31/32</td><td role="cell" data-label="Escaped combined" class="num">H14</td></tr>
+                <tr role="row"><td role="cell">Blood, Opus</td><td role="cell" data-label="Mechanism">Tests + runtime contracts</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard combined" class="num">16/16</td><td role="cell" data-label="Total combined" class="num"><strong>32/32</strong></td><td role="cell" data-label="Escaped combined" class="num">none</td></tr>
+                <tr role="row"><td role="cell">Blood, Gemini</td><td role="cell" data-label="Mechanism">Tests + runtime contracts</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">12/16</td><td role="cell" data-label="Hard combined" class="num">12/16</td><td role="cell" data-label="Total combined" class="num">28/32</td><td role="cell" data-label="Escaped combined" class="num">H08, H14, H15, H16</td></tr>
+                <tr role="row"><td role="cell">Blood, Astra</td><td role="cell" data-label="Mechanism">Tests + runtime contracts</td><td role="cell" data-label="Basic static" class="num">n/a</td><td role="cell" data-label="Basic tests/ctr" class="num">16/16</td><td role="cell" data-label="Hard static" class="num">n/a</td><td role="cell" data-label="Hard tests/ctr" class="num">14/16</td><td role="cell" data-label="Hard combined" class="num">14/16</td><td role="cell" data-label="Total combined" class="num">30/32</td><td role="cell" data-label="Escaped combined" class="num">H08, H14</td></tr>
+              </tbody>
+            </table></div>
+            <p><strong>Table notes:</strong> All 21 builds caught 16/16 basic faults in full <code>check.sh</code>. &dagger;In Rattle Opus, the formal specification excludes B14, while the uncontracted helper introduced by the mutation leaves the exact rejection cause unisolated (<code>Checks.antt:50</code> failed its wire-respond goal; no correct-helper control ran; Round 1 records B14 as inconclusive on proof alone, giving 31/32 isolated, while basic tests caught B14 and combined checks caught 32/32). *In Lean 4 Gemini, the 6/16 hard static count records observed Lean failures and can include broken proof scripts rather than contract exclusion. In Blood, runtime <code>ensures</code> contracts stopped B04 and B06 across all three builds alongside tests. In Kani Astra, planting H15 at the call site rather than inside <code>candidates</code> lowers Kani's hard catch from 3 to 2 (uncounted). Verus Opus and Lean 4 Opus basic tests were not executed independently of their full checks. Hard mutants were verified with <code>ref-edges -n 20000 -seed 771177</code> (zero crashes or timeouts recorded across 20 builds; Verus Gemini's hard audit records wrong answers without a separate crash/timeout tally).</p>
+          </div></details>
+
+          <details class="drawer" id="groups"><summary>3. Static-check catches by mutation group <small>12 verified and bounded builds</small></summary><div class="dbody">
+            <div class="tbl"><table>
+              <thead><tr>
+                <th scope="col">Build</th>
+                <th scope="col">Basic: Policy (4)</th>
+                <th scope="col">Basic: Paths (5)</th>
+                <th scope="col">Basic: Table/Parse (5)</th>
+                <th scope="col">Basic: Wire (2)</th>
+                <th scope="col">Hard: Limits (4)</th>
+                <th scope="col">Hard: Table (7)</th>
+                <th scope="col">Hard: Values/Z (3)</th>
+                <th scope="col">Hard: Targets (2)</th>
+                <th scope="col">Static /32</th>
+              </tr></thead>
+              <tbody>
+                <tr><td>Rattle, Opus</td><td class="num">4/4</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">1/2&dagger;</td><td class="num">4/4</td><td class="num">7/7</td><td class="num">3/3</td><td class="num">2/2</td><td class="num"><strong>31/32&dagger;</strong></td></tr>
+                <tr><td>Rattle, Gemini</td><td class="num">4/4</td><td class="num">3/5</td><td class="num">3/5</td><td class="num">1/2</td><td class="num">2/4</td><td class="num">3/7</td><td class="num">3/3</td><td class="num">1/2</td><td class="num"><strong>20/32</strong></td></tr>
+                <tr><td>Rattle, Astra</td><td class="num">4/4</td><td class="num">3/5</td><td class="num">0/5</td><td class="num">0/2</td><td class="num">0/4</td><td class="num">0/7</td><td class="num">0/3</td><td class="num">1/2</td><td class="num"><strong>8/32</strong></td></tr>
+                <tr><td>Verus, Opus</td><td class="num">4/4</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">2/2</td><td class="num">4/4</td><td class="num">7/7</td><td class="num">3/3</td><td class="num">2/2</td><td class="num"><strong>32/32</strong></td></tr>
+                <tr><td>Verus, Gemini</td><td class="num">4/4</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">1/2</td><td class="num">4/4</td><td class="num">7/7</td><td class="num">3/3</td><td class="num">2/2</td><td class="num"><strong>31/32</strong></td></tr>
+                <tr><td>Verus, Astra</td><td class="num">4/4</td><td class="num">4/5</td><td class="num">2/5</td><td class="num">0/2</td><td class="num">0/4</td><td class="num">2/7</td><td class="num">3/3</td><td class="num">1/2</td><td class="num"><strong>16/32</strong></td></tr>
+                <tr><td>Lean 4, Opus</td><td class="num">4/4</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">2/2</td><td class="num">4/4</td><td class="num">7/7</td><td class="num">2/3</td><td class="num">2/2</td><td class="num"><strong>31/32</strong></td></tr>
+                <tr><td>Lean 4, Gemini</td><td class="num">4/4</td><td class="num">3/5</td><td class="num">2/5</td><td class="num">1/2</td><td class="num">0/4</td><td class="num">4/7</td><td class="num">0/3</td><td class="num">2/2</td><td class="num"><strong>16*/32</strong></td></tr>
+                <tr><td>Lean 4, Astra</td><td class="num">3/4</td><td class="num">3/5</td><td class="num">0/5</td><td class="num">0/2</td><td class="num">0/4</td><td class="num">0/7</td><td class="num">0/3</td><td class="num">1/2</td><td class="num"><strong>7/32</strong></td></tr>
+                <tr><td>Kani, Opus</td><td class="num">3/4</td><td class="num">2/5</td><td class="num">4/5</td><td class="num">0/2</td><td class="num">0/4</td><td class="num">5/7</td><td class="num">2/3</td><td class="num">1/2</td><td class="num"><strong>17/32</strong></td></tr>
+                <tr><td>Kani, Gemini</td><td class="num">2/4</td><td class="num">1/5</td><td class="num">1/5</td><td class="num">2/2</td><td class="num">1/4</td><td class="num">4/7</td><td class="num">0/3</td><td class="num">0/2</td><td class="num"><strong>11/32</strong></td></tr>
+                <tr><td>Kani, Astra</td><td class="num">3/4</td><td class="num">2/5</td><td class="num">2/5</td><td class="num">0/2</td><td class="num">0/4</td><td class="num">0/7</td><td class="num">1/3</td><td class="num">2/2</td><td class="num"><strong>10/32</strong></td></tr>
+              </tbody>
+            </table></div>
+            <p>Basic groups: Policy (B01&ndash;B03, B10), Paths (B04, B06, B07, B09, B16), Table/Parse (B05, B08, B11, B13, B15), Wire (B12, B14). Hard groups: Limits (H01&ndash;H04), Table rules (H05&ndash;H11), Values and URL <code>Z</code> (H12&ndash;H14), Targets and slots (H15&ndash;H16). &dagger;Rattle Opus B14 caveat as in Table 2. *Lean 4 Gemini hard static count includes observed Lean failures that can reflect proof-script breaks.</p>
+          </div></details>
+
+          <details class="drawer" id="audits"><summary>4. Independent audit findings and wrong programs accepted <small>12 audited builds</small></summary><div class="dbody">
+            <h3>What the independent auditors confirmed</h3>
+            <div class="tbl"><table>
+              <thead><tr><th scope="col">Build</th><th scope="col">Exact answer</th><th scope="col">Seven promises (P1&ndash;P7)</th><th scope="col">Message loop (W1&ndash;W5)</th></tr></thead>
+              <tbody>
+                <tr><td>Rattle, Opus</td><td>Proved</td><td>All proved</td><td>W1 and W5 proved on actual reads and writes. W2 and W3 hold only if the program terminates. W4 fixes order, not arrival or read timing</td></tr>
+                <tr><td>Rattle, Gemini</td><td>In part</td><td>6 in part, 1 tested (builder claimed 11/12; audit confirmed 1)</td><td>1 of 5 proved, 4 in part</td></tr>
+                <tr><td>Rattle, Astra</td><td>Small parts</td><td>6 in part, 1 tested</td><td>Two helper functions proved, the rest tested</td></tr>
+                <tr><td>Verus, Opus</td><td>Proved</td><td>6 proved, the 7th follows</td><td>Output and exit proved on finite input over a stream model. Flush timing read from code; Rust adapter trusted</td></tr>
+                <tr><td>Verus, Gemini</td><td>Proved</td><td>6 proved (one only together with the exact answer), the 7th follows</td><td>Tested (Rust shim unproved)</td></tr>
+                <tr><td>Verus, Astra</td><td>In part</td><td>6 in part, 1 tested</td><td>Tested; length limit not completely checked</td></tr>
+                <tr><td>Lean 4, Opus</td><td>Proved up to shared encoder and <code>toLower</code></td><td>All proved</td><td>Proved on finite input over a stream model; adapter trusted</td></tr>
+                <tr><td>Lean 4, Gemini</td><td>Not as a whole</td><td>5 proved before encoding, 2 in part</td><td>Proved for a model the program does not run; real loop tested</td></tr>
+                <tr><td>Lean 4, Astra</td><td>In part</td><td>In part</td><td>Output framing proved, the rest tested</td></tr>
+                <tr><td>Kani, Opus</td><td>Tested</td><td>Local parts of 5 bounded-checked (P1&ndash;P3, P5, P6; no end-to-end proof; 15 harnesses use unsafe uninitialized bytes)</td><td>Header length and a 4-byte read model bounded-checked; serving loop tested</td></tr>
+                <tr><td>Kani, Gemini</td><td>Tested</td><td>Parts bounded-checked for tiny inputs</td><td>Exit codes, counts, and flushes for streams up to 10 bytes; only length and first byte checked (mutating byte 2 passed all harnesses)</td></tr>
+                <tr><td>Kani, Astra</td><td>Tested</td><td>Local parts of 4 bounded-checked, some only for tiny inputs</td><td>Length rule checked for every value, the rest tested</td></tr>
+              </tbody>
+            </table></div>
+            <p>Kani performs bounded model checking rather than unbounded deductive proof; whole programs of this size are outside its usual target.</p>
+
+            <h3>Wrong programs accepted by a green proof or harness</h3>
+            <div class="tbl"><table>
+              <thead><tr><th scope="col">Build</th><th scope="col">Fault introduced by auditor</th><th scope="col">Observed result</th></tr></thead>
+              <tbody>
+                <tr><td>Rattle, Opus</td><td>An empty endless loop at one of three places in the message loop, plus one trivially true invariant in the proof file</td><td>Verification passes; program hangs (3 of 3)</td></tr>
+                <tr><td>Rattle, Gemini</td><td>The core receives an empty body in place of the question</td><td>Verification passes; answers wrong</td></tr>
+                <tr><td>Verus, Astra</td><td>Every stage answers "unknown verb"</td><td>Proof passes; tests stop it</td></tr>
+                <tr><td>Kani, Opus</td><td>Every stage answers "unknown verb"</td><td>All 23 harnesses pass; tests stop it</td></tr>
+                <tr><td>Kani, Gemini</td><td>Every stage answers "unknown verb"</td><td>All 15 harnesses pass; tests stop it</td></tr>
+                <tr><td>Lean 4, Opus</td><td>URL scheme uppercase <code>Z</code> not lowercased (H14), because formal spec reuses executable <code>toLower</code></td><td>Proofs and tests both pass</td></tr>
+                <tr><td>Lean 4, Astra</td><td>Paths given as operands are never reported</td><td>Proofs pass; tests stop it</td></tr>
+                <tr><td>Lean 4, Gemini</td><td>Word and offset of each path swapped in the output bytes</td><td>Proofs and tests pass; external scorer catches it</td></tr>
+              </tbody>
+            </table></div>
+            <p>Targeted audit probes checked suspected gaps rather than random faults, so these are not error rates. Delivered builds have none of these faults.</p>
+          </div></details>
+
+          <details class="drawer" id="bugs"><summary>5. The 32 mutations and counting rules <small>B01&ndash;B16, H01&ndash;H16</small></summary><div class="dbody">
+            <h3>Basic mutations (B01&ndash;B16)</h3>
+            <ol>
+              <li>Last effect counts, not highest</li>
+              <li>Option <code>SENDS</code> ignored</li>
+              <li>Send-after-pipe starts one stage late</li>
+              <li>65 paths accepted (limit 64)</li>
+              <li>Repeated option inside one cluster missed</li>
+              <li>Trailing separator emits empty path</li>
+              <li><code>FILLS_FIRST</code> skips slot shift</li>
+              <li>Single dash value refused</li>
+              <li><code>RECURSIVE</code> missing on option-value target</li>
+              <li><code>FOLLOWS</code> checked only when option starts walk</li>
+              <li>Verb path with double slash accepted</li>
+              <li>EOF inside frame exits 0</li>
+              <li>Operand <code>max</code> above 512 accepted</li>
+              <li><code>LIMIT_EXCEEDED</code> beats extra trailing byte</li>
+              <li>19-digit number accepted</li>
+              <li>After <code>--</code>, dashed word still read as option</li>
+            </ol>
+            <h3>Hard mutations (H01&ndash;H16, break zero specification examples)</h3>
+            <p>Selected from 43 candidates written against the reference before inspecting any build: 36 left all 138 specification examples and frame/status/length rows passing while failing the external scorer; 16 were drawn via Python's <code>random.Random(20261225).sample</code>.</p>
+            <ol>
+              <li><code>words</code> total string limit +1</li>
+              <li>129 options on one node accepted</li>
+              <li>257-byte <code>verbDirs</code> entry accepted</li>
+              <li>5-byte <code>seps</code> accepted</li>
+              <li>Space treated as visible byte</li>
+              <li><code>0x7F</code> treated as visible byte</li>
+              <li><code>TARGET</code> on non-<code>PATH</code> accepted</li>
+              <li><code>words</code> on <code>TEXT</code> argument accepted</li>
+              <li>Option name starting with dot on <code>WORD_STYLE</code> accepted</li>
+              <li><code>FILLS_FIRST</code> on <code>GROUP</code> accepted</li>
+              <li><code>=</code> in node path word accepted</li>
+              <li><code>NUMBER</code> rejects leading <code>+</code></li>
+              <li><code>HOST</code> rejects leading <code>:</code></li>
+              <li>Uppercase <code>Z</code> not lowercased in <code>URL</code> scheme</li>
+              <li>Target in attached value not counted as target</li>
+              <li><code>FILLS_FIRST</code> omitted from max operand count</li>
+            </ol>
+            <h3>Counting rules</h3>
+            <ul>
+              <li>On basic mutations, a static-proof catch counts only if the formal statement excludes the fault. Lean 4 Gemini had three extra proof-script breaks (two repaired to accept the bug, excluded from its 10/16 count). Rattle Gemini <code>B16</code> also failed a no-op control on the same line and counts as missed.</li>
+              <li>In Rattle Opus, basic static catches are reported as <code>15/16&dagger;</code> (<code>31/32&dagger;</code> isolated static catches total) because while the formal spec excludes <code>B14</code>, the mutation added an uncontracted helper that left the exact rejection cause unisolated (<code>Checks.antt:50</code> failed its wire-respond goal with no correct-helper control; Round 1 therefore counts <code>B14</code> as inconclusive on proof alone, while basic tests caught <code>B14</code> and combined checks reached <code>32/32</code>).</li>
+              <li>On hard mutations, Lean 4 Gemini's <code>6*/16</code> counts observed Lean failures without repairing scripts and can include script fragility.</li>
+              <li><code>H14</code> escaped tests and runtime checks alone in 19 of 21 builds and combined checks in 14 of 21 builds. Static proofs rescued <code>H14</code> in five builds: Rattle Opus, Rattle Gemini, Verus Opus, Verus Gemini, and Verus Astra.</li>
+            </ul>
+          </div></details>
+
+          <details class="drawer" id="design"><summary>6. Protocol, formal promises, and issues outside proofs <small>P1&ndash;P7, W1&ndash;W5, stack &amp; scorer</small></summary><div class="dbody">
+            <h3>Four-step benchmark protocol</h3>
+            <ol>
+              <li><strong>Frozen specification.</strong> Every builder received the same 588-line specification (<code>commands-spec.md</code>, SHA-256 <code>b70a91b6...59a4</code>) and up to three hours offline. Each request carries a table of invented commands and a pipeline; the core classifies every stage and reports all paths.</li>
+              <li><strong>External differential scorer.</strong> 562,500 generated questions, 12,326 boundary cases, and 31,191 deciding-entry position shifts (606,017 total), plus nine framing checks. Zero wrong answers, crashes, or timeouts across all 21 builds.</li>
+              <li><strong>Synthetic mutations.</strong> The same 16 basic and 16 hard faults planted one at a time in executable source while keeping tests, contracts, and proofs unchanged.</li>
+              <li><strong>Independent adversarial audits.</strong> An AI model (named as a different model family from the builder in 10 of 12 audits; Verus Opus and Lean 4 Opus logs do not name the auditor) rebuilt each verified or bounded build from source, searched for shortcuts or axioms, compared formal statements to English, and probed suspected gaps. No hidden axioms or skipped proofs were found in the 12 audited builds (15 Kani Opus harnesses use unsafe uninitialized bytes).</li>
+            </ol>
+            <h3 id="promises">The seven answer promises (P1&ndash;P7)</h3>
+            <ul>
+              <li><strong>P1.</strong> Nothing unknown passes: every word of an accepted command is accounted for.</li>
+              <li><strong>P2.</strong> The highest effect of all used parts counts.</li>
+              <li><strong>P3.</strong> Every declared path is reported, in order.</li>
+              <li><strong>P4.</strong> A smaller table never allows more.</li>
+              <li><strong>P5.</strong> No sending after a pipe.</li>
+              <li><strong>P6.</strong> Recursive walks do not follow links and report every target, unless they only read the pipe.</li>
+              <li><strong>P7.</strong> The core always terminates without a panic; the same request yields the same answer, one entry per stage.</li>
+            </ul>
+            <h3>The five message-loop promises (W1&ndash;W5)</h3>
+            <ul>
+              <li><strong>W1.</strong> Each message uses its four length bytes and exact body.</li>
+              <li><strong>W2.</strong> Input ending between messages exits 0.</li>
+              <li><strong>W3.</strong> A wrong length or truncated message exits 2 with no answer.</li>
+              <li><strong>W4.</strong> One full answer per message, in order, written before acting on the next length.</li>
+              <li><strong>W5.</strong> Body and answer pass through unchanged.</li>
+            </ul>
+            <h3>Problems observed outside the proof model</h3>
+            <ul>
+              <li><strong>Stack depth:</strong> Verus Gemini proves core termination, yet a valid-size 131,077-byte request listing 65,535 empty verb directories (exceeding the limit of 8) aborts at a 1 MiB stack due to per-entry recursion; at 8 MiB it answers "limit exceeded" correctly.</li>
+              <li><strong>An untestable limit check:</strong> Three Astra builds tested the 262,144-byte length limit by announcing 262,145 bytes and sending zero body bytes. A build without the limit returns the same exit code. Rattle and Verus checks passed without the limit; Kani's harness caught it. Delivered builds enforce the limit.</li>
+              <li><strong>A missing rule:</strong> In the separate deliberate <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/silent-contract"><code>silent-contract</code></a> Rattle example, a validly proved filter allows <code>getent shadow</code> because no clause forbids it. Tools such as <a href="https://github.com/notrabbits/rattle-couplet">Couplet</a> check whether a contract accepts multiple answers for one input (not yet run here).</li>
+              <li><strong>Scorer coverage gap:</strong> One wrong variant of Lean 4 Gemini accepting <code>--MODE=x</code> for <code>--mode</code> passed 66,344 checks; a run of 225,009 caught it twice.</li>
+            </ul>
+          </div></details>
+
+          <details class="drawer" id="provenance"><summary>7. Versions, sizes, provenance, deviations, and gateway note <small>7 toolchains, exceptions, links</small></summary><div class="dbody">
+            <h3>Pinned toolchains and models</h3>
+            <ul>
+              <li><strong>AI model families:</strong> Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon. AI agents built all 21 implementations, audited the 12 proof and bounded-check builds, wrote the reference scorer, and drafted this page under operator direction.</li>
+              <li><strong>Toolchains:</strong> Go <code>1.25.14</code>, Rust <code>1.100.1</code>, Blood <code>v0.0.20</code>, Rattle (research preview, commit <code>3237c1496bb7</code>; <a href="https://github.com/anthropics/rattle#readme">its README</a> notes liveness is open and asks not to use it in production), Verus <code>0.2026.12.20.7c69201</code>, Kani <code>0.68.0</code> (CBMC <code>6.11.0</code>, Rust nightly <code>2026-08-21</code>), and Lean 4 <code>4.37.1</code>.</li>
+              <li><strong>Round 1 proof-to-code ratios:</strong> Rattle Opus comprised 1,400 code lines (with contracts), 865 formal spec lines, 3,031 proof lines, and 786 test lines (2.8 spec/proof lines per code line). Rattle Gemini had 2,222 code lines, 839 spec lines, 4,559 proof lines, and 1,784 test lines (2.4 lines per code line, with fewer fully proved promises).</li>
+            </ul>
+            <h3>Binary sizes in bytes (all 21 builds)</h3>
+            <div class="tbl compact"><table>
+              <thead><tr><th scope="col">Toolchain</th><th scope="col">Opus</th><th scope="col">Astra</th><th scope="col">Gemini</th></tr></thead>
+              <tbody>
+                <tr><td>Go 1.25.14</td><td class="num">1,343,672</td><td class="num">1,351,864</td><td class="num">1,339,576</td></tr>
+                <tr><td>Rust 1.100.1</td><td class="num">1,182,672</td><td class="num">1,217,504</td><td class="num">331,536</td></tr>
+                <tr><td>Blood v0.0.20</td><td class="num">145,752</td><td class="num">823,528</td><td class="num">155,464</td></tr>
+                <tr><td>Rattle (3237c1496bb7)</td><td class="num">155,064</td><td class="num">174,912</td><td class="num">182,936</td></tr>
+                <tr><td>Verus 0.2026.12.20</td><td class="num">1,209,248</td><td class="num">1,203,456</td><td class="num">377,088</td></tr>
+                <tr><td>Kani 0.68.0</td><td class="num">1,146,784</td><td class="num">1,158,048</td><td class="num">317,640</td></tr>
+                <tr><td>Lean 4.37.1</td><td class="num">5,153,808</td><td class="num">5,239,824</td><td class="num">6,216,008</td></tr>
+              </tbody>
+            </table></div>
+            <p>Several binaries dynamically link the system C library (Blood Opus, and Rust, Blood, Verus, Kani, and Lean 4 by Gemini), so sizes are not directly comparable. All three Rattle binaries are static. Build and run times are omitted because the host machine was shared.</p>
+            <h3>Timeline and protocol deviations</h3>
+            <ul>
+              <li><strong>Dates:</strong> Round 1 of the 588-line benchmark (12 builds: Go, Rust, Blood, Rattle) ran on 24&ndash;25 December 2026. The 9 Verus, Kani, and Lean 4 builds followed on 26 December on the same spec and scorer; their 16 hard mutations completed on 27 December 2026.</li>
+              <li><strong>Scorer expansion:</strong> Two question sets were added during the first night after scorer gaps appeared (12,326 boundary cases and 31,191 position-shift cases). All 21 builds were scored on the final 606,017-question set.</li>
+              <li><strong>Isolation exceptions:</strong> Six builds were retained by exception despite minor deviations (for example, reading own task output outside the assigned folder or copying container docs): Rattle, Rust, Blood, Lean 4, and Kani by Opus, and Kani by Gemini. Go Opus and Go Astra were restarted in clean sessions, and the four Round 1 Gemini builds were commissioned after the first eight outcomes were known. Recorded session checks found no sign that any builder saw another build or the reference (logged calls only, not a kernel-level trace).</li>
+              <li><strong>Raw-file scorer note:</strong> In raw JSON files for the 9 later builds, the moved-entry run reports <code>pass: false</code> with zero wrong answers because three empty suites fail the scorer's non-empty check.</li>
+            </ul>
+            <h3>Companion work and separate operational gateway note</h3>
+            <ul>
+              <li><strong>Reproducible code and companion studies:</strong> <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/commands-round1"><code>commands-round1</code> (588-line spec, scorer, 12 Round 1 builds, 32 mutations)</a>, <a href="rattle-corridor-experiment.html">Corridor filter study (18 builds, 564-line spec)</a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/silent-contract"><code>silent-contract</code></a>, <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rattle-stage35">rule changes in Verus and Lean 4</a>, and <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/rust-vs-rattle">Rust with tests against Rattle</a>.</li>
+              <li><strong>Operational SSH gateway (separate from this benchmark):</strong> My public pre-release <a href="https://github.com/insalata-fresca/sinapsi-sshgw/releases/tag/v0.4.0"><code>sinapsi-sshgw</code> v0.4.0</a> ships an optional external Rattle policy core with Go remaining the default; compare mode runs both cores and refuses mismatches. Replaying 6,691 private operational commands produced 53,542 comparisons and zero divergences (unrepeatable outside the lab). That optional core shares the unproved liveness boundary documented in <a href="https://github.com/insalata-fresca/sinapsi-sshgw/blob/v0.4.0/cores/rattle/README.md#what-is-not-proved">its README</a>.</li>
+            </ul>
+          </div></details>
+        </div>
+
+        <div class="last"><a href="rattle-corridor-experiment.html">Earlier 18-build corridor filter study (564-line spec)<i>Read &rarr;</i></a></div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+    <details><summary>Site analytics</summary>
+      <p>I use Umami to see which pages people visit, which essays and repositories they open and how often they click Contact. The reports are private. Contact clicks never include the email address.</p>
+      <p>Umami records the page path and, when available, the referring site's domain and the source, medium and campaign values for the paper launch. It processes your IP address and browser's user agent to group activity into sessions and visits, but stores neither in its original form. It records your browser, operating system and device type, and may infer your country.</p>
+      <p>Once automatic deletion is active, I keep event records for at most 90 days. Once automatic pruning is active, I keep logical database backups for 30 days. Weekly and monthly host backups may keep copies for up to about 3 more months.</p>
+      <p>Use the button below to turn analytics off or back on. Your choice stays in this browser's local storage under <code>umami.disabled</code>.</p>
+      <button type="button" id="analytics-preference" hidden></button>
+      <span id="analytics-status" role="status"></span>
+    </details>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
