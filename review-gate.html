@@ -303,11 +303,15 @@ footer details p { margin-top: 8px; max-width: 68ch; }
   "boundary": { "read_only_target_repo": true, "finding_commands_executed": 0 }
 }</pre>
           <p style="margin-top:10px">Isolated local test flow once the MIT tarball is downloaded (zero <code>npm install</code>, zero global config files touched; <code>trap</code> preserves exit status across cleanup):</p>
-<pre>tmp=$(mktemp -d) || exit 1
-trap 'rm -rf "$tmp"' EXIT
-sha256sum -c SHA256SUMS
-tar -xzf sinapsi-review-v0.1.1.tar.gz -C "$tmp"
-(cd "$tmp/sinapsi-review-v0.1.1" &amp;&amp; sha256sum -c SHA256SUMS &amp;&amp; node ./sinapsi-review.mjs verify --demo --out "$tmp/out")</pre>
+<pre>(
+  set -e
+  tmp=$(mktemp -d)
+  readonly tmp
+  trap 'rm -rf "$tmp"' EXIT
+  sha256sum -c SHA256SUMS &amp;&amp;
+  tar -xzf sinapsi-review-v0.1.1.tar.gz -C "$tmp" &amp;&amp;
+  (cd "$tmp/sinapsi-review-v0.1.1" &amp;&amp; sha256sum -c SHA256SUMS &amp;&amp; node ./sinapsi-review.mjs verify --demo --out "$tmp/out")
+)</pre>
         </div></details>
 
         <details class="drawer" id="roadmap"><summary>Scope, related work and three proof gates (3)</summary><div class="dbody">
