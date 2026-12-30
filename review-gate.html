@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sinapsi Review: A Fail-Closed Verification Layer for AI Reviews | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Do not build another AI reviewer. Sinapsi Review v0.1 verifies structured findings against a Git snapshot at zero model cost, separates citation grounding from refutation, and emits a portable receipt.">
+<meta name="description" content="Do not build another AI reviewer. Sinapsi Review v0.1.1 verifies structured findings against a Git snapshot at zero model cost, enforces snapshot-bound provenance and checks, and emits a portable receipt.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/review-gate.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinapsi Review: A Fail-Closed Verification Layer for AI Reviews | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Do not build another AI reviewer. Sinapsi Review v0.1 verifies structured findings against a Git snapshot at zero model cost, separates citation grounding from refutation, and emits a portable receipt.">
+<meta property="og:description" content="Do not build another AI reviewer. Sinapsi Review v0.1.1 verifies structured findings against a Git snapshot at zero model cost, enforces snapshot-bound provenance and checks, and emits a portable receipt.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/review-gate.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -84,10 +84,10 @@ pre { margin: 10px 0 0; padding: 12px 14px; border-radius: 8px; border: 1px soli
 .dg { width: 100%; height: auto; display: block; }
 .dg-wide { display: none; }
 @media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
-.road { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 820px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.road { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 960px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .road { grid-template-columns: minmax(0, 1fr); } }
-.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 9px 12px; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.35; color: var(--ink2); }
+.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 9px 11px; display: grid; gap: 4px; font-size: 13px; line-height: 1.35; color: var(--ink2); }
 .road li.rd-pass { --c: var(--t-t); }
 .road li.rd-warn { --c: var(--a-t); }
 .road li.rd-bad { --c: var(--r-t); }
@@ -119,12 +119,12 @@ footer details p { margin-top: 8px; max-width: 68ch; }
   <main id="top">
     <section class="deephero man2">
       <a class="crumb" href="./">&larr; Overview / Review gate</a>
-      <div class="eyebrow">Verification layer &middot; v0.1 contract &middot; 30 Dec 2026</div>
+      <div class="eyebrow">Verification layer &middot; v0.1.1 contract &middot; private repo today</div>
       <h1>Do not build another AI reviewer. Build a verification layer.</h1>
-      <p class="sub">Sinapsi Review v0.1 verifies structured findings from existing AI reviewers against a Git snapshot at zero model cost, separates citation grounding from refutation, and emits a portable JSON and Markdown receipt.</p>
-      <p class="provline">AI-assisted contract and v0.1 code; 14 deterministic tests observed locally on Node 20. Quality against raw reviewers is unmeasured.</p>
+      <p class="sub">Sinapsi Review v0.1.1 verifies structured findings against a Git snapshot at zero model cost, enforces snapshot-bound provenance and checks, and emits a portable receipt.</p>
+      <p class="provline">Private MIT package candidate; 17 local tests pass on Node 20. Public tarball release and ReviewBench quality checks are pending.</p>
       <details class="prov"><summary>Provenance and scope</summary><div class="dbody">
-        <p>Built on 30 Dec 2026 in a private repository as a single zero-dependency ES module (<code>sinapsi-review.mjs</code>, Node 20+ and Git). All 14 automated tests ran locally on one Linux host (one test covers isolated-<code>HOME</code> install and uninstall); independent external adoption and ReviewBench precision/recall comparisons have not run yet.</p>
+        <p>Built on 30 Dec 2026 in a private repository as a single zero-dependency ES module (<code>sinapsi-review.mjs</code>, Node 20+ and Git) with a reproducible MIT tarball packager. All 17 automated tests ran locally on one Linux host (one test builds the tarball twice for byte-identical SHA-256 and runs isolated-<code>HOME</code> install and uninstall); public release, third-party adoption, and ReviewBench comparisons are pending.</p>
       </div></details>
     </section>
 
@@ -136,13 +136,13 @@ footer details p { margin-top: 8px; max-width: 68ch; }
           <p class="hint" hidden>Select a stage to inspect its contract and failure mode.</p>
 
           <div class="dg-wide">
-            <svg class="dg" viewBox="0 0 680 248" role="img" aria-label="Sinapsi Review v0.1 pipeline: Snapshot pre-check, Citation grounding, Policy checks, and Post-hash receipt, inside a read-only Git boundary that never runs finding commands.">
+            <svg class="dg" viewBox="0 0 680 248" role="img" aria-label="Sinapsi Review v0.1.1 pipeline: Snapshot pre-check, Citation grounding, Policy checks, and Post-hash receipt, inside a read-only Git boundary that never runs finding commands.">
               <g class="hit" data-k="snapshot" aria-label="Stage 1: Snapshot pre-check and provenance">
                 <rect class="sh box" x="8" y="18" width="150" height="150" rx="8"/>
                 <text class="tg ops" x="20" y="40">1. ENFORCED</text>
                 <text class="ti" x="20" y="62">Snapshot Check</text>
                 <text class="su" x="20" y="86">Hash base/head/diff</text>
-                <text class="su" x="20" y="106">Check provenance</text>
+                <text class="su" x="20" y="106">Require provenance</text>
                 <text class="su" x="20" y="126">Reject dirty tree</text>
                 <text class="tg bad" x="20" y="152">Mismatch: STALE (3)</text>
               </g>
@@ -158,13 +158,13 @@ footer details p { margin-top: 8px; max-width: 68ch; }
               </g>
               <path class="ln" d="M330 93 L350 93"/>
 
-              <g class="hit" data-k="checks" aria-label="Stage 3: Required deterministic checks">
+              <g class="hit" data-k="checks" aria-label="Stage 3: Required deterministic and caller-reported checks">
                 <rect class="sh box" x="352" y="18" width="150" height="150" rx="8"/>
                 <text class="tg ops" x="364" y="40">3. ENFORCED</text>
                 <text class="ti" x="364" y="62">Policy Checks</text>
                 <text class="su" x="364" y="86">Protected paths</text>
-                <text class="su" x="364" y="106">Ignore finding cmds</text>
-                <text class="su" x="364" y="126">Missing: not_run</text>
+                <text class="su" x="364" y="106">Bind caller checks</text>
+                <text class="su" x="364" y="126">Unbound: not_run</text>
                 <text class="tg shd" x="364" y="152">not_run: exit 2</text>
               </g>
               <path class="ln" d="M502 93 L522 93"/>
@@ -180,18 +180,18 @@ footer details p { margin-top: 8px; max-width: 68ch; }
               </g>
 
               <rect class="gat" x="8" y="186" width="664" height="48" rx="8"/>
-              <text class="tg gat" x="340" y="206" text-anchor="middle">READ-ONLY GIT ONLY; NEVER EXECUTES FINDING COMMANDS</text>
+              <text class="tg gat" x="340" y="206" text-anchor="middle">TRUSTED-REPO GIT ONLY; NEVER EXECUTES FINDING COMMANDS</text>
               <text class="su" x="340" y="224" text-anchor="middle">Single .mjs bundle; --out refused inside target repo</text>
             </svg>
           </div>
 
           <div class="dg-tall">
-            <svg class="dg" viewBox="0 0 340 456" role="img" aria-label="Vertical view of Sinapsi Review v0.1 pipeline: Snapshot check, Citation grounding, Policy checks, and Post-hash receipt.">
+            <svg class="dg" viewBox="0 0 340 456" role="img" aria-label="Vertical view of Sinapsi Review v0.1.1 pipeline: Snapshot check, Citation grounding, Policy checks, and Post-hash receipt.">
               <g class="hit" data-k="snapshot" aria-label="Stage 1: Snapshot pre-check">
                 <rect class="sh box" x="12" y="10" width="316" height="86" rx="8"/>
                 <text class="tg ops" x="24" y="30">1. ENFORCED</text>
                 <text class="ti" x="24" y="52">Snapshot Check &amp; Provenance</text>
-                <text class="su" x="24" y="74">Hash base/head/diff; mismatch aborts STALE (3)</text>
+                <text class="su" x="24" y="74">Full SHA check; mismatch aborts STALE (3)</text>
               </g>
               <path class="ln" d="M170 96 L170 112"/>
               <g class="hit" data-k="grounding" aria-label="Stage 2: Citation grounding">
@@ -204,8 +204,8 @@ footer details p { margin-top: 8px; max-width: 68ch; }
               <g class="hit" data-k="checks" aria-label="Stage 3: Policy checks">
                 <rect class="sh box" x="12" y="218" width="316" height="86" rx="8"/>
                 <text class="tg ops" x="24" y="238">3. ENFORCED</text>
-                <text class="ti" x="24" y="260">Policy &amp; Required Checks</text>
-                <text class="su" x="24" y="282">Missing required check is not_run, never n/a</text>
+                <text class="ti" x="24" y="260">Policy &amp; Snapshot-Bound Checks</text>
+                <text class="su" x="24" y="282">Unbound required check is not_run (exit 2)</text>
               </g>
               <path class="ln" d="M170 304 L170 320"/>
               <g class="hit" data-k="receipt" aria-label="Stage 4: Post-hash receipt">
@@ -215,32 +215,32 @@ footer details p { margin-top: 8px; max-width: 68ch; }
                 <text class="su" x="24" y="386">Receipt exits 0-3; writes only outside repo</text>
               </g>
               <rect class="gat" x="12" y="418" width="316" height="30" rx="6"/>
-              <text class="tg gat" x="170" y="437" text-anchor="middle">READ-ONLY GIT; NO FINDING CMD EXEC</text>
+              <text class="tg gat" x="170" y="437" text-anchor="middle">TRUSTED-REPO GIT; NO FINDING CMD EXEC</text>
             </svg>
           </div>
         </div>
 
         <div class="panels">
           <div class="pn" data-for="snapshot" data-name="Snapshot check" data-default>
-            <span class="badge enf">Enforced in v0.1</span>
+            <span class="badge enf">Enforced in v0.1.1</span>
             <h3>Pre/post snapshot hash and provenance</h3>
-            <p>Resolves exact <code>base_sha</code>, <code>head_sha</code>, and <code>diff_sha256</code> before and after checks using read-only Git with hooks, fsmonitor, external diffs, and textconv disabled. Dirty trees fail closed unless <code>--allow-dirty</code> is set on current <code>HEAD</code>. Mismatched <code>source_snapshot</code> aborts <code>STALE</code>; omitted provenance is labeled <code>unattested</code>.</p>
+            <p>Resolves full <code>base_sha</code>, <code>head_sha</code>, and <code>diff_sha256</code> before and after checks. Omitted <code>source_snapshot</code> fails closed as <code>INCONCLUSIVE</code>; <code>--allow-unattested</code> emits a degraded <code>PASS</code> with <code>verdict_qualifier: degraded_unattested</code> and a trust warning. Dirty trees require <code>--allow-dirty</code> on <code>HEAD</code> plus matching <code>head_sha</code> and <code>diff_sha256</code>.</p>
           </div>
 
           <div class="pn" data-for="grounding" data-name="Citation grounding">
-            <span class="badge enf">Enforced in v0.1</span>
+            <span class="badge enf">Enforced in v0.1.1</span>
             <h3>Grounding is not refutation</h3>
             <p>Checks file and line bounds (and symbol within 3 lines when supplied) across <code>base_sha</code> and <code>head_sha</code> via <code>git show</code>, or working tree with <code>--allow-dirty</code>. An ungrounded <strong>blocking</strong> finding can never <code>PASS</code> (returns <code>INCONCLUSIVE</code>, or <code>FAIL</code> if a grounded blocker or failed required check applies, or <code>STALE</code> on drift). Advisory findings do not gate.</p>
           </div>
 
           <div class="pn" data-for="checks" data-name="Policy checks">
-            <span class="badge enf">Enforced in v0.1</span>
-            <h3>Required checks never hide as n/a</h3>
-            <p>Evaluates protected paths and imported required check results. A missing required check records <code>not_run</code> (exit 2), never <code>not_applicable</code>. Optional check failures are logged without failing the gate. Command fields in findings are never executed; citation paths are passed to Git only as non-shell object arguments.</p>
+            <span class="badge enf">Enforced in v0.1.1</span>
+            <h3>Built-in vs. snapshot-bound caller checks</h3>
+            <p>Separates built-in <code>sinapsi_deterministic</code> checks from self-asserted <code>caller_reported</code> checks (never re-executed). Required caller checks must match the target snapshot (<code>head_sha</code> on clean trees; <code>head_sha</code> and <code>diff_sha256</code> on dirty trees) or fail closed as <code>not_run</code> (exit 2). Mismatched check snapshots abort <code>STALE</code>. Command fields in findings are ignored; paths pass to Git as data.</p>
           </div>
 
           <div class="pn" data-for="receipt" data-name="Portable receipt">
-            <span class="badge enf">Enforced in v0.1</span>
+            <span class="badge enf">Enforced in v0.1.1</span>
             <h3>Portable receipt, explicit output boundary</h3>
             <p>Re-resolves original base and head refs before emitting <code>receipt.json</code> and <code>receipt.md</code>. Refuses to write <code>--out</code> inside the target repository, its <code>.git</code> directory, or a linked worktree's shared <code>--git-common-dir</code>. Telemetry separates <code>measured</code>, <code>zero</code>, and <code>missing</code> so absent token costs never print as zero.</p>
           </div>
@@ -249,24 +249,24 @@ footer details p { margin-top: 8px; max-width: 68ch; }
     </section>
 
     <section class="sec tight" id="proof" aria-labelledby="pr-h">
-      <h2 id="pr-h">Four offline demo cases and where proof stops</h2>
-      <ul class="road" aria-label="Four offline demo fixture outcomes">
-        <li class="rd-bad"><span class="badge obs">Observed · Receipt exit 1</span><b>1. Grounded blocker</b><span>Valid symbol in diff hunk produces <code>FAIL</code> and ignores embedded shell command.</span></li>
-        <li class="rd-warn"><span class="badge obs">Observed · Receipt exit 2</span><b>2. Ungrounded blocker</b><span>Deleted symbol from <code>base</code> marks <code>ungrounded</code> and returns <code>INCONCLUSIVE</code>.</span></li>
-        <li class="rd-warn"><span class="badge obs">Observed · Receipt exit 2</span><b>3. Check not run</b><span>Missing required check records <code>not_run</code>, never <code>not_applicable</code> (<code>INCONCLUSIVE</code>).</span></li>
-        <li class="rd-bad"><span class="badge obs">Observed · Receipt exit 3</span><b>4. Stale provenance</b><span>Imported <code>source_snapshot</code> mismatch aborts <code>STALE</code>; unit tests cover mid-run drift.</span></li>
+      <h2 id="pr-h">Five offline demo cases and where proof stops</h2>
+      <ul class="road" aria-label="Five offline demo fixture outcomes">
+        <li class="rd-pass"><span class="badge obs">Observed · Receipt exit 0</span><b>1. Clean pass</b><span>Attested snapshot and bound check produce <code>PASS</code> (<code>attested</code>) with advisory note.</span></li>
+        <li class="rd-bad"><span class="badge obs">Observed · Receipt exit 1</span><b>2. Grounded blocker</b><span>Valid symbol in diff hunk produces <code>FAIL</code> and ignores embedded shell command.</span></li>
+        <li class="rd-warn"><span class="badge obs">Observed · Receipt exit 2</span><b>3. Ungrounded blocker</b><span>Deleted symbol from <code>base</code> marks <code>ungrounded</code> and returns <code>INCONCLUSIVE</code>.</span></li>
+        <li class="rd-warn"><span class="badge obs">Observed · Receipt exit 2</span><b>4. Check not run</b><span>Missing required check records <code>not_run</code>, never <code>not_applicable</code> (<code>INCONCLUSIVE</code>).</span></li>
+        <li class="rd-bad"><span class="badge obs">Observed · Receipt exit 3</span><b>5. Stale provenance</b><span>Imported <code>source_snapshot</code> mismatch aborts <code>STALE</code>; unit tests cover mid-run drift.</span></li>
       </ul>
 
       <div class="limits" style="margin-top:18px">
         <h3>What this does not show</h3>
         <ul>
           <li><strong>Review quality is unmeasured:</strong> Head-to-head precision and recall against ReviewBench's example <code>codex-cli</code> reviewer at equal model and budget has not run yet.</li>
-          <li><strong>Grounding checks citations, not defect truth:</strong> Without a symbol, any existing line grounds; even a grounded line can be a false positive, and an ungrounded finding can still point to a real bug.</li>
-          <li><strong>Hash checks detect drift, not local tampering:</strong> Pre/post SHA-256 checks catch moving refs and mismatched provenance without claiming cryptographic signing.</li>
-          <li><strong>Git clean filters remain a repo-level limit:</strong> Hooks, fsmonitor, external diffs, and textconv are disabled, but custom <code>.gitattributes</code> clean filters in untrusted repos can still run during <code>git status</code>.</li>
-          <li><strong>v0.1 runs zero model calls:</strong> Stage-2 independent verification and <code>run --provider</code> are deferred to v0.2 with explicit budgets and permissions.</li>
-          <li><strong>External adoption is untested:</strong> Fourteen tests pass locally on one Linux host (one covers isolated-<code>HOME</code> install and uninstall); independent third-party machine trials have not run yet.</li>
-          <li><strong>Private repository today:</strong> The v0.1 bundle sits in a private repository until external release review completes.</li>
+          <li><strong>Caller checks are self-asserted:</strong> <code>sinapsi-review</code> checks snapshot binding on <code>--checks</code>, not that tests actually passed; it never runs arbitrary test commands.</li>
+          <li><strong>Grounding checks citations, not truth:</strong> Even a grounded line can be a false positive, and an ungrounded finding can still point to a real bug.</li>
+          <li><strong>Trusted-repo Git boundary:</strong> Hooks, fsmonitor, external diffs, and textconv are disabled on every Git call, but custom <code>.gitattributes</code> clean filters in hostile untrusted repos are outside the v0.1.1 threat model.</li>
+          <li><strong>Zero model calls in v0.1.1:</strong> Model-based independent verification and <code>run --provider</code> are deferred to v0.2 with explicit budgets and permissions.</li>
+          <li><strong>Private repository today; external use untested:</strong> Seventeen tests pass locally on one Linux host (including reproducible tarball + isolated-<code>HOME</code> Proof A); public MIT release and third-party trials are pending.</li>
         </ul>
       </div>
     </section>
@@ -277,49 +277,51 @@ footer details p { margin-top: 8px; max-width: 68ch; }
       <div class="drawers">
         <details class="drawer" id="contract"><summary>Exit codes, grounding states and check states (3 tables)</summary><div class="dbody">
           <div class="tbl"><table><thead><tr><th scope="col">Verdict / Error</th><th scope="col">Exit</th><th scope="col">Condition</th></tr></thead><tbody>
-            <tr><td><code>PASS</code></td><td class="num">0</td><td>Snapshot intact, required checks pass, zero blocking findings remain (advisory findings do not fail the gate).</td></tr>
-            <tr><td><code>FAIL</code></td><td class="num">1</td><td>Failed required deterministic check or grounded blocking finding present (takes precedence over <code>INCONCLUSIVE</code>).</td></tr>
-            <tr><td><code>INCONCLUSIVE</code></td><td class="num">2</td><td>Ungrounded or unverified blocking finding, or required check <code>not_run</code> (when no <code>FAIL</code> applies).</td></tr>
-            <tr><td><code>STALE</code></td><td class="num">3</td><td>Pre/post hash drift, dirty tree rejected without <code>--allow-dirty</code>, or <code>source_snapshot</code> mismatch.</td></tr>
-            <tr><td><code>USAGE_ERROR</code></td><td class="num">4</td><td>Invalid CLI flags, malformed JSON or policy, incompatible <code>--allow-dirty</code> head, or unsafe <code>--out</code> path.</td></tr>
+            <tr><td><code>PASS</code></td><td class="num">0</td><td>Snapshot intact, attested provenance (<code>verdict_qualifier: "attested"</code>), bound required checks pass, zero blocking findings. With <code>--allow-unattested</code>, emits degraded <code>verdict_qualifier: "degraded_unattested"</code> plus <code>trust_note</code>.</td></tr>
+            <tr><td><code>FAIL</code></td><td class="num">1</td><td>Failed required deterministic or bound caller check, or grounded blocking finding present (takes precedence over <code>INCONCLUSIVE</code>).</td></tr>
+            <tr><td><code>INCONCLUSIVE</code></td><td class="num">2</td><td>Ungrounded or unverified blocking finding, required check <code>not_run</code> or unbound, or missing <code>source_snapshot</code> without <code>--allow-unattested</code>.</td></tr>
+            <tr><td><code>STALE</code></td><td class="num">3</td><td>Pre/post hash drift, dirty tree rejected without <code>--allow-dirty</code>, or findings/checks snapshot mismatch.</td></tr>
+            <tr><td><code>USAGE_ERROR</code></td><td class="num">4</td><td>Invalid CLI flags, malformed JSON/policy/checks/snapshot (including short SHA prefixes), or unsafe <code>--out</code> path.</td></tr>
           </tbody></table></div>
-          <p style="margin-top:12px">Grounding states distinguish <code>grounded</code> (file and line verified on immutable <code>git show</code> blob, or working tree with <code>--allow-dirty</code>; symbol matched within 3 lines when provided; <code>in_diff_hunk</code> recorded separately), <code>ungrounded</code> (missing/deleted file, binary/directory path, out-of-bounds line or <code>end_line</code>, deleted/moved/absent symbol), and <code>unverified</code> (missing location fields). <code>refuted</code> is never assigned by citation checks alone.</p>
-          <p style="margin-top:8px">Check states separate <code>pass</code>, <code>fail</code>, <code>not_run</code> (required check omitted or reporting <code>not_applicable</code>), and <code>not_applicable</code> (optional check genuinely outside scope, such as CI status in a local Git clone).</p>
+          <p style="margin-top:12px">Grounding states distinguish <code>grounded</code> (file and line verified on immutable <code>git show</code> blob, or working tree with <code>--allow-dirty</code>; symbol matched within 3 lines when provided), <code>ungrounded</code> (missing/deleted file, binary/directory path, out-of-bounds line or <code>end_line</code>, deleted/moved/absent symbol), and <code>unverified</code> (missing location fields). <code>refuted</code> is never assigned by citation checks alone.</p>
+          <p style="margin-top:8px">Check states separate <code>pass</code>, <code>fail</code>, <code>not_run</code> (required check omitted, unbound, or reporting <code>not_applicable</code>), and <code>not_applicable</code> (optional check outside scope). Optional flat checks record <code>snapshot_bound: false</code> without gating; any mismatched check snapshot aborts <code>STALE</code>.</p>
         </div></details>
 
-        <details class="drawer" id="receipt-sample"><summary>Abridged receipt JSON and isolated test flow (2)</summary><div class="dbody">
-          <p>Abridged receipt from demo case 2 (omits tool metadata, timestamps, reason, built-in checks, summary, and telemetry for brevity):</p>
+        <details class="drawer" id="receipt-sample"><summary>Abridged receipt JSON and isolated tarball flow (2)</summary><div class="dbody">
+          <p>Abridged receipt modeled on demo case 3 (placeholder SHAs; omits tool metadata, timestamps, reason, built-in checks, summary, and telemetry):</p>
 <pre>{
-  "schema_version": "sinapsi-review/receipt/v0.1",
+  "schema_version": "sinapsi-review/receipt/v0.1.1",
   "verdict": "INCONCLUSIVE",
+  "verdict_qualifier": null,
+  "trust_note": null,
   "exit_code": 2,
   "snapshot": { "base_sha": "a1b2c3d...", "head_sha": "9f8e7d6...", "drifted": false },
   "provenance": { "status": "attested_match" },
-  "checks": { "unit_tests": { "status": "pass", "required": true },
-              "ci_status": { "status": "not_applicable", "required": false } },
-  "findings": [{ "id": "F2", "severity": "blocking", "grounding": "ungrounded",
-                 "reason": "symbol_deleted_in_diff" }],
+  "checks_provenance": { "status": "attested_match" },
+  "checks": { "unit_tests": { "status": "pass", "required": true, "source": "caller_reported", "snapshot_bound": true } },
+  "findings": [{ "id": "F2", "severity": "blocking", "grounding": "ungrounded", "reason": "symbol_deleted_in_diff" }],
   "boundary": { "read_only_target_repo": true, "finding_commands_executed": 0 }
 }</pre>
-          <p style="margin-top:10px">Isolated local test flow once the bundle is obtained (zero <code>npm install</code>, zero global config files touched; <code>trap</code> preserves exit status across cleanup):</p>
+          <p style="margin-top:10px">Isolated local test flow once the MIT tarball is downloaded (zero <code>npm install</code>, zero global config files touched; <code>trap</code> preserves exit status across cleanup):</p>
 <pre>tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
-cp /path/to/sinapsi-review.mjs "$tmp/"
-node "$tmp/sinapsi-review.mjs" verify --demo --out "$tmp/out"</pre>
+sha256sum -c SHA256SUMS
+tar -xzf sinapsi-review-v0.1.1.tar.gz -C "$tmp"
+(cd "$tmp/sinapsi-review-v0.1.1" &amp;&amp; sha256sum -c SHA256SUMS &amp;&amp; node ./sinapsi-review.mjs verify --demo --out "$tmp/out")</pre>
         </div></details>
 
         <details class="drawer" id="roadmap"><summary>Scope, related work and three proof gates (3)</summary><div class="dbody">
           <ul>
-            <li><strong>Public core (v0.1, MIT):</strong> Single-file <code>sinapsi-review.mjs</code>, JSON schemas, and offline 4-case demo. Runs on Node 20+ and Git with no services or credentials.</li>
-            <li><strong>Private repo overlay:</strong> Optional <code>.sinapsi/policy.json</code> declaring protected paths and required checks per repository.</li>
-            <li><strong>v0.2 (deferred):</strong> Stage-2 independent verification, <code>run --provider</code> with explicit limits, and thin plugins for one or two tested agent CLIs.</li>
-            <li><strong>Related work:</strong> Other projects explore adjacent pieces, such as deterministic candidate validation (<a href="https://github.com/007M7/Sego-Agent">Sego-Agent</a>) and revision-bound review receipts (<a href="https://github.com/TheDarkniteFalls/evidencegate">EvidenceGate</a>). Sinapsi Review v0.1 focuses on a single zero-dependency Node/Git file with strict <code>grounding != refutation</code> and fail-closed <code>not_run</code> semantics.</li>
-            <li><strong>Three separate proof gates:</strong> (A) Clean-profile isolated-<code>HOME</code> install and uninstall (<span class="badge obs">Observed locally, 1 of 14 tests</span>); (B) External engineer verifying own repo unaided (<span class="badge design">Unmeasured</span>); (C) ReviewBench example <code>codex-cli</code> raw vs. Sinapsi-verified at equal budget (<span class="badge design">Unmeasured</span>).</li>
+            <li><strong>Core package (v0.1.1, MIT; private repository today):</strong> Reproducible tarball with <code>sinapsi-review.mjs</code>, JSON schemas, <code>QUICKSTART.md</code>, and 5-case offline demo on Node 20+ and Git.</li>
+            <li><strong>Repo policy overlay:</strong> Optional <code>.sinapsi/policy.json</code> declaring protected paths and required checks per repository.</li>
+            <li><strong>v0.2 (deferred):</strong> Model-based independent verification, <code>run --provider</code> with explicit limits, and thin plugins for tested agent CLIs.</li>
+            <li><strong>Related work:</strong> Other projects explore adjacent pieces, such as deterministic candidate validation (<a href="https://github.com/007M7/Sego-Agent">Sego-Agent</a>) and revision-bound review receipts (<a href="https://github.com/TheDarkniteFalls/evidencegate">EvidenceGate</a>). Sinapsi Review v0.1.1 focuses on a single zero-dependency Node/Git file with strict <code>grounding != refutation</code>, degraded unattested-pass flagging, and snapshot-bound checks.</li>
+            <li><strong>Three separate proof gates:</strong> (A) Bit-for-bit reproducible tarball + isolated-<code>HOME</code> install and uninstall (<span class="badge obs">Observed locally, 1 of 17 tests</span>); (B) External engineer verifying own repo unaided (<span class="badge design">Unmeasured</span>); (C) ReviewBench example <code>codex-cli</code> raw vs. Sinapsi-verified at equal budget (<span class="badge design">Unmeasured</span>).</li>
           </ul>
         </div></details>
       </div>
 
-      <h3 style="margin-top:26px">Last stop: the essays that argue it</h3>
+      <h3 style="margin-top:26px">Last stop: related essays and lab data</h3>
       <div class="last">
         <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/18-honest-labels.md"><span>Honest Labels</span><i>Read first</i></a>
         <a href="https://github.com/insalata-fresca/sinapsi-design/blob/main/03-the-trust-plane.md"><span>The Trust Plane</span><i>Also</i></a>
