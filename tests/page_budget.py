@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PILLAR = {"factory", "knowledge", "governance", "corridor", "control-room", "data-platform"}
-DEEP = {"cervello", "personal-data", "go-vs-csharp", "evidence", "experiments", "rattle-contract-adequacy", "rattle-corridor-experiment", "cross-provider-review-experiment"}
+DEEP = {"cervello", "personal-data", "go-vs-csharp", "evidence", "experiments", "multi-agent-governance-study", "rattle-contract-adequacy", "rattle-corridor-experiment", "cross-provider-review-experiment"}
 LONG = {"canon", "canon-field-audit"}
 STORY = {"rattle-extended-core"}
 REWORKED = DEEP | LONG | STORY
