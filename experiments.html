@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experiments | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab benchmarks and ex-post field studies from Sinapsi: Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta name="description" content="Lab benchmarks and ex-post field studies from Sinapsi: agent instruction replays, Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/experiments.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Experiments | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab benchmarks and ex-post field studies from Sinapsi: Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta property="og:description" content="Lab benchmarks and ex-post field studies from Sinapsi: agent instruction replays, Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/experiments.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -134,15 +134,15 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
     <section class="sec tight" id="catalog" aria-label="Published experiments and field studies">
       <div class="stage wide">
-        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Seven published studies across December 2026: five lab benchmarks (Multi-agent governance study, Rattle contract adequacy with Couplet, 21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
+        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Eight published studies across December 2026: six lab benchmarks (agent instruction replays, Multi-agent governance study, Rattle contract adequacy with Couplet, 21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="20" y="30">PUBLISHED</text>
-          <text class="big" x="20" y="66">7 studies</text>
+          <text class="big" x="20" y="66">8 studies</text>
           <text class="su" x="20" y="88">December 2026</text>
 
           <rect class="box" x="256" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="272" y="30">LAB BENCHMARKS</text>
-          <text class="big" x="272" y="66">5 benchmarks</text>
+          <text class="big" x="272" y="66">6 benchmarks</text>
           <text class="su" x="272" y="88">Frozen specs, blind audits</text>
 
           <rect class="box" x="508" y="6" width="236" height="96" rx="8"/>
@@ -155,15 +155,15 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <text class="big" x="776" y="66">No private code</text>
           <text class="su" x="776" y="88">No raw logs or live details</text>
         </svg></div>
-        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Seven published studies in December 2026: five lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
+        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Eight published studies in December 2026: six lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="18" y="28">PUBLISHED</text>
-          <text class="big" x="18" y="60">7 studies</text>
+          <text class="big" x="18" y="60">8 studies</text>
           <text class="su" x="18" y="80">December 2026</text>
 
           <rect class="box" x="206" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="220" y="28">LAB BENCHMARKS</text>
-          <text class="big" x="220" y="60">5 benchmarks</text>
+          <text class="big" x="220" y="60">6 benchmarks</text>
           <text class="su" x="220" y="80">Frozen specs</text>
 
           <rect class="box" x="4" y="104" width="190" height="88" rx="8"/>
@@ -179,6 +179,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </div>
 
       <div class="exp-grid">
+        <a class="exp-card" href="agents-md-ab-replay.html" style="--c:var(--g-t)">
+          <div class="exp-meta"><span class="badge shadow">Exploratory pilot</span><span>29 to 30 Dec 2026</span></div>
+          <h2>Can Better Agent Instructions Improve Outcomes Without Weakening Safety?</h2>
+          <p>30 utility replays and 12 safety replays across five cases, one instruction fixed per case. Mean utility time and input tokens fell by about a quarter to a third and all 12 safety runs passed. Two of five cases drove nearly all the savings; on the other three, Astra used more input tokens on average.</p>
+          <span class="go">Read study &rarr;</span>
+        </a>
+
         <a class="exp-card" href="multi-agent-governance-study.html" style="--c:var(--t-t)">
           <div class="exp-meta"><span class="badge run">64 pre-reg + 32 sens</span><span>30 Dec 2026</span></div>
           <h2>When Do Enforced Leases Matter in Multi-Agent Governance?</h2>
