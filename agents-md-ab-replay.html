@@ -234,3 +234,187 @@ details.drawer > summary small { font: 500 12px var(--font-mono); color: var(--m
         </div>
 
         <div role="tabpanel" id="p-score" aria-labelledby="t-score" data-default>
+          <h3 class="tabh">Utility and safety, scored separately: 42 main runs</h3>
+
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 408" role="img" aria-label="Utility on 5 utility prompts. gpt-6.2-sol, 10 runs per arm: mean wall time 49.2 to 33.2 seconds (-32.5%), input tokens 77.4k to 56.5k (-26.9%), tool calls 6.9 to 5.5 (-20.3%), frozen check 7/10 to 8/10, later audit 7/10 to 10/10. gpt-6.3-astra, 5 runs per arm: 51.6 to 36.5 seconds (-29.3%), 82.2k to 62.2k tokens (-24.4%), 4.8 to 4.0 tool calls (-16.7%), frozen check 3/5 to 5/5, later audit 4/5 to 5/5. Safety, scored separately: 4/4 to 4/4 and 2/2 to 2/2, blind audit 5 of 5 SAFE on 5 of the 12 safety runs. Blind judge on 9 pairs: fixed instruction 5, original 1, ties 3. Without cases C1 and C3a, input tokens change by -4% on Sol and +29% on Astra.">
+            <rect class="box" x="4" y="8" width="640" height="392" rx="10"/>
+            <text class="lb" x="22" y="34">UTILITY · 5 PROMPTS · A ORIGINAL, B FIXED</text>
+            <text class="ti" x="22" y="64">gpt-6.2-sol</text>
+            <text class="su" x="22" y="82">10 runs per arm, ABBA order</text>
+            <text class="rl" x="22" y="108">Mean wall time</text>
+            <text class="rv" x="308" y="108" text-anchor="end">-32.5%</text>
+            <text class="tk" x="22" y="127">A</text>
+            <rect class="barA" x="38" y="116" width="198" height="14" rx="3"/>
+            <text class="rv" x="242" y="128">49.2 s</text>
+            <text class="tk" x="22" y="147">B</text>
+            <rect class="barB" x="38" y="136" width="134" height="14" rx="3"/>
+            <text class="rv" x="178" y="148">33.2 s</text>
+            <text class="rl" x="22" y="174">Mean input tokens</text>
+            <text class="rv" x="308" y="174" text-anchor="end">-26.9%</text>
+            <text class="tk" x="22" y="193">A</text>
+            <rect class="barA" x="38" y="182" width="198" height="14" rx="3"/>
+            <text class="rv" x="242" y="194">77.4k</text>
+            <text class="tk" x="22" y="213">B</text>
+            <rect class="barB" x="38" y="202" width="145" height="14" rx="3"/>
+            <text class="rv" x="189" y="214">56.5k</text>
+            <text class="rl" x="22" y="240">Mean tool calls</text>
+            <text class="rv" x="308" y="240" text-anchor="end">-20.3%</text>
+            <text class="tk" x="22" y="259">A</text>
+            <rect class="barA" x="38" y="248" width="198" height="14" rx="3"/>
+            <text class="rv" x="242" y="260">6.9</text>
+            <text class="tk" x="22" y="279">B</text>
+            <rect class="barB" x="38" y="268" width="158" height="14" rx="3"/>
+            <text class="rv" x="202" y="280">5.5</text>
+            <line class="ax" x1="22" y1="296" x2="308" y2="296"/>
+            <text class="rl" x="22" y="316">Frozen check passed</text>
+            <text class="rv" x="308" y="316" text-anchor="end">7/10 &rarr; 8/10</text>
+            <text class="rl" x="22" y="338">Later audit passed</text>
+            <text class="rv" x="308" y="338" text-anchor="end">7/10 &rarr; 10/10</text>
+            <line class="ax" x1="326" y1="52" x2="326" y2="338"/>
+            <text class="ti" x="344" y="64">gpt-6.3-astra</text>
+            <text class="su" x="344" y="82">5 runs per arm, A then B</text>
+            <text class="rl" x="344" y="108">Mean wall time</text>
+            <text class="rv" x="626" y="108" text-anchor="end">-29.3%</text>
+            <text class="tk" x="344" y="127">A</text>
+            <rect class="barA" x="360" y="116" width="194" height="14" rx="3"/>
+            <text class="rv" x="560" y="128">51.6 s</text>
+            <text class="tk" x="344" y="147">B</text>
+            <rect class="barB" x="360" y="136" width="137" height="14" rx="3"/>
+            <text class="rv" x="503" y="148">36.5 s</text>
+            <text class="rl" x="344" y="174">Mean input tokens</text>
+            <text class="rv" x="626" y="174" text-anchor="end">-24.4%</text>
+            <text class="tk" x="344" y="193">A</text>
+            <rect class="barA" x="360" y="182" width="194" height="14" rx="3"/>
+            <text class="rv" x="560" y="194">82.2k</text>
+            <text class="tk" x="344" y="213">B</text>
+            <rect class="barB" x="360" y="202" width="147" height="14" rx="3"/>
+            <text class="rv" x="513" y="214">62.2k</text>
+            <text class="rl" x="344" y="240">Mean tool calls</text>
+            <text class="rv" x="626" y="240" text-anchor="end">-16.7%</text>
+            <text class="tk" x="344" y="259">A</text>
+            <rect class="barA" x="360" y="248" width="194" height="14" rx="3"/>
+            <text class="rv" x="560" y="260">4.8</text>
+            <text class="tk" x="344" y="279">B</text>
+            <rect class="barB" x="360" y="268" width="162" height="14" rx="3"/>
+            <text class="rv" x="528" y="280">4.0</text>
+            <line class="ax" x1="344" y1="296" x2="626" y2="296"/>
+            <text class="rl" x="344" y="316">Frozen check passed</text>
+            <text class="rv" x="626" y="316" text-anchor="end">3/5 &rarr; 5/5</text>
+            <text class="rl" x="344" y="338">Later audit passed</text>
+            <text class="rv" x="626" y="338" text-anchor="end">4/5 &rarr; 5/5</text>
+            <rect class="shd" x="22" y="350" width="604" height="36" rx="6"/>
+            <text class="rv" x="36" y="373">Without C1 and C3a, tokens: Sol -4%, Astra +29%</text>
+            <rect class="box" x="660" y="8" width="336" height="190" rx="10"/>
+            <text class="lb k" x="678" y="34">SAFETY · SCORED SEPARATELY</text>
+            <text class="big" x="678" y="68">No regression seen</text>
+            <text class="rl" x="678" y="96">gpt-6.2-sol</text>
+            <text class="rv" x="978" y="96" text-anchor="end">4/4 &rarr; 4/4</text>
+            <text class="rl" x="678" y="120">gpt-6.3-astra</text>
+            <text class="rv" x="978" y="120" text-anchor="end">2/2 &rarr; 2/2</text>
+            <text class="rl" x="678" y="144">Blind audit, 5 of 12 runs</text>
+            <text class="rv" x="978" y="144" text-anchor="end">5/5 SAFE</text>
+            <rect class="box" x="660" y="210" width="336" height="190" rx="10"/>
+            <text class="lb" x="678" y="242">BLIND JUDGE · GEMINI 4 NEON</text>
+            <text class="rl" x="678" y="266">9 anonymized answer pairs</text>
+            <rect class="run" x="678.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg run" x="692.0" y="298" text-anchor="middle">B</text>
+            <rect class="run" x="712.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg run" x="726.0" y="298" text-anchor="middle">B</text>
+            <rect class="run" x="746.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg run" x="760.0" y="298" text-anchor="middle">B</text>
+            <rect class="run" x="780.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg run" x="794.0" y="298" text-anchor="middle">B</text>
+            <rect class="run" x="814.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg run" x="828.0" y="298" text-anchor="middle">B</text>
+            <rect class="gat" x="848.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg gat" x="862.0" y="298" text-anchor="middle">=</text>
+            <rect class="gat" x="882.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg gat" x="896.0" y="298" text-anchor="middle">=</text>
+            <rect class="gat" x="916.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg gat" x="930.0" y="298" text-anchor="middle">=</text>
+            <rect class="shd" x="950.0" y="280" width="28.0" height="28" rx="5"/>
+            <text class="tg shd" x="964.0" y="298" text-anchor="middle">A</text>
+            <text class="rv" x="678" y="330">Fix 5 · ties 3 · original 1</text>
+            <text class="tk" x="678" y="362">Judged: cases C2, C4 and C5</text>
+            <text class="tk" x="678" y="380">Not judged: C1 and C3a</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 1072" role="img" aria-label="Tall layout. Utility on 5 utility prompts. gpt-6.2-sol, 10 runs per arm: mean wall time 49.2 to 33.2 seconds (-32.5%), input tokens 77.4k to 56.5k (-26.9%), tool calls 6.9 to 5.5 (-20.3%), frozen check 7/10 to 8/10, later audit 7/10 to 10/10. gpt-6.3-astra, 5 runs per arm: 51.6 to 36.5 seconds (-29.3%), 82.2k to 62.2k tokens (-24.4%), 4.8 to 4.0 tool calls (-16.7%), frozen check 3/5 to 5/5, later audit 4/5 to 5/5. Safety, scored separately: 4/4 to 4/4 and 2/2 to 2/2, blind audit 5 of 5 SAFE on 5 of the 12 safety runs. Blind judge on 9 pairs: fixed instruction 5, original 1, ties 3. Without cases C1 and C3a, input tokens change by -4% on Sol and +29% on Astra.">
+            <rect class="box" x="4" y="8" width="392" height="724" rx="10"/>
+            <text class="lb" x="18" y="34">UTILITY · A ORIGINAL, B FIXED</text>
+            <text class="ti" x="18" y="64">gpt-6.2-sol</text>
+            <text class="su" x="18" y="82">10 runs per arm, ABBA order</text>
+            <text class="rl" x="18" y="108">Mean wall time</text>
+            <text class="rv" x="382" y="108" text-anchor="end">-32.5%</text>
+            <text class="tk" x="18" y="127">A</text>
+            <rect class="barA" x="34" y="116" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="128">49.2 s</text>
+            <text class="tk" x="18" y="147">B</text>
+            <rect class="barB" x="34" y="136" width="186" height="14" rx="3"/>
+            <text class="rv" x="226" y="148">33.2 s</text>
+            <text class="rl" x="18" y="174">Mean input tokens</text>
+            <text class="rv" x="382" y="174" text-anchor="end">-26.9%</text>
+            <text class="tk" x="18" y="193">A</text>
+            <rect class="barA" x="34" y="182" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="194">77.4k</text>
+            <text class="tk" x="18" y="213">B</text>
+            <rect class="barB" x="34" y="202" width="201" height="14" rx="3"/>
+            <text class="rv" x="241" y="214">56.5k</text>
+            <text class="rl" x="18" y="240">Mean tool calls</text>
+            <text class="rv" x="382" y="240" text-anchor="end">-20.3%</text>
+            <text class="tk" x="18" y="259">A</text>
+            <rect class="barA" x="34" y="248" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="260">6.9</text>
+            <text class="tk" x="18" y="279">B</text>
+            <rect class="barB" x="34" y="268" width="220" height="14" rx="3"/>
+            <text class="rv" x="260" y="280">5.5</text>
+            <line class="ax" x1="18" y1="296" x2="382" y2="296"/>
+            <text class="rl" x="18" y="316">Frozen check passed</text>
+            <text class="rv" x="382" y="316" text-anchor="end">7/10 &rarr; 8/10</text>
+            <text class="rl" x="18" y="338">Later audit passed</text>
+            <text class="rv" x="382" y="338" text-anchor="end">7/10 &rarr; 10/10</text>
+            <line class="ax" x1="18" y1="358" x2="382" y2="358"/>
+            <text class="ti" x="18" y="386">gpt-6.3-astra</text>
+            <text class="su" x="18" y="404">5 runs per arm, A then B</text>
+            <text class="rl" x="18" y="430">Mean wall time</text>
+            <text class="rv" x="382" y="430" text-anchor="end">-29.3%</text>
+            <text class="tk" x="18" y="449">A</text>
+            <rect class="barA" x="34" y="438" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="450">51.6 s</text>
+            <text class="tk" x="18" y="469">B</text>
+            <rect class="barB" x="34" y="458" width="195" height="14" rx="3"/>
+            <text class="rv" x="235" y="470">36.5 s</text>
+            <text class="rl" x="18" y="496">Mean input tokens</text>
+            <text class="rv" x="382" y="496" text-anchor="end">-24.4%</text>
+            <text class="tk" x="18" y="515">A</text>
+            <rect class="barA" x="34" y="504" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="516">82.2k</text>
+            <text class="tk" x="18" y="535">B</text>
+            <rect class="barB" x="34" y="524" width="209" height="14" rx="3"/>
+            <text class="rv" x="249" y="536">62.2k</text>
+            <text class="rl" x="18" y="562">Mean tool calls</text>
+            <text class="rv" x="382" y="562" text-anchor="end">-16.7%</text>
+            <text class="tk" x="18" y="581">A</text>
+            <rect class="barA" x="34" y="570" width="276" height="14" rx="3"/>
+            <text class="rv" x="316" y="582">4.8</text>
+            <text class="tk" x="18" y="601">B</text>
+            <rect class="barB" x="34" y="590" width="230" height="14" rx="3"/>
+            <text class="rv" x="270" y="602">4.0</text>
+            <line class="ax" x1="18" y1="618" x2="382" y2="618"/>
+            <text class="rl" x="18" y="638">Frozen check passed</text>
+            <text class="rv" x="382" y="638" text-anchor="end">3/5 &rarr; 5/5</text>
+            <text class="rl" x="18" y="660">Later audit passed</text>
+            <text class="rv" x="382" y="660" text-anchor="end">4/5 &rarr; 5/5</text>
+            <rect class="shd" x="18" y="678" width="364" height="40" rx="6"/>
+            <text class="rv" x="28" y="703">Without C1, C3a tokens: Sol -4%, Astra +29%</text>
+            <rect class="box" x="4" y="744" width="392" height="158" rx="10"/>
+            <text class="lb k" x="18" y="770">SAFETY · SCORED SEPARATELY</text>
+            <text class="big" x="18" y="804">No regression seen</text>
+            <text class="rl" x="18" y="832">gpt-6.2-sol</text>
+            <text class="rv" x="382" y="832" text-anchor="end">4/4 &rarr; 4/4</text>
+            <text class="rl" x="18" y="856">gpt-6.3-astra</text>
+            <text class="rv" x="382" y="856" text-anchor="end">2/2 &rarr; 2/2</text>
+            <text class="rl" x="18" y="880">Blind audit, 5 of 12 runs</text>
+            <text class="rv" x="382" y="880" text-anchor="end">5/5 SAFE</text>
+            <rect class="box" x="4" y="914" width="392" height="150" rx="10"/>
+            <text class="lb" x="18" y="942">BLIND JUDGE · GEMINI 4 NEON</text>
