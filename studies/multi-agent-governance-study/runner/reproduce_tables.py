@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -63,16 +64,21 @@ LIVE_RUNS = (
 )
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def read_maybe_gz(path: Path) -> bytes:
+    raw = path.read_bytes()
+    return gzip.decompress(raw) if path.suffix == ".gz" else raw
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(read_maybe_gz(path).decode("utf-8"))
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
+    return [json.loads(line) for line in read_maybe_gz(path).decode("utf-8").split("\n") if line.strip()]
 
 
 def verify_run(
@@ -86,18 +92,20 @@ def verify_run(
     expected_trace_sha256: str,
 ) -> dict[str, Any]:
     rdir = LIVE_ROOT / dirname
-    ep_path = rdir / "episodes.json"
-    tr_path = rdir / "trace_min.jsonl"
-    if sha256_file(ep_path) != expected_episodes_sha256:
-        raise RuntimeError(f"{label}: episodes.json SHA-256 mismatch")
-    if sha256_file(tr_path) != expected_trace_sha256:
-        raise RuntimeError(f"{label}: trace_min.jsonl SHA-256 mismatch")
+    ep_path = rdir / "episodes.json.gz"
+    tr_path = rdir / "trace_min.jsonl.gz"
+    ep_raw = read_maybe_gz(ep_path)
+    tr_raw = read_maybe_gz(tr_path)
+    if sha256_bytes(ep_raw) != expected_episodes_sha256:
+        raise RuntimeError(f"{label}: episodes.json.gz decompressed SHA-256 mismatch")
+    if sha256_bytes(tr_raw) != expected_trace_sha256:
+        raise RuntimeError(f"{label}: trace_min.jsonl.gz decompressed SHA-256 mismatch")
 
     manifest = load_json(rdir / "manifest.json")
     summary = load_json(rdir / "summary.json")
     parity = load_json(rdir / "prompt_parity_audit.json")
-    episodes = load_json(ep_path)
-    traces = load_jsonl(tr_path)
+    episodes = json.loads(ep_raw.decode("utf-8"))
+    traces = [json.loads(line) for line in tr_raw.decode("utf-8").split("\n") if line.strip()]
 
     if len(episodes) != 32:
         raise RuntimeError(f"{label}: expected 32 episodes, got {len(episodes)}")

@@ -42,7 +42,7 @@ AI disclosure: AI models ran the simulated episodes, helped author and test the 
   - `test_runner.py`: 17 deterministic unit and guardrail regression tests (`$0`, offline).
   - `reproduce_tables.py`: Offline (`$0`) verifier and table generator reading only `results/`.
 - `results/live/` (**Original live model data**, 96 episodes / 1,344 turns):
-  - `pilot-v1.0-{claude-sonnet-5-5,codex-gpt-6.3-astra,codex-gpt-6.3-astra-high}/`: `manifest.json`, `summary.json`, `prompt_parity_audit.json`, `episodes.json` (all 32 episodes per run), and `trace_min.jsonl` (minimized 448-turn audit trace per run).
+  - `pilot-v1.0-{claude-sonnet-5-5,codex-gpt-6.3-astra,codex-gpt-6.3-astra-high}/`: `manifest.json`, `summary.json`, `prompt_parity_audit.json`, `episodes.json.gz` (gzip-compressed, all 32 episodes per run), and `trace_min.jsonl.gz` (gzip-compressed, minimized 448-turn audit trace per run).
   - `preflight-claude-sonnet-5-5.json`, `preflight-codex-gpt-6.3-astra.json`, `diagnostic-codex-tick2-effort-and-schema.json`.
   - Sanitization note: internal quota telemetry source labels in `summary.json` are replaced with `"redacted_local_quota_telemetry"`, internal quota snapshot files are omitted, and one prose sentence each in `preflight-claude-sonnet-5-5.json` (`"our"` -> `"the"`) and `diagnostic-codex-tick2-effort-and-schema.json` (narrowing single-probe wording) was edited after the run without changing any numeric or execution field. All scenario inputs, metrics, manifests, and minimized turn traces are unmodified synthetic benchmark data.
 - `results/synthetic/` (**Synthetic Stage 0 scripted examples**, strictly separate from live runs):
@@ -58,7 +58,7 @@ AI disclosure: AI models ran the simulated episodes, helped author and test the 
 
 ### A. Offline Verification (`$0`, zero model calls)
 
-Step 1 verifies SHA-256 digests of `episodes.json` and `trace_min.jsonl`, cross-checks ordered attempt IDs, `no_tool_call` / `assign_to_me` counts, newcomer tick-1 attempt/win counts, side-effect identities, and synthetic Stage 0 guardrail summaries, and regenerates all 24 cells and per-request tables directly from the published JSON files (requires only Python 3.13+, no upstream clone needed):
+Step 1 verifies decompressed SHA-256 digests of `episodes.json.gz` and `trace_min.jsonl.gz`, cross-checks ordered attempt IDs, `no_tool_call` / `assign_to_me` counts, newcomer tick-1 attempt/win counts, side-effect identities, and synthetic Stage 0 guardrail summaries, and regenerates all 24 cells and per-request tables directly from the published files (requires only Python 3.13+, no upstream clone needed):
 
 ```bash
 python3 -B runner/reproduce_tables.py --verify
