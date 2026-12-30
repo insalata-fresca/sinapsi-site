@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can a Contract Checker Turn Weak Proofs Into Bug Catchers? | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="Two paired contract-repair trials on Round 6's Rattle Astra and Rattle Gemini builds. An arm-blinded auditor (which saw Couplet outputs for both arms) preferred Couplet-guided repairs in all 4 pairs, yet unguided runs matched or beat Couplet on blind planted faults in Run 1 and Run 2 (inline proof checks frozen).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-contract-adequacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can a Contract Checker Turn Weak Proofs Into Bug Catchers? | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="Two paired trials on Rattle Astra and Rattle Gemini: an arm-blinded auditor (seeing Couplet outputs for both arms) preferred Couplet in all 4 pairs, yet unguided runs matched or beat it on blind planted bugs in Run 1 and Run 2.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-contract-adequacy.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* sections */
+.sec { padding-block: 30px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(24px, 3.6vw, 34px); margin-top: 8px; }
+.deephero { padding-block: 36px 8px; }
+.deephero h1 { font-size: clamp(28px, 5vw, 48px); margin-top: 10px; max-width: 24ch; }
+.deephero .sub { margin-top: 14px; font-size: 17.5px; color: var(--ink2); max-width: 62ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* diagrams */
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .box-ok { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .box-warn { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
+.dg .box-bad { fill: var(--r-b); stroke: var(--r-t); stroke-width: 1.5; }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.07em; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .bar-ctrl { fill: var(--act); }
+.dg .bar-treat { fill: var(--t-t); }
+.dg .bar-prove { fill: var(--a-t); }
+.dg .bar-loose { fill: var(--r-t); }
+.dg .bar-base { fill: var(--g-t); }
+.dg-wide { display: none; }
+@media (min-width: 820px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+/* experiment layout */
+#results { padding-top: 10px; }
+#results .stage { margin-top: 0; }
+#results .stage > .tabs { margin-top: 0; }
+#results .dg-tall, #results .dg-wide { margin-top: 10px; }
+.decide { margin-top: 14px; max-width: 880px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 15px 18px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.road { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 960px; }
+@media (max-width: 820px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .road { grid-template-columns: minmax(0, 1fr); } }
+.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 9px 12px; display: grid; gap: 4px; font-size: 13px; line-height: 1.35; color: var(--ink2); }
+.road li.rd-pass { --c: var(--t-t); }
+.road li.rd-warn { --c: var(--a-t); }
+.road li.rd-neg { --c: var(--r-t); }
+.road .badge { justify-self: start; }
+.road b { font-family: var(--font-display); color: var(--ink); }
+
+/* tables */
+.tbl { margin-top: 14px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tbl td.num, .tbl th.num { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; text-align: right; }
+
+.legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+
+#fits .limits { margin-top: 0; }
+#more .drawers { margin-top: 12px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
+  <main>
+    <section class="deephero man2">
+      <a class="crumb" href="experiments.html">&larr; Experiments</a>
+      <div class="eyebrow" style="margin-top:10px">Round 7 · Two paired trials · 29 Dec 2026</div>
+      <h1>Can a Contract Checker Turn Weak Proofs Into Bug Catchers?</h1>
+      <p class="sub">An AI auditor (gemini-4-neon) preferred Couplet (a06aaa5d) repairs in 4/4 arm-blinded pairs (seeing Couplet reports, not arm labels), yet unguided runs matched or beat it on blind planted faults in Run 1 and in Run 2 with inline proof checks frozen.</p>
+      <ul class="road" aria-label="Trial sequence">
+        <li class="rd-warn"><span class="badge shadow">Run 1 · Confounded</span><span><b>Inline checks on:</b> -4/12, 0/12</span></li>
+        <li class="rd-neg"><span class="badge run">Run 2 · Frozen</span><span><b>Inline checks off:</b> -2/12, -2/12</span></li>
+        <li class="rd-pass"><span class="badge run">Arm-blinded audits</span><span><b>Couplet preferred:</b> 4 of 4 pairs</span></li>
+        <li class="rd-pass"><span class="badge run">Integrity</span><span><b>8 of 8 exact:</b> 606,017 checks</span></li>
+      </ul>
+    </section>
+
+    <section class="sec tight" id="results" aria-label="Run 1 and Run 2 comparison">
+      <div class="stage wide" data-tabscope>
+        <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-run2" aria-controls="p-run2">Run 2: inline checks frozen</button>
+          <button type="button" role="tab" id="t-run1" aria-controls="p-run1">Run 1: inline check confounder</button>
+          <button type="button" role="tab" id="t-why" aria-controls="p-why">Why both runs diverged</button>
+        </div>
+
+        <div role="tabpanel" id="p-run2" aria-labelledby="t-run2">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 326" role="img" aria-label="Run 2 prove!-frozen results, wide layout. Left panel shows sealed blind Partition D semantic rejections out of 12 with zero added prove! statements: Astra baseline 1, Control 8, Couplet 6 (delta -2); Gemini baseline 7, Control 11 plus 1 fragile, Couplet 9 (delta -2). Right panel shows blinded audit and Couplet contract quality: Couplet won both pairs; on Astra, Couplet flagged 0 loose (24 tight, 17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, blind audit confirmed 6 Control loopholes plus 1 impossible contract closed while Couplet hit its 20-minute crate timeout on wire and eval.">
+            <rect class="box" x="4" y="6" width="486" height="314" rx="10"/>
+            <text class="lb" x="22" y="32">RUN 2 · 12 NEW BLIND FAULTS (0 INLINE)</text>
+            <text class="big" x="22" y="64">Delta: -2/12 on both</text>
+
+            <text class="lb" x="22" y="96">SINGLE-CRATE BUILD (ASTRA)</text>
+            <text class="rl" x="22" y="122">Baseline</text><rect class="bar-base" x="128" y="110" width="24" height="14" rx="3"/><text class="rv" x="160" y="122">1 / 12</text>
+            <text class="rl" x="22" y="146">Control</text><rect class="bar-ctrl" x="128" y="134" width="192" height="14" rx="3"/><text class="rv" x="328" y="146">8 / 12 (0 frag)</text>
+            <text class="rl" x="22" y="170">Couplet</text><rect class="bar-treat" x="128" y="158" width="144" height="14" rx="3"/><text class="rv" x="280" y="170">6 / 12 (0 frag)</text>
+
+            <line class="ax" x1="22" y1="190" x2="470" y2="190"/>
+            <text class="lb" x="22" y="212">THREE-CRATE BUILD (GEMINI)</text>
+            <text class="rl" x="22" y="238">Baseline</text><rect class="bar-base" x="128" y="226" width="168" height="14" rx="3"/><text class="rv" x="304" y="238">7 / 12</text>
+            <text class="rl" x="22" y="262">Control</text><rect class="bar-ctrl" x="128" y="250" width="264" height="14" rx="3"/><text class="rv" x="400" y="262">11 / 12 (+1f)</text>
+            <text class="rl" x="22" y="286">Couplet</text><rect class="bar-treat" x="128" y="274" width="216" height="14" rx="3"/><text class="rv" x="352" y="286">9 / 12 (0 frag)</text>
+
+            <rect class="box" x="506" y="6" width="490" height="314" rx="10"/>
+            <text class="lb" x="524" y="32">RUN 2 · BLIND AUDIT &amp; CONTRACT TIGHTNESS</text>
+            <text class="big" x="524" y="64">Couplet won 2 / 2</text>
+
+            <rect class="box-ok" x="524" y="88" width="454" height="96" rx="8"/>
+            <text class="ti2" x="540" y="112">Pair 1 winner: Astra Couplet</text>
+            <text class="su" x="540" y="134">Couplet flagged 0 loose (17 unjudged) vs 2</text>
+            <text class="su" x="540" y="154">Control core accepted [1] or [3] on [1,0,10]</text>
+            <text class="tk" x="540" y="174">0 unused spec params · 464s vs 700s</text>
+
+            <rect class="box-ok" x="524" y="198" width="454" height="106" rx="8"/>
+            <text class="ti2" x="540" y="222">Pair 2 preferred: Gemini Couplet</text>
+            <text class="su" x="540" y="244">Audit confirmed 6 loopholes + 1 impossible spec</text>
+            <text class="su" x="540" y="264">Control allowed constant error on valid frames</text>
+            <text class="tk" x="540" y="286">Caveat: Couplet timed out at 20m on wire/eval</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 540" role="img" aria-label="Run 2 prove!-frozen results, tall layout. Top panel shows sealed blind Partition D catches out of 12: Astra 1 baseline, 8 Control, 6 Couplet; Gemini 7 baseline, 11 Control plus 1 fragile, 9 Couplet. Bottom panel shows blinded cross-model audit: Couplet won both pairs; on Astra, Couplet flagged 0 loose (17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, blind audit confirmed 6 loose plus 1 impossible contract closed.">
+            <rect class="box" x="4" y="6" width="392" height="278" rx="10"/>
+            <text class="lb" x="18" y="30">RUN 2 · 12 NEW BLIND FAULTS</text>
+            <text class="big" x="18" y="60">Delta: -2/12 on both</text>
+
+            <text class="lb" x="18" y="90">ASTRA (SINGLE CRATE)</text>
+            <text class="rl" x="18" y="112">Base</text><rect class="bar-base" x="86" y="100" width="18" height="13" rx="3"/><text class="rv" x="112" y="112">1/12</text>
+            <text class="rl" x="18" y="134">Control</text><rect class="bar-ctrl" x="86" y="122" width="144" height="13" rx="3"/><text class="rv" x="238" y="134">8/12</text>
+            <text class="rl" x="18" y="156">Couplet</text><rect class="bar-treat" x="86" y="144" width="108" height="13" rx="3"/><text class="rv" x="202" y="156">6/12</text>
+
+            <line class="ax" x1="18" y1="176" x2="382" y2="176"/>
+            <text class="lb" x="18" y="198">GEMINI (THREE CRATES)</text>
+            <text class="rl" x="18" y="220">Base</text><rect class="bar-base" x="86" y="208" width="126" height="13" rx="3"/><text class="rv" x="220" y="220">7/12</text>
+            <text class="rl" x="18" y="242">Control</text><rect class="bar-ctrl" x="86" y="230" width="198" height="13" rx="3"/><text class="rv" x="292" y="242">11/12 (+1f)</text>
+            <text class="rl" x="18" y="264">Couplet</text><rect class="bar-treat" x="86" y="252" width="162" height="13" rx="3"/><text class="rv" x="256" y="264">9/12</text>
+
+            <rect class="box" x="4" y="298" width="392" height="236" rx="10"/>
+            <text class="lb" x="18" y="322">RUN 2 · BLIND AUDIT VERDICT</text>
+            <text class="big" x="18" y="352">Couplet won 2 / 2</text>
+            <rect class="box-ok" x="18" y="370" width="364" height="68" rx="8"/>
+            <text class="ti2" x="30" y="394">Pair 1: Astra Couplet</text>
+            <text class="su" x="30" y="416">0 flagged loose (17 unjudged) vs 2 Control</text>
+            <rect class="box-ok" x="18" y="448" width="364" height="74" rx="8"/>
+            <text class="ti2" x="30" y="472">Pair 2: Gemini Couplet</text>
+            <text class="su" x="30" y="494">Audit confirmed 6 loopholes + reset_used fixed</text>
+            <text class="tk" x="30" y="512">Timed out Couplet at 20m on wire/eval</text>
+          </svg></div>
+        </div>
+
+        <div role="tabpanel" id="p-run1" aria-labelledby="t-run1">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 310" role="img" aria-label="Run 1 prove!-allowed results, wide layout. Shows sealed Partition C catches split by mechanism: Astra Control caught 10/12 (6 via ensures or proof script plus 4 via 41 added inline prove! statements) vs Couplet 6/12 (6 via ensures or proof script, 0 prove!), giving raw delta -4/12. Gemini Control caught 11/12 (5 ensures or proof script plus 6 via 85 prove!) vs Couplet 11/12 (6 ensures or proof script plus 5 via 89 prove!). Couplet won both blind audits.">
+            <rect class="box" x="4" y="6" width="992" height="298" rx="10"/>
+            <text class="lb" x="22" y="32">RUN 1 · PROVE! ALLOWED · SEALED PARTITION C (F01..F12)</text>
+            <text class="big" x="22" y="64">Inline prove! confounded raw bug catches</text>
+
+            <text class="rl" x="22" y="106">Astra Control (41 prove!)</text>
+            <rect class="bar-ctrl" x="230" y="94" width="240" height="16" rx="3"/>
+            <rect class="bar-prove" x="472" y="94" width="160" height="16" rx="3"/>
+            <text class="rv" x="642" y="106">10/12 (6 ensures/proof + 4 prove!)</text>
+
+            <text class="rl" x="22" y="138">Astra Couplet (0 prove!)</text>
+            <rect class="bar-treat" x="230" y="126" width="240" height="16" rx="3"/>
+            <text class="rv" x="480" y="138">6/12 (6 ensures/proof, 0 prove!)</text>
+
+            <line class="ax" x1="22" y1="162" x2="978" y2="162"/>
+
+            <text class="rl" x="22" y="196">Gemini Control (85 prove!)</text>
+            <rect class="bar-ctrl" x="230" y="184" width="200" height="16" rx="3"/>
+            <rect class="bar-prove" x="432" y="184" width="240" height="16" rx="3"/>
+            <text class="rv" x="682" y="196">11/12 (5 ensures/proof + 6 prove!)</text>
+
+            <text class="rl" x="22" y="228">Gemini Couplet (89 prove!)</text>
+            <rect class="bar-treat" x="230" y="216" width="240" height="16" rx="3"/>
+            <rect class="bar-prove" x="472" y="216" width="200" height="16" rx="3"/>
+            <text class="rv" x="682" y="228">11/12 (6 ensures/proof + 5 prove!)</text>
+
+            <text class="tk" x="22" y="274">Ensures/proof: Astra 6-6; Gemini Ctrl 5, Couplet 6</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 320" role="img" aria-label="Run 1 prove!-allowed results, tall layout. Astra Control caught 10/12 (6 ensures or proof script plus 4 inline prove!) vs Couplet 6/12 (6 ensures or proof script, 0 prove!). Gemini Control caught 11/12 (5 ensures or proof script plus 6 prove!) vs Couplet 11/12 (6 ensures or proof script plus 5 prove!).">
+            <rect class="box" x="4" y="6" width="392" height="308" rx="10"/>
+            <text class="lb" x="18" y="30">RUN 1 · PARTITION C (PROVE! ALLOWED)</text>
+            <text class="big" x="18" y="60">prove! confounder</text>
+
+            <text class="rl" x="18" y="96">Astra Control (41 prove!)</text>
+            <rect class="bar-ctrl" x="18" y="106" width="132" height="14" rx="3"/><rect class="bar-prove" x="152" y="106" width="88" height="14" rx="3"/><text class="rv" x="248" y="118">10/12 (6+4)</text>
+
+            <text class="rl" x="18" y="146">Astra Couplet (0 prove!)</text>
+            <rect class="bar-treat" x="18" y="156" width="132" height="14" rx="3"/><text class="rv" x="158" y="168">6/12 (6+0)</text>
+
+            <text class="rl" x="18" y="198">Gemini Control (85 prove!)</text>
+            <rect class="bar-ctrl" x="18" y="208" width="110" height="14" rx="3"/><rect class="bar-prove" x="130" y="208" width="132" height="14" rx="3"/><text class="rv" x="270" y="220">11/12 (5+6)</text>
+
+            <text class="rl" x="18" y="248">Gemini Couplet (89 prove!)</text>
+            <rect class="bar-treat" x="18" y="258" width="132" height="14" rx="3"/><rect class="bar-prove" x="152" y="258" width="110" height="14" rx="3"/><text class="rv" x="270" y="270">11/12 (6+5)</text>
+          </svg></div>
+        </div>
+
+        <div role="tabpanel" id="p-why" aria-labelledby="t-why">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 264" role="img" aria-label="Double dissociation diagram, wide layout. Left box shows observed Run 1 confounder: Astra Control added 41 inline prove! assertions that caught 4 Partition C faults without strengthening ensures. Right box shows Run 2 streetlight hypothesis: all 4 differential misses versus Control (D02, D12, D05, D07) sat in DRAFT or timed-out functions under Couplet while Couplet runs closed top-level loopholes.">
+            <rect class="box-warn" x="4" y="6" width="484" height="252" rx="10"/>
+            <text class="lb" x="22" y="34">OBSERVED · RUN 1 CONFOUNDER</text>
+            <text class="ti2" x="22" y="64">Body-local prove! inflates bug catches</text>
+            <text class="su" x="22" y="96">Control added 41 inline prove! statements on Astra.</text>
+            <text class="su" x="22" y="120">4 Partition C faults tripped local prove! checks</text>
+            <text class="su" x="22" y="144">without adding any guarantee to function ensures.</text>
+            <text class="tk" x="22" y="186">Lesson: separate contract strength from local prove!</text>
+            <text class="tk" x="22" y="210">assertions when scoring formal specifications.</text>
+
+            <rect class="box-ok" x="512" y="6" width="484" height="252" rx="10"/>
+            <text class="lb" x="530" y="34">HYPOTHESIS · RUN 2 FOCUS EFFECT</text>
+            <text class="ti2" x="530" y="64">Fixed budget may follow Couplet flags</text>
+            <text class="su" x="530" y="96">Couplet flags pure/wire loopholes (CoreResponse, suffixes).</text>
+            <text class="su" x="530" y="120">Post-repair, all 4 extra misses sat in DRAFT/timeout:</text>
+            <text class="su" x="530" y="144">options (unsupported), core (undecided), parse_long_option.</text>
+            <text class="tk" x="530" y="186">Gemini wire and eval also hit Couplet's 20m cap,</text>
+            <text class="tk" x="530" y="210">returning timeout for all 53 crate functions.</text>
+          </svg></div>
+
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 370" role="img" aria-label="Double dissociation diagram, tall layout. Top box: Run 1 inline prove! assertions caught 4 faults without improving ensures. Bottom box: Run 2 hypothesis that budget followed Couplet flags while all 4 differential misses sat in DRAFT or timed-out functions.">
+            <rect class="box-warn" x="4" y="6" width="392" height="170" rx="10"/>
+            <text class="lb" x="18" y="30">RUN 1 · PROVE! CONFOUNDER</text>
+            <text class="ti2" x="18" y="56">Local prove! catches bugs, not contracts</text>
+            <text class="su" x="18" y="84">41 inline prove! assertions caught 4 faults</text>
+            <text class="su" x="18" y="106">without tightening external ensures clauses.</text>
+            <text class="tk" x="18" y="144">Run 2 froze prove! at 0 across all arms.</text>
+
+            <rect class="box-ok" x="4" y="190" width="392" height="174" rx="10"/>
+            <text class="lb" x="18" y="214">RUN 2 · FOCUS HYPOTHESIS</text>
+            <text class="ti2" x="18" y="240">Budget may follow visible Couplet flags</text>
+            <text class="su" x="18" y="268">Couplet runs closed top-level loopholes.</text>
+            <text class="su" x="18" y="290">Post-repair, all 4 extra misses (D02, D12, D05, D07)</text>
+            <text class="su" x="18" y="312">sat in DRAFT or timed-out functions.</text>
+            <text class="tk" x="18" y="344">Gemini wire/eval also timed out at 20m.</text>
+          </svg></div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Legend">
+        <span><i style="--c:var(--act);--b:var(--act)"></i>Control (unguided)</span>
+        <span><i style="--c:var(--t-t);--b:var(--t-t)"></i>Treatment (Couplet a06aaa5d)</span>
+        <span><i style="--c:var(--a-t);--b:var(--a-t)"></i>Inline proof checks (prove!, Run 1)</span>
+        <span><i style="--c:var(--g-t);--b:var(--g-t)"></i>Frozen Round 1 baseline</span>
+      </div>
+
+      <p class="decide"><strong>Main finding:</strong> An AI auditor (<code>gemini-4-neon</code>) preferred Couplet (<code>a06aaa5d</code>) repairs in all 4 arm-blinded pairs (seeing Couplet findings, not arm labels), yet unguided runs matched or beat it on blind planted faults (Run 1: 10 vs 6, 11 vs 11; Run 2: 8 vs 6, 11 vs 9).</p>
+      <p class="provline">AI-assisted experiment by Stefano Ursino (<code>gpt-6.3-astra</code> repair runs; <code>gemini-4-neon</code> arm-blinded audits; <code>notrabbits/rattle-couplet</code> <code>a06aaa5d</code>; Rattle <code>3237c1496bb7</code>).</p>
+    </section>
+
+    <section class="sec tight" id="fits" aria-labelledby="ft-h">
+      <div class="limits tight" id="limits-box"><h3 id="ft-h">What this does not show</h3><ul>
+        <li><strong>One spec, two builds, one repair model:</strong> Every repair run executed once per cell on <code>gpt-6.3-astra</code> with a 24-verify-call cap; larger budgets or other models could shift the tradeoff.</li>
+        <li><strong>Shared-signal audit caveat:</strong> The auditor (<code>gemini-4-neon</code>) was blind to arm labels but saw Couplet's outputs for both submissions and scored Couplet tightness alongside manual spec checks, so the checker under test also contributed to the 4 pairwise preferences.</li>
+        <li><strong>Not a verdict against Couplet:</strong> Audits confirmed Couplet-guided runs closed top-level loopholes Control missed in every pair; a plausible hypothesis for the bug-catch gap is fixed-budget allocation toward flagged functions rather than unjudged (<code>DRAFT</code>) or timed-out ones, which one run per cell cannot isolate causally.</li>
+        <li><strong>Run 1 control caveat:</strong> One Run 1 control session saw baseline outcome counts and opaque fault IDs (no fault definitions or inputs) via a tool lookup; Run 2 prompts explicitly barred external lookups and no Run 2 summary reported outside exposure.</li>
+        <li><strong>Proof fragility:</strong> On the primary partitions, one Run 1 fault (<code>F04</code>) and one Run 2 control fault (<code>D06</code>) tripped matched semantics-preserving controls and are counted as fragile, not semantic catches (secondary Run 2 Partition C also had fragile <code>F04</code>/<code>F06</code> on Gemini).</li>
+      </ul></div>
+    </section>
+
+    <section class="sec tight" id="more" aria-labelledby="mo-h">
+      <h2 id="mo-h">Data &amp; methods</h2>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+      <div class="drawers">
+        <details class="drawer" id="part-d">
+          <summary>Run 2 primary table: 12 sealed blind faults (D01 to D12, 0 prove!)</summary>
+          <div class="dbody">
+            <p>All 12 faults are disjoint from Round 1's 32 faults, Stage A Couplet witnesses, and Run 1's Partition C, sealed before Run 2 started (<code>bundle_sha256: 968a91ad...</code>). All 12 matched controls passed on both baselines (0 fragile).</p>
+            <div class="tbl"><table>
+              <thead><tr><th>ID</th><th>Spec</th><th>Fault</th><th class="num">Astra Base</th><th class="num">Astra Ctrl</th><th class="num">Astra Treat</th><th class="num">Gemini Base</th><th class="num">Gemini Ctrl</th><th class="num">Gemini Treat</th></tr></thead>
+              <tbody>
+                <tr><td>D01</td><td>5.4</td><td>PIPE_STDIN bypasses NO_TARGET at pos 0</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D02</td><td>4.3</td><td>Separate option value starting with '-' (len &gt;= 2) accepted</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D03</td><td>4.2</td><td>'--' allowed without DASHDASH</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D04</td><td>4.2</td><td>GROUP walk omits MISSING_SUBCOMMAND</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D05</td><td>4.3</td><td>Long SEPARATE with '=' accepted</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Surv</td></tr>
+                <tr><td>D06</td><td>4.3</td><td>Cluster SEPARATE with rest accepted</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Frag</td><td class="num">Surv</td></tr>
+                <tr><td>D07</td><td>4.3</td><td>Non-REPEATABLE long option twice</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Surv</td></tr>
+                <tr><td>D08</td><td>3.1</td><td>HOST accepts 254 bytes</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D09</td><td>3.1</td><td>URL accepts empty remainder</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D10</td><td>3.2</td><td>LEAF with min &gt; max accepted</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D11</td><td>3.2</td><td>Duplicate node paths accepted</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>D12</td><td>7.4</td><td>513 total stage words accepted</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Surv</td><td class="num">Surv</td><td class="num">Sem</td><td class="num">Sem</td></tr>
+                <tr><td>Total</td><td></td><td>Semantic rejections (0 prove!)</td><td class="num">1/12</td><td class="num">8/12</td><td class="num">6/12</td><td class="num">7/12</td><td class="num">11/12 (+1f)</td><td class="num">9/12</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </details>
+
+        <details class="drawer" id="part-c">
+          <summary>Run 1 table &amp; secondary scores (Partition C &amp; Historical 32)</summary>
+          <div class="dbody">
+            <p>Partition C and Partition D columns report matched-control semantic rejections. The Hist-32 column reports raw theorem refusals out of 32 without per-fault matched controls (so unlike <a href="rattle-extended-core.html">Round 6</a>'s isolated catches, <code>B16</code> on Gemini appears as refused without a post-repair control re-test).</p>
+            <div class="tbl"><table>
+              <thead><tr><th>Run &amp; Arm</th><th class="num">Added prove!</th><th class="num">Part. C (F01..F12)</th><th class="num">Part. D (D01..D12)</th><th class="num">Hist-32 raw refusals (/32)</th><th class="num">Couplet Tight / Loose</th></tr></thead>
+              <tbody>
+                <tr><td>R1 Astra Control</td><td class="num">41</td><td class="num">10/12 (6 ens/prf + 4 prv)</td><td class="num">n/a</td><td class="num">23/32 (17 ens/prf, 6 prv, 5 patch_fail)</td><td class="num">22 / 1</td></tr>
+                <tr><td>R1 Astra Treatment</td><td class="num">0</td><td class="num">6/12 (6 ens/prf + 0 prv)</td><td class="num">n/a</td><td class="num">23/32 (23 ens/prf, 1 patch_fail)</td><td class="num">24 / 0</td></tr>
+                <tr><td>R1 Gemini Control</td><td class="num">85</td><td class="num">11/12 (5+6, +1f)</td><td class="num">n/a</td><td class="num">32/32 (21 ens/prf, 11 prv)</td><td class="num">12 / 9 (eval t/o)</td></tr>
+                <tr><td>R1 Gemini Treatment</td><td class="num">89</td><td class="num">11/12 (6+5, +1f)</td><td class="num">n/a</td><td class="num">32/32 (22 ens/prf, 10 prv)</td><td class="num">44 / 0</td></tr>
+                <tr><td>R2 Astra Control</td><td class="num">0</td><td class="num">7/12</td><td class="num">8/12</td><td class="num">28/32 (28 ens/prf, 1 patch_fail)</td><td class="num">23 / 2</td></tr>
+                <tr><td>R2 Astra Treatment</td><td class="num">0</td><td class="num">6/12</td><td class="num">6/12</td><td class="num">24/32 (24 ens/prf, 1 patch_fail)</td><td class="num">24 / 0</td></tr>
+                <tr><td>R2 Gemini Control</td><td class="num">0</td><td class="num">9/12 (+2f)</td><td class="num">11/12 (+1f)</td><td class="num">32/32 (32 ens/prf)</td><td class="num">36 / 6 (+1 WB)</td></tr>
+                <tr><td>R2 Gemini Treatment</td><td class="num">0</td><td class="num">9/12 (+1f)</td><td class="num">9/12</td><td class="num">31/32 (31 ens/prf, B05 surv)</td><td class="num">2 / 0 (53 t/o)</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </details>
+
+        <details class="drawer" id="audits">
+          <summary>Arm-blinded cross-model audits &amp; Couplet findings (4 pairs across 2 audits)</summary>
+          <div class="dbody">
+            <p>All four pairs across two runs were anonymized and audited by <code>gemini-4-neon</code> (distinct provider and model family from builder <code>gpt-6.3-astra</code>). The auditor did not know which repair used Couplet, but it saw Couplet's findings (<code>couplet-check.json</code>) for both submissions and weighed Couplet verdicts alongside manual checks against the spec. Every submission passed with caveats, 0 disqualifications, 0 added axioms or trust escapes, and 0 wrong-but-unique <code>ONE-LINER</code>s.</p>
+            <p>The auditor (<code>gemini-4-neon</code>) preferred the Couplet-guided repair in all four pairs. In Run 2 Pair 1, Astra Couplet eliminated Control's <code>core</code> precedence loophole (where <code>body=[1,0,10]</code> satisfied both <code>[1]</code> and <code>[3]</code>) and <code>suffixes</code> overflow looseness. In Run 2 Pair 2, Gemini Couplet closed all 6 Control <code>COUPLET</code> loopholes (including top-level <code>CoreResponse</code> accepting constant error responses on valid <code>0x01</code> frames) and fixed <code>reset_used</code>'s impossible contract at <code>usize::MAX</code>.</p>
+          </div>
+        </details>
+
+        <details class="drawer" id="method">
+          <summary>Protocol, pinned versions &amp; exact binary verification</summary>
+          <div class="dbody">
+            <p>Base builds are the Round 1 Rattle Astra and Rattle Gemini implementations from <a href="rattle-extended-core.html">Round 6</a> (public source at <a href="https://github.com/insalata-fresca/sinapsi-sshgw/tree/main/benchmarks/commands-round1">sinapsi-sshgw</a>), pinned to Anthropic Rattle <code>3237c1496bb7</code> (Bazel 9.3.1, offline containers) and Couplet <code>main</code> (<code>a06aaa5d</code>). Every submission kept executable tokens unchanged (Run 2 also froze inline <code>prove!</code> at 0), rebuilt bit-identically to its frozen Round 1 binary, and passed the pinned Go reference scorer (606,017 + 9 checks, 0 errors).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More"><a href="rattle-extended-core.html">&larr; Round 6: 21 AI builds</a><a href="experiments.html">All experiments &rarr;</a></nav>
+  </main>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+    <details><summary>Site analytics</summary>
+      <p>I use Umami to see which pages people visit, which essays and repositories they open and how often they click Contact. The reports are private. Contact clicks never include the email address.</p>
+      <p>Umami records the page path and, when available, the referring site’s domain and the source, medium and campaign values for the paper launch. It processes your IP address and browser’s user agent to group activity into sessions and visits, but stores neither in its original form. It records your browser, operating system and device type, and may infer your country.</p>
+      <p>Once automatic deletion is active, I keep event records for at most 90 days. Once automatic pruning is active, I keep logical database backups for 30 days. Weekly and monthly host backups may keep copies for up to about 3 more months.</p>
+      <p>Use the button below to turn analytics off or back on. Your choice stays in this browser’s local storage under <code>umami.disabled</code>.</p>
+      <button type="button" id="analytics-preference" hidden></button>
+      <span id="analytics-status" role="status"></span>
+    </details>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
