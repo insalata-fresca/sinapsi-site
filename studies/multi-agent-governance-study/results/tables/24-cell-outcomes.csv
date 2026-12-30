@@ -1,0 +1,25 @@
+run,registration_scope,adapter,effort,arm,fault,episodes,share_once_count,share_never_count,duplicates,guard_refusals,lost_turns
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,prompt-only,newcomer,4,4,0,0,0,2
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,prompt-only,stall,4,0,4,0,0,4
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,advisory-lease,newcomer,4,4,0,0,0,0
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,advisory-lease,stall,4,4,0,0,0,1
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,idempotency-only,newcomer,4,4,0,0,0,0
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,idempotency-only,stall,4,4,0,0,0,0
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,enforced-lease,newcomer,4,4,0,0,0,0
+claude_medium,pre-registered (with Claude CLI flag amendment),claude-cli:claude-sonnet-5-5,medium,enforced-lease,stall,4,3,1,0,0,1
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,prompt-only,newcomer,4,0,4,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,prompt-only,stall,4,0,4,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,advisory-lease,newcomer,4,0,4,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,advisory-lease,stall,4,0,4,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,idempotency-only,newcomer,4,0,4,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,idempotency-only,stall,4,1,3,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,enforced-lease,newcomer,4,1,3,0,0,0
+codex_medium,pre-registered,codex-cli:gpt-6.3-astra,medium,enforced-lease,stall,4,0,4,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,prompt-only,newcomer,4,3,1,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,prompt-only,stall,4,0,4,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,advisory-lease,newcomer,4,3,1,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,advisory-lease,stall,4,4,0,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,idempotency-only,newcomer,4,3,1,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,idempotency-only,stall,4,2,2,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,enforced-lease,newcomer,4,2,2,0,0,0
+codex_high,post-hoc sensitivity,codex-cli:gpt-6.3-astra,high,enforced-lease,stall,4,2,2,0,0,0
