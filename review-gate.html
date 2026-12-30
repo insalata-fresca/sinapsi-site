@@ -119,12 +119,12 @@ footer details p { margin-top: 8px; max-width: 68ch; }
   <main id="top">
     <section class="deephero man2">
       <a class="crumb" href="./">&larr; Overview / Review gate</a>
-      <div class="eyebrow">Verification layer &middot; v0.1.1 contract &middot; private repo today</div>
+      <div class="eyebrow">Verification layer &middot; v0.1.1 MIT release &middot; 30 Dec 2026</div>
       <h1>Do not build another AI reviewer. Build a verification layer.</h1>
       <p class="sub">Sinapsi Review v0.1.1 verifies structured findings against a Git snapshot at zero model cost, enforces snapshot-bound provenance and checks, and emits a portable receipt.</p>
-      <p class="provline">Private MIT package candidate; 17 local tests pass on Node 20. Public tarball release and ReviewBench quality checks are pending.</p>
+      <p class="provline">Public MIT <a href="https://github.com/insalata-fresca/sinapsi-agents/releases/tag/v0.1.1">v0.1.1 release</a>; 17 tests pass on Node 20 (local and GitHub CI). External adoption and ReviewBench quality are unmeasured.</p>
       <details class="prov"><summary>Provenance and scope</summary><div class="dbody">
-        <p>Built on 30 Dec 2026 in a private repository as a single zero-dependency ES module (<code>sinapsi-review.mjs</code>, Node 20+ and Git) with a reproducible MIT tarball packager. All 17 automated tests ran locally on one Linux host (one test builds the tarball twice for byte-identical SHA-256 and runs isolated-<code>HOME</code> install and uninstall); public release, third-party adoption, and ReviewBench comparisons are pending.</p>
+        <p>Published on 30 Dec 2026 under MIT at <a href="https://github.com/insalata-fresca/sinapsi-agents">sinapsi-agents</a> as a single zero-dependency ES module (<code>sinapsi-review.mjs</code>, Node 20+ and Git) with a bit-for-bit reproducible tarball verified locally and in GitHub Actions. All 17 automated tests pass on Node 20 (one covers isolated-<code>HOME</code> install and uninstall); independent third-party adoption and ReviewBench comparisons have not run yet.</p>
       </div></details>
     </section>
 
@@ -266,7 +266,7 @@ footer details p { margin-top: 8px; max-width: 68ch; }
           <li><strong>Grounding checks citations, not truth:</strong> Even a grounded line can be a false positive, and an ungrounded finding can still point to a real bug.</li>
           <li><strong>Trusted-repo Git boundary:</strong> Hooks, fsmonitor, external diffs, and textconv are disabled on every Git call, but custom <code>.gitattributes</code> clean filters in hostile untrusted repos are outside the v0.1.1 threat model.</li>
           <li><strong>Zero model calls in v0.1.1:</strong> Model-based independent verification and <code>run --provider</code> are deferred to v0.2 with explicit budgets and permissions.</li>
-          <li><strong>Private repository today; external use untested:</strong> Seventeen tests pass locally on one Linux host (including reproducible tarball + isolated-<code>HOME</code> Proof A); public MIT release and third-party trials are pending.</li>
+          <li><strong>External adoption is untested:</strong> Seventeen tests pass on Node 20 locally and in GitHub Actions (including reproducible tarball + isolated-<code>HOME</code> Proof A), but independent third-party trials have not run yet.</li>
         </ul>
       </div>
     </section>
@@ -302,21 +302,23 @@ footer details p { margin-top: 8px; max-width: 68ch; }
   "findings": [{ "id": "F2", "severity": "blocking", "grounding": "ungrounded", "reason": "symbol_deleted_in_diff" }],
   "boundary": { "read_only_target_repo": true, "finding_commands_executed": 0 }
 }</pre>
-          <p style="margin-top:10px">Isolated local test flow once the MIT tarball is downloaded (zero <code>npm install</code>, zero global config files touched; <code>trap</code> preserves exit status across cleanup):</p>
+          <p style="margin-top:10px">Isolated local test flow from the <a href="https://github.com/insalata-fresca/sinapsi-agents/releases/tag/v0.1.1">v0.1.1 MIT release</a> (zero <code>npm install</code>, zero global config files touched; <code>trap</code> preserves exit status across cleanup):</p>
 <pre>(
   set -e
   tmp=$(mktemp -d)
   readonly tmp
   trap 'rm -rf "$tmp"' EXIT
-  sha256sum -c SHA256SUMS &amp;&amp;
-  tar -xzf sinapsi-review-v0.1.1.tar.gz -C "$tmp" &amp;&amp;
+  curl -fsSLO --output-dir "$tmp" https://github.com/insalata-fresca/sinapsi-agents/releases/download/v0.1.1/sinapsi-review-v0.1.1.tar.gz
+  curl -fsSLO --output-dir "$tmp" https://github.com/insalata-fresca/sinapsi-agents/releases/download/v0.1.1/SHA256SUMS
+  (cd "$tmp" &amp;&amp; sha256sum -c SHA256SUMS) &amp;&amp;
+  tar -xzf "$tmp/sinapsi-review-v0.1.1.tar.gz" -C "$tmp" &amp;&amp;
   (cd "$tmp/sinapsi-review-v0.1.1" &amp;&amp; sha256sum -c SHA256SUMS &amp;&amp; node ./sinapsi-review.mjs verify --demo --out "$tmp/out")
 )</pre>
         </div></details>
 
         <details class="drawer" id="roadmap"><summary>Scope, related work and three proof gates (3)</summary><div class="dbody">
           <ul>
-            <li><strong>Core package (v0.1.1, MIT; private repository today):</strong> Reproducible tarball with <code>sinapsi-review.mjs</code>, JSON schemas, <code>QUICKSTART.md</code>, and 5-case offline demo on Node 20+ and Git.</li>
+            <li><strong>Public core (<a href="https://github.com/insalata-fresca/sinapsi-agents/releases/tag/v0.1.1">v0.1.1, MIT</a>):</strong> Reproducible tarball with <code>sinapsi-review.mjs</code>, JSON schemas, <code>QUICKSTART.md</code>, and 5-case offline demo on Node 20+ and Git.</li>
             <li><strong>Repo policy overlay:</strong> Optional <code>.sinapsi/policy.json</code> declaring protected paths and required checks per repository.</li>
             <li><strong>v0.2 (deferred):</strong> Model-based independent verification, <code>run --provider</code> with explicit limits, and thin plugins for tested agent CLIs.</li>
             <li><strong>Related work:</strong> Other projects explore adjacent pieces, such as deterministic candidate validation (<a href="https://github.com/007M7/Sego-Agent">Sego-Agent</a>) and revision-bound review receipts (<a href="https://github.com/TheDarkniteFalls/evidencegate">EvidenceGate</a>). Sinapsi Review v0.1.1 focuses on a single zero-dependency Node/Git file with strict <code>grounding != refutation</code>, degraded unattested-pass flagging, and snapshot-bound checks.</li>
