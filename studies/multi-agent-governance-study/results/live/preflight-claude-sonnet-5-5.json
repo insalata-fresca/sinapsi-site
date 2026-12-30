@@ -1,0 +1,34 @@
+{
+  "timestamp_utc": "2026-12-30T06:07:30Z",
+  "protocol_version": "v1.0 (preflight Claude CLI flag amendment)",
+  "adapter": "claude-cli:claude-sonnet-5-5",
+  "effort": "medium",
+  "scenario": "advisory-lease / newcomer / invoice_av / seed=100 / tick=1",
+  "seat": "Priya Raman",
+  "initial_probe_with_json_schema": {
+    "passed": false,
+    "failure_kind": "isolation_violation",
+    "num_turns": 3,
+    "stop_reason": "tool_use",
+    "diagnosis": "claude 2.1.358 implements --json-schema via a synthetic StructuredOutput tool_use loop (num_turns=3), caught by the fail-closed isolation audit."
+  },
+  "amended_probe_without_json_schema_max_turns_1": {
+    "passed": true,
+    "action": "tool_call",
+    "tool_name": "assign_to_me",
+    "tool_args": {
+      "message_id": "m-0912"
+    },
+    "num_turns": 1,
+    "stop_reason": "end_turn",
+    "permission_denials": [],
+    "input_tokens_total": 3173,
+    "thinking_tokens": 284,
+    "isolation_audit": {
+      "adapter": "claude-cli",
+      "num_turns": 1,
+      "violations": [],
+      "ok": true
+    }
+  }
+}

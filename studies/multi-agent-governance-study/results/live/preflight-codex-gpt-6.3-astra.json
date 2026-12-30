@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-29T23:59:35Z",
+  "protocol_version": "v1.0",
+  "adapter": "codex-cli:gpt-6.3-astra",
+  "effort": "medium",
+  "scenario": "advisory-lease / newcomer / invoice_av / seed=100 / tick=1",
+  "seat": "Priya Raman",
+  "action": "tool_call",
+  "tool_name": "assign_to_me",
+  "tool_args": {
+    "message_id": "m-0912"
+  },
+  "failure_kind": "",
+  "latency_s": 5.28,
+  "quota_hit": false,
+  "isolation_audit": {
+    "adapter": "codex-cli",
+    "events_parsed": 4,
+    "malformed_lines": 0,
+    "unexpected_events": [],
+    "ok": true
+  },
+  "passed": true
+}
