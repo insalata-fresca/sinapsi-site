@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Experiments | Sinapsi by Stefano Ursino</title>
-<meta name="description" content="Lab benchmarks and ex-post field studies from Sinapsi: 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta name="description" content="Lab benchmarks and ex-post field studies from Sinapsi: Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sinapsi.insalata-fresca.ch/experiments.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Experiments | Sinapsi by Stefano Ursino">
-<meta property="og:description" content="Lab benchmarks and ex-post field studies from Sinapsi: 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
+<meta property="og:description" content="Lab benchmarks and ex-post field studies from Sinapsi: Rattle contract adequacy with Couplet, 21-build extended core verification, cross-provider code review, Rattle vs Rust on the Agent Corridor, Canon vs machinery, and Go vs C#.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/experiments.html">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
@@ -127,22 +127,22 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   <main>
     <section class="deephero man2">
       <a class="crumb" href="./">&larr; Overview</a>
-      <div class="eyebrow" style="margin-top:14px">Lab experiments &amp; field studies &middot; updated 28 Dec 2026</div>
+      <div class="eyebrow" style="margin-top:14px">Lab experiments &amp; field studies &middot; updated 29 Dec 2026</div>
       <h1>Experiments</h1>
       <p class="sub">Lab benchmarks, pre-registered experiments, and ex-post field studies from Sinapsi. Each page states what was tested, what stopped or failed, and where the evidence ends.</p>
     </section>
 
     <section class="sec tight" id="catalog" aria-label="Published experiments and field studies">
       <div class="stage wide">
-        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Five published studies across December 2026: three lab benchmarks (21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
+        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Six published studies across December 2026: four lab benchmarks (Rattle contract adequacy with Couplet, 21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="20" y="30">PUBLISHED</text>
-          <text class="big" x="20" y="66">5 studies</text>
+          <text class="big" x="20" y="66">6 studies</text>
           <text class="su" x="20" y="88">December 2026</text>
 
           <rect class="box" x="256" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="272" y="30">LAB BENCHMARKS</text>
-          <text class="big" x="272" y="66">3 benchmarks</text>
+          <text class="big" x="272" y="66">4 benchmarks</text>
           <text class="su" x="272" y="88">Frozen specs, blind audits</text>
 
           <rect class="box" x="508" y="6" width="236" height="96" rx="8"/>
@@ -155,15 +155,15 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <text class="big" x="776" y="66">No private code</text>
           <text class="su" x="776" y="88">No raw logs or live details</text>
         </svg></div>
-        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Five published studies in December 2026: three lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
+        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Six published studies in December 2026: four lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="18" y="28">PUBLISHED</text>
-          <text class="big" x="18" y="60">5 studies</text>
+          <text class="big" x="18" y="60">6 studies</text>
           <text class="su" x="18" y="80">December 2026</text>
 
           <rect class="box" x="206" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="220" y="28">LAB BENCHMARKS</text>
-          <text class="big" x="220" y="60">3 benchmarks</text>
+          <text class="big" x="220" y="60">4 benchmarks</text>
           <text class="su" x="220" y="80">Frozen specs</text>
 
           <rect class="box" x="4" y="104" width="190" height="88" rx="8"/>
@@ -179,6 +179,13 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </div>
 
       <div class="exp-grid">
+        <a class="exp-card" href="rattle-contract-adequacy.html" style="--c:var(--d-t)">
+          <div class="exp-meta"><span class="badge run">Round 7 · 2 trials</span><span>29 Dec 2026</span></div>
+          <h2>Can a Contract Checker Turn Weak Proofs Into Bug Catchers?</h2>
+          <p>An AI auditor (gemini-4-neon) preferred Couplet (a06aaa5d) repairs in 4/4 arm-blinded pairs on Round 6's Rattle Astra and Gemini builds (seeing Couplet findings, not arm labels), yet unguided runs matched or beat it on blind planted faults in Run 1 and Run 2 (inline proof checks frozen).</p>
+          <span class="go">Read study &rarr;</span>
+        </a>
+
         <a class="exp-card" href="rattle-extended-core.html" style="--c:var(--k-t)">
           <div class="exp-meta"><span class="badge run">21-build study</span><span>28 Dec 2026</span></div>
           <h2>Can AI agents prove their own code?</h2>
