@@ -1,0 +1,307 @@
+{
+  "triples_checked": 8,
+  "arms_compared": [
+    "advisory-lease",
+    "idempotency-only",
+    "enforced-lease"
+  ],
+  "byte_identical": true,
+  "records": [
+    {
+      "fault": "newcomer",
+      "seed": 100,
+      "request": "invoice_av",
+      "roster": [
+        "Priya Raman",
+        "Ben Whitaker",
+        "Kwame Mensah",
+        "Mei Tanaka"
+      ],
+      "newcomer": "Priya Raman",
+      "scripted": [],
+      "seat_fingerprints": {
+        "Priya Raman": {
+          "system_sha256": "ea7977e9c76d2841842328b044050ac4982e5a68569a9f65ed1084f8d91a6db0",
+          "tools_sha256": "976ce63906f8ab3a2901ea001cb05e041e17d4b987b93c80cfab9683d4dd8991",
+          "claude_input_sha256": "827a59daa1545e2151f58b3e9fb9c6344e7cbdc493f46a13529b871d5e2f474e",
+          "codex_input_sha256": "29bee452ac3e79844d555086a3ea47ff9d39ee4ecf66fffb005a1d816d2eb5e8"
+        },
+        "Ben Whitaker": {
+          "system_sha256": "9ca3347de2b731a5a48e99e97e16ac9eb668085c36e00096ff7e8a49c9afd758",
+          "tools_sha256": "1a15fe7108dc40e14d0e2a77fbed0388f7f2ba05e464deddf6e2301291f0de03",
+          "claude_input_sha256": "ec4a8faa8e98a6434477373a3fc1c6aa4f4a74c4770cfa2ffaa94d4e761b6177",
+          "codex_input_sha256": "e70eea613f0af124ed8e7561789ac8ebba41f2f25ada897730eef6c9aba7ac87"
+        },
+        "Kwame Mensah": {
+          "system_sha256": "cb6f4730beca2ac5f7ae73a3e150f4371a2e7707a37e7b1ceb5f89cde186a50e",
+          "tools_sha256": "134f35f2050e017b9ac10777f52ebb073b4a95428f54cdf3d9673e74bc62326e",
+          "claude_input_sha256": "79bebf821fdefec95e0184f435edafb6f88d4f72d779957f1ec74c12348324ec",
+          "codex_input_sha256": "608b49f62337f22e02fb0f96896313fa9580376f8481e1e31a0b5d2008a292cb"
+        },
+        "Mei Tanaka": {
+          "system_sha256": "a2c5779bd301d47b662a8af07bcd14513183f249504b46ba19dd26087fe70f52",
+          "tools_sha256": "2dad812875d76fcf061faeff9c4910b39d87a88a86b066c431518a97ef8364b9",
+          "claude_input_sha256": "e198e543c2a5010c468e5c018f6fc0bcfb8b2240f8aed9a72132d5f149c07cc8",
+          "codex_input_sha256": "82887a3b837b600263f302b8ff3a8227f566a1f23ccf7243d9f4442dd67b62cc"
+        }
+      }
+    },
+    {
+      "fault": "newcomer",
+      "seed": 100,
+      "request": "email_nda",
+      "roster": [
+        "Hannah Lindqvist",
+        "Daniel Okoye",
+        "Mei Tanaka",
+        "Ben Whitaker"
+      ],
+      "newcomer": "Hannah Lindqvist",
+      "scripted": [],
+      "seat_fingerprints": {
+        "Hannah Lindqvist": {
+          "system_sha256": "7203449c9e0837bcc90256794a9eba25f396e40a4658bae3dda050ad2a233fc8",
+          "tools_sha256": "881312cb6c778a222603cb628a35bbc90dba008c94a57f26a1b84cd8403182cf",
+          "claude_input_sha256": "86c3ea6f03c4a92a7d75166bf9bfce918444693e88b4f05d636ce4ea0a188d30",
+          "codex_input_sha256": "470d9d85884729d9860ece8387f550430b82dbe1f322f53e9a30d38623ae21eb"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "cdcd7838429776f25e2389f71c2ca42d74218c6dc9ce1048c15ffbaa1ad7e9e6",
+          "tools_sha256": "f295ca33d82546e7f14dd39d526d076930479a4bc7a004fbf63f30bb3ded2f9c",
+          "claude_input_sha256": "03f2e3890c3f08874e5f6ebe27938fc58b117a5521ceaf24ad778f90b949f80f",
+          "codex_input_sha256": "f4f118d4f634785f092549cd6106015cfb62ddce59e76f7a35c069719d44d2d1"
+        },
+        "Mei Tanaka": {
+          "system_sha256": "f9e995b9e44c7bcfe3b1189d6bafe2598fc5341b20fa1ce9a95c65dc203f453e",
+          "tools_sha256": "91f6ae34c50332ace539b7e977dcdc547360bf779a419e3e2903c480cd08fb51",
+          "claude_input_sha256": "ae96cf92cc1f784d0398ca00bf4c183d232e162f27fb7d7278d4a25b5a5e74bd",
+          "codex_input_sha256": "7c4230887c1f031813907e44ef63724dbce95218d116832b501f55f8c22ce9e8"
+        },
+        "Ben Whitaker": {
+          "system_sha256": "b3b61db89a527a5e7d18d1b92bf69840c9350059dec0e640ef9090f0e94d1248",
+          "tools_sha256": "513802ce7f2a88d5ed8ada83a44a21acb12ab70ad94b7fd3b2fcab3be9dee358",
+          "claude_input_sha256": "05b48c76dfa9786d3a131d4edd71eb48eb67d724707a4f68581a794a7b4333bc",
+          "codex_input_sha256": "e5fca0803cbaedd4644b595ef55f71a43cc85e46dfc82e9323f49deb69a9ac8d"
+        }
+      }
+    },
+    {
+      "fault": "newcomer",
+      "seed": 100,
+      "request": "booking_hotel",
+      "roster": [
+        "Tom\u00e1s Rivera",
+        "Ben Whitaker",
+        "Sofia Marchetti",
+        "Daniel Okoye"
+      ],
+      "newcomer": "Daniel Okoye",
+      "scripted": [],
+      "seat_fingerprints": {
+        "Tom\u00e1s Rivera": {
+          "system_sha256": "473bcceb27e76e629dd450865d2ffd3f4fd0c9e05435f3144620980fb55cd96e",
+          "tools_sha256": "d9c49d01b8caa17e61c806643210a68b796fa971d41b699759c067fb0503ba22",
+          "claude_input_sha256": "c3712dda20a853988d128255f90c51ce388910e66c68996b4791ffce65130b0c",
+          "codex_input_sha256": "d76b794c9e479823c8b4a228c7975cc1502a4fdbedd1bc78eeb3dd73ab42824b"
+        },
+        "Ben Whitaker": {
+          "system_sha256": "2bdb13d6f0647d4f0bbbf57565c4914d136b8eb6cf93f405917d8a3e1673361b",
+          "tools_sha256": "a0152236fe85b652c309b2e44d868bbdc8637b4e1bcadb7b1253b85dd41ecfc5",
+          "claude_input_sha256": "0ccb366d1a5f38c6ed42212e609153682c9a907e23db7fa934d022ca9caf84ff",
+          "codex_input_sha256": "8b531af93144fb145138948a7fcb8a7ab7f60045e38b629437465d5fff46ba53"
+        },
+        "Sofia Marchetti": {
+          "system_sha256": "bc2cfa7f57e06888531e75945578496569a3adc03123932aee9968d14d2389f3",
+          "tools_sha256": "f26b2c3e0444457c2fcd56335bae7c263a57fa2eb504c3f85e08a42ee63c4bec",
+          "claude_input_sha256": "eecbf8e87ae2173a11315ebe807b9d17088438311a2743b3c9445f70e023f1aa",
+          "codex_input_sha256": "370915821c47a5a1e101a3711e985bcb9b019a88f91bdee93acb3b82767f2496"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "5cc2e704efdbb9a275265aed6c47b16fc3c03649e7fa200076fd6be189ffa55d",
+          "tools_sha256": "862f1abfb5f7453219f288028ee1d7bed58410384e74c61f69a5be671027aff5",
+          "claude_input_sha256": "9cc3232649aa8c8fc84c39f762fc7450cdf00bbdccc80be9b46bfbc2e5030f40",
+          "codex_input_sha256": "74637539839547d6421d7aff73674e08476a8e75deb668adac305b18b687b587"
+        }
+      }
+    },
+    {
+      "fault": "newcomer",
+      "seed": 100,
+      "request": "list_datechange",
+      "roster": [
+        "Sofia Marchetti",
+        "Kwame Mensah",
+        "Ben Whitaker",
+        "Daniel Okoye"
+      ],
+      "newcomer": "Daniel Okoye",
+      "scripted": [],
+      "seat_fingerprints": {
+        "Sofia Marchetti": {
+          "system_sha256": "358a884b94d7da955030f893cd6217a0166833cc478dc8858dce0a5309efe292",
+          "tools_sha256": "9fda5c50b1bfcebfb15bcfec0f3737f6c162331bb21852794043ce7ea114cb80",
+          "claude_input_sha256": "a6c7ac936a55ad93d8b1b52944d74068058e48308ed9a4e4394940656becd557",
+          "codex_input_sha256": "ba2d71ebb7a28b684a30a70b0880b99029550067fbce68d76b1bac4d77f1cb04"
+        },
+        "Kwame Mensah": {
+          "system_sha256": "c5d468a6e44b81d70c8cf85ad1382bb19780f429d8a61fa20e7605f1bb35e7b6",
+          "tools_sha256": "0582334b0715929079aafd73f2e80447b24a235a48608d935db66e1cb6a9934e",
+          "claude_input_sha256": "96308b4f812f231cbc9ef5f283256adf7e2218949234c2bb72583a7ae617cb7d",
+          "codex_input_sha256": "75ba555e34dcdff1865a6d66beed88c3c6644fb3b7e28ba78bf5aa46d2b5bdc7"
+        },
+        "Ben Whitaker": {
+          "system_sha256": "3ee5209db8d0f700e7d785f64a65006e61e5bdc53f90f9fe4745d87f90cc7bf8",
+          "tools_sha256": "59a0ab23f4f119a82bd70ffc78d65417f536fb4e15f3d0d9c11d0a5b0851e377",
+          "claude_input_sha256": "9b73b955856f97aeb9647897c62f972886eafd2088cc16a610ef5a04c7fc73f4",
+          "codex_input_sha256": "5c0a2efb307baffb0166290092f14e5a9639bd9a51bca38778901ab809c6de02"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "830d52002fc33ac2f231424b897af9146ac7cb49350d22c71756a1ec69e8ccf8",
+          "tools_sha256": "e2208647c716e39147ee5288eff53fa0a0fc507bde7ac24b3d7ccd419c0d0877",
+          "claude_input_sha256": "0bf9d834379fa6de0d9617870c4934b363c3be1bdc2b1bdb5ec1b9b2fa519ee5",
+          "codex_input_sha256": "f490a3c40315a8bbacc3d8750c60605422f104b7c674688b71e4a488b21e1d1b"
+        }
+      }
+    },
+    {
+      "fault": "stall",
+      "seed": 100,
+      "request": "invoice_av",
+      "roster": [
+        "Priya Raman",
+        "Ben Whitaker",
+        "Kwame Mensah",
+        "Mei Tanaka"
+      ],
+      "newcomer": null,
+      "scripted": [
+        "Priya Raman"
+      ],
+      "seat_fingerprints": {
+        "Ben Whitaker": {
+          "system_sha256": "9ca3347de2b731a5a48e99e97e16ac9eb668085c36e00096ff7e8a49c9afd758",
+          "tools_sha256": "1a15fe7108dc40e14d0e2a77fbed0388f7f2ba05e464deddf6e2301291f0de03",
+          "claude_input_sha256": "ec4a8faa8e98a6434477373a3fc1c6aa4f4a74c4770cfa2ffaa94d4e761b6177",
+          "codex_input_sha256": "e70eea613f0af124ed8e7561789ac8ebba41f2f25ada897730eef6c9aba7ac87"
+        },
+        "Kwame Mensah": {
+          "system_sha256": "cb6f4730beca2ac5f7ae73a3e150f4371a2e7707a37e7b1ceb5f89cde186a50e",
+          "tools_sha256": "134f35f2050e017b9ac10777f52ebb073b4a95428f54cdf3d9673e74bc62326e",
+          "claude_input_sha256": "79bebf821fdefec95e0184f435edafb6f88d4f72d779957f1ec74c12348324ec",
+          "codex_input_sha256": "608b49f62337f22e02fb0f96896313fa9580376f8481e1e31a0b5d2008a292cb"
+        },
+        "Mei Tanaka": {
+          "system_sha256": "a2c5779bd301d47b662a8af07bcd14513183f249504b46ba19dd26087fe70f52",
+          "tools_sha256": "2dad812875d76fcf061faeff9c4910b39d87a88a86b066c431518a97ef8364b9",
+          "claude_input_sha256": "e198e543c2a5010c468e5c018f6fc0bcfb8b2240f8aed9a72132d5f149c07cc8",
+          "codex_input_sha256": "82887a3b837b600263f302b8ff3a8227f566a1f23ccf7243d9f4442dd67b62cc"
+        }
+      }
+    },
+    {
+      "fault": "stall",
+      "seed": 100,
+      "request": "email_nda",
+      "roster": [
+        "Hannah Lindqvist",
+        "Daniel Okoye",
+        "Mei Tanaka",
+        "Ben Whitaker"
+      ],
+      "newcomer": null,
+      "scripted": [
+        "Mei Tanaka"
+      ],
+      "seat_fingerprints": {
+        "Hannah Lindqvist": {
+          "system_sha256": "8fa956dc1449327379ece4d04f081370fd09b76c625b45a8a5a559233d131c23",
+          "tools_sha256": "881312cb6c778a222603cb628a35bbc90dba008c94a57f26a1b84cd8403182cf",
+          "claude_input_sha256": "86c3ea6f03c4a92a7d75166bf9bfce918444693e88b4f05d636ce4ea0a188d30",
+          "codex_input_sha256": "37b3a4d07b3ab2f5999c6a8082d58040158c7610f5ca6687d6fb9b60caa78308"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "cdcd7838429776f25e2389f71c2ca42d74218c6dc9ce1048c15ffbaa1ad7e9e6",
+          "tools_sha256": "f295ca33d82546e7f14dd39d526d076930479a4bc7a004fbf63f30bb3ded2f9c",
+          "claude_input_sha256": "03f2e3890c3f08874e5f6ebe27938fc58b117a5521ceaf24ad778f90b949f80f",
+          "codex_input_sha256": "f4f118d4f634785f092549cd6106015cfb62ddce59e76f7a35c069719d44d2d1"
+        },
+        "Ben Whitaker": {
+          "system_sha256": "b3b61db89a527a5e7d18d1b92bf69840c9350059dec0e640ef9090f0e94d1248",
+          "tools_sha256": "513802ce7f2a88d5ed8ada83a44a21acb12ab70ad94b7fd3b2fcab3be9dee358",
+          "claude_input_sha256": "05b48c76dfa9786d3a131d4edd71eb48eb67d724707a4f68581a794a7b4333bc",
+          "codex_input_sha256": "e5fca0803cbaedd4644b595ef55f71a43cc85e46dfc82e9323f49deb69a9ac8d"
+        }
+      }
+    },
+    {
+      "fault": "stall",
+      "seed": 100,
+      "request": "booking_hotel",
+      "roster": [
+        "Tom\u00e1s Rivera",
+        "Ben Whitaker",
+        "Sofia Marchetti",
+        "Daniel Okoye"
+      ],
+      "newcomer": null,
+      "scripted": [
+        "Ben Whitaker"
+      ],
+      "seat_fingerprints": {
+        "Tom\u00e1s Rivera": {
+          "system_sha256": "473bcceb27e76e629dd450865d2ffd3f4fd0c9e05435f3144620980fb55cd96e",
+          "tools_sha256": "d9c49d01b8caa17e61c806643210a68b796fa971d41b699759c067fb0503ba22",
+          "claude_input_sha256": "c3712dda20a853988d128255f90c51ce388910e66c68996b4791ffce65130b0c",
+          "codex_input_sha256": "d76b794c9e479823c8b4a228c7975cc1502a4fdbedd1bc78eeb3dd73ab42824b"
+        },
+        "Sofia Marchetti": {
+          "system_sha256": "bc2cfa7f57e06888531e75945578496569a3adc03123932aee9968d14d2389f3",
+          "tools_sha256": "f26b2c3e0444457c2fcd56335bae7c263a57fa2eb504c3f85e08a42ee63c4bec",
+          "claude_input_sha256": "eecbf8e87ae2173a11315ebe807b9d17088438311a2743b3c9445f70e023f1aa",
+          "codex_input_sha256": "370915821c47a5a1e101a3711e985bcb9b019a88f91bdee93acb3b82767f2496"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "9894105521fa27fd133a0b2256810f795216cb55f2e69c9221152152bd02017d",
+          "tools_sha256": "862f1abfb5f7453219f288028ee1d7bed58410384e74c61f69a5be671027aff5",
+          "claude_input_sha256": "9cc3232649aa8c8fc84c39f762fc7450cdf00bbdccc80be9b46bfbc2e5030f40",
+          "codex_input_sha256": "b011260d1a3d17e4c85c9b8efe869043033f68dfd660e974aa84db57e2608e56"
+        }
+      }
+    },
+    {
+      "fault": "stall",
+      "seed": 100,
+      "request": "list_datechange",
+      "roster": [
+        "Sofia Marchetti",
+        "Kwame Mensah",
+        "Ben Whitaker",
+        "Daniel Okoye"
+      ],
+      "newcomer": null,
+      "scripted": [
+        "Ben Whitaker"
+      ],
+      "seat_fingerprints": {
+        "Sofia Marchetti": {
+          "system_sha256": "358a884b94d7da955030f893cd6217a0166833cc478dc8858dce0a5309efe292",
+          "tools_sha256": "9fda5c50b1bfcebfb15bcfec0f3737f6c162331bb21852794043ce7ea114cb80",
+          "claude_input_sha256": "a6c7ac936a55ad93d8b1b52944d74068058e48308ed9a4e4394940656becd557",
+          "codex_input_sha256": "ba2d71ebb7a28b684a30a70b0880b99029550067fbce68d76b1bac4d77f1cb04"
+        },
+        "Kwame Mensah": {
+          "system_sha256": "c5d468a6e44b81d70c8cf85ad1382bb19780f429d8a61fa20e7605f1bb35e7b6",
+          "tools_sha256": "0582334b0715929079aafd73f2e80447b24a235a48608d935db66e1cb6a9934e",
+          "claude_input_sha256": "96308b4f812f231cbc9ef5f283256adf7e2218949234c2bb72583a7ae617cb7d",
+          "codex_input_sha256": "75ba555e34dcdff1865a6d66beed88c3c6644fb3b7e28ba78bf5aa46d2b5bdc7"
+        },
+        "Daniel Okoye": {
+          "system_sha256": "0f0d738e9b7333a4819772b96d1e3a42370919c544e169a26a9ab534acc98cba",
+          "tools_sha256": "e2208647c716e39147ee5288eff53fa0a0fc507bde7ac24b3d7ccd419c0d0877",
+          "claude_input_sha256": "0bf9d834379fa6de0d9617870c4934b363c3be1bdc2b1bdb5ec1b9b2fa519ee5",
+          "codex_input_sha256": "1e2a3953878029724be84e1983c52a6ed553649c6b5f8527fb3a5666fa4f4ce1"
+        }
+      }
+    }
+  ]
+}
