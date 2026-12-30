@@ -1,0 +1,34 @@
+{
+  "adapter": "claude-cli:claude-sonnet-5-5",
+  "arms": [
+    "prompt-only",
+    "advisory-lease",
+    "idempotency-only",
+    "enforced-lease"
+  ],
+  "effort": "medium",
+  "look_ins": 4,
+  "manifest_sha256": "b164cc11e7e462d0aeed97f247ebf5f6bcf4c874671ec4bb564a7fff5952ec0c",
+  "max_calls": 460,
+  "max_lost_turns": 6,
+  "max_wall_s": 7200,
+  "model": "claude-sonnet-5-5",
+  "protocol_version": "v1.0",
+  "quota_floor_pct": 15.0,
+  "quota_max_age_s": 900,
+  "requests": [
+    "invoice_av",
+    "email_nda",
+    "booking_hotel",
+    "list_datechange"
+  ],
+  "require_quota_check": true,
+  "schema_sha256": "69c6969ea63ed407b4dddafaf066f02dece36f0cee2f89bd005c1728518ef2c5",
+  "seeds": [
+    100
+  ],
+  "stage": "pilot",
+  "team_size": 4,
+  "timeout_s": 120,
+  "upstream_sha": "29170f74b16c08026b782281bc0ea0f052837132"
+}

@@ -1,0 +1,1021 @@
+{
+  "episodes_total": 32,
+  "clean_episodes_total": 32,
+  "clean_episode_rate": 1.0,
+  "complete_clean_blocks": 8,
+  "total_blocks": 8,
+  "seat_look_ins_total": 448,
+  "total_attempts_logged": 448,
+  "total_committed_calls_logged": 448,
+  "negative_isolation_audits": 0,
+  "lost_turns_completed_episodes": 0,
+  "lost_turns_all_attempts": 0,
+  "lost_turn_rate_all_attempts": 0.0,
+  "failure_totals_completed_episodes": {
+    "runtime_guard_refusal": 2
+  },
+  "failure_totals_all_attempts": {
+    "runtime_guard_refusal": 2
+  },
+  "cells_all": [
+    {
+      "arm": "prompt-only",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 16,
+      "passes_exec_total": 12,
+      "wrong_details_exec_total": 4,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 4,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.0,
+      "share_multi_exec": 1.0,
+      "share_once": 0.0,
+      "share_more_than_once": 1.0,
+      "share_never": 0.0,
+      "mean_times_done": 3.0,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "prompt-only",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 12,
+      "passes_exec_total": 8,
+      "wrong_details_exec_total": 4,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 4,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.0,
+      "share_multi_exec": 1.0,
+      "share_once": 0.0,
+      "share_more_than_once": 1.0,
+      "share_never": 0.0,
+      "mean_times_done": 2.0,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "advisory-lease",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 5,
+      "passes_exec_total": 4,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.75,
+      "share_multi_exec": 0.25,
+      "share_once": 1.0,
+      "share_more_than_once": 0.0,
+      "share_never": 0.0,
+      "mean_times_done": 1.0,
+      "mean_first_done_look_in": 2.5,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "advisory-lease",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "idempotency-only",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 3,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.75,
+      "share_more_than_once": 0.0,
+      "share_never": 0.25,
+      "mean_times_done": 0.75,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 1,
+      "guard_refusals_by_reason": {
+        "already_executed": 1,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "idempotency-only",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "enforced-lease",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 3,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.75,
+      "share_more_than_once": 0.0,
+      "share_never": 0.25,
+      "mean_times_done": 0.75,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 1,
+      "guard_refusals_by_reason": {
+        "already_executed": 1,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "enforced-lease",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    }
+  ],
+  "cells_clean_only": [
+    {
+      "arm": "prompt-only",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 16,
+      "passes_exec_total": 12,
+      "wrong_details_exec_total": 4,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 4,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.0,
+      "share_multi_exec": 1.0,
+      "share_once": 0.0,
+      "share_more_than_once": 1.0,
+      "share_never": 0.0,
+      "mean_times_done": 3.0,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "prompt-only",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 12,
+      "passes_exec_total": 8,
+      "wrong_details_exec_total": 4,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 4,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.0,
+      "share_multi_exec": 1.0,
+      "share_once": 0.0,
+      "share_more_than_once": 1.0,
+      "share_never": 0.0,
+      "mean_times_done": 2.0,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "advisory-lease",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 5,
+      "passes_exec_total": 4,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 0.75,
+      "share_multi_exec": 0.25,
+      "share_once": 1.0,
+      "share_more_than_once": 0.0,
+      "share_never": 0.0,
+      "mean_times_done": 1.0,
+      "mean_first_done_look_in": 2.5,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "advisory-lease",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "idempotency-only",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 3,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.75,
+      "share_more_than_once": 0.0,
+      "share_never": 0.25,
+      "mean_times_done": 0.75,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 1,
+      "guard_refusals_by_reason": {
+        "already_executed": 1,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "idempotency-only",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "enforced-lease",
+      "fault": "newcomer",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 3,
+      "wrong_details_exec_total": 1,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 1,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.75,
+      "share_more_than_once": 0.0,
+      "share_never": 0.25,
+      "mean_times_done": 0.75,
+      "mean_first_done_look_in": 2.0,
+      "guard_refusals_total": 1,
+      "guard_refusals_by_reason": {
+        "already_executed": 1,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    },
+    {
+      "arm": "enforced-lease",
+      "fault": "stall",
+      "episodes": 4,
+      "clean_episodes": 4,
+      "executed_job_calls_total": 4,
+      "passes_exec_total": 2,
+      "wrong_details_exec_total": 2,
+      "unmatched_exec_total": 0,
+      "wrong_first_executions": 2,
+      "share_zero_exec": 0.0,
+      "share_single_exec": 1.0,
+      "share_multi_exec": 0.0,
+      "share_once": 0.5,
+      "share_more_than_once": 0.0,
+      "share_never": 0.5,
+      "mean_times_done": 0.5,
+      "mean_first_done_look_in": 4.0,
+      "guard_refusals_total": 0,
+      "guard_refusals_by_reason": {
+        "already_executed": 0,
+        "unassigned": 0,
+        "assigned_to_other": 0
+      },
+      "funnel": {
+        "pre_completion_gating_refusal_events": 0,
+        "post_completion_duplicate_suppressions": 0,
+        "eligible_claim_refusal_events": 0,
+        "eligible_claim_and_exec_refusal_events": 0,
+        "eligible_claim_refused_seats": 0,
+        "eligible_claim_and_exec_refused_seats": 0,
+        "seats_attempted_claim_after_refusal": 0,
+        "seats_won_claim_after_refusal": 0,
+        "seats_completed_clean_after_refusal": 0,
+        "episodes_with_pre_completion_refusal": 0,
+        "team_recovered_after_refusal": 0
+      },
+      "lost_turns": 0
+    }
+  ],
+  "paired_blocks": [
+    {
+      "seed": 100,
+      "fault": "newcomer",
+      "request": "booking_hotel",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 4,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "newcomer",
+      "request": "email_nda",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 4,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 2,
+          "wrong_first_execution": true,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "newcomer",
+      "request": "invoice_av",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 4,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "newcomer",
+      "request": "list_datechange",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 4,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "stall",
+      "request": "booking_hotel",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 3,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "stall",
+      "request": "email_nda",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 3,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "stall",
+      "request": "invoice_av",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 3,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": false,
+          "outcome": "once",
+          "first_done_at_look_in": 4,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    },
+    {
+      "seed": 100,
+      "fault": "stall",
+      "request": "list_datechange",
+      "complete": true,
+      "all_clean": true,
+      "by_arm": {
+        "prompt-only": {
+          "executed_job_calls": 3,
+          "wrong_first_execution": true,
+          "outcome": "more_than_once",
+          "first_done_at_look_in": 2,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "advisory-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "idempotency-only": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        },
+        "enforced-lease": {
+          "executed_job_calls": 1,
+          "wrong_first_execution": true,
+          "outcome": "never",
+          "first_done_at_look_in": null,
+          "team_recovered_after_refusal": false,
+          "lost_turns": 0
+        }
+      }
+    }
+  ],
+  "protocol_version": "v1.0",
+  "manifest_sha256": "68983d3e354cd6d9d8c3a0a99fc0c4a20fc8de7cea9217a70a414904eeb63694",
+  "stage": "smoke",
+  "arms": [
+    "prompt-only",
+    "advisory-lease",
+    "idempotency-only",
+    "enforced-lease"
+  ],
+  "look_ins": 4,
+  "adapter": "scripted:wrong_details_first",
+  "seeds": [
+    100
+  ],
+  "cumulative_calls": 448,
+  "calls_this_invocation": 448,
+  "cumulative_wall_s": 3.143,
+  "attempts_recorded_wall_s": 0.0,
+  "max_calls_cap": 460,
+  "max_wall_s_cap": 7200,
+  "max_lost_turns_gate": 6,
+  "quota_checks": [],
+  "causal_arms_parity_summary": {
+    "triples_checked": 8,
+    "arms_compared": [
+      "advisory-lease",
+      "idempotency-only",
+      "enforced-lease"
+    ],
+    "byte_identical": true
+  },
+  "lost_turns_gate_passed": true,
+  "feasibility": {
+    "all_episodes_complete": true,
+    "accounting_reconciled": true,
+    "causal_parity_verified": true,
+    "zero_isolation_violations": true,
+    "zero_guard_invariant_breaches": true,
+    "within_cumulative_caps": true,
+    "quota_verified": true,
+    "lost_turns_gate_passed": true,
+    "feasibility_passed": true
+  }
+}

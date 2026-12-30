@@ -1,0 +1,12 @@
+[project]
+name = "multi-agent-governance-study"
+version = "1.0.0"
+description = "Standalone reproducibility package extending Anthropic's coordination_failures benchmark with idempotency and enforced-lease arms."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.13"
+dependencies = []
+
+[project.urls]
+StudyPage = "https://sinapsi.insalata-fresca.ch/multi-agent-governance-study.html"
+UpstreamRepo = "https://github.com/anthropics/multi-agent-political-economy"

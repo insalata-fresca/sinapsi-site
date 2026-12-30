@@ -169,7 +169,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="deephero man2">
       <div class="eyebrow">Replication, guard extension &amp; lab comparison &middot; 30 Dec 2026</div>
       <h1>When Do Enforced Leases Matter in Multi-Agent Governance?</h1>
-      <p class="sub">I extended Anthropic's coordination benchmark with idempotency and enforced leases across 64 pre-registered medium episodes plus 32 post-hoc Codex high sensitivity episodes (1,344 live turns). No duplicates occurred in any arm, guards tripped 0 times in 48 guarded episodes, and raising only Codex effort shifted completion 9.5x.</p>
+      <p class="sub">I extended Anthropic's coordination benchmark with idempotency and enforced leases across 64 pre-registered medium episodes plus 32 post-hoc Codex high sensitivity episodes (1,344 live turns). No duplicates occurred in any arm, guards tripped 0 times in 48 guarded episodes, and post-hoc Codex high reached 19/32 vs 2/32 at medium.</p>
       <ul class="road" aria-label="Run status">
         <li class="rd-pass"><span class="badge run">Frozen</span><span><b>Protocol v1.0:</b> 13 review rounds, 17 tests</span></li>
         <li class="rd-warn"><span class="badge shadow">Gate fail</span><span><b>Claude medium:</b> 27/32, 8 JSON loss</span></li>
@@ -412,7 +412,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 
       <div class="tiles">
         <div class="tile" style="border-top:3px solid var(--t-t)"><b>0 / 672</b><span>Guard refusals in 48 guarded episodes.</span><i>0 duplicates in any arm, including prompt-only.</i></div>
-        <div class="tile" style="border-top:3px solid var(--act)"><b>2/32 to 19/32</b><span>Codex effort sensitivity (post-hoc high).</span><i>Only --effort changed; 0/896 lost turns.</i></div>
+        <div class="tile" style="border-top:3px solid var(--act)"><b>2/32 to 19/32</b><span>Codex effort sensitivity (post-hoc high).</span><i>Only model effort changed; 0/896 lost turns.</i></div>
         <div class="tile" style="border-top:3px solid var(--a-t)"><b>2/8 vs 6/8</b><span>Prepaid hotel booked: Codex high vs Claude.</span><i>Codex stalled or asked confirmation despite standing permission.</i></div>
       </div>
       <p class="provline">By Stefano Ursino, 30 Dec 2026. AI-assisted: models ran episodes, checked code, and ran 13 protocol review rounds.</p>
@@ -422,6 +422,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       <h2 id="dc-h">Verdict</h2>
       <p class="decide">Anthropic showed expiring assignments recover stalls on Sonnet 5.5 and Opus 5.5 (n=8), whereas Haiku 5.5 duplicated 78/80. At n=4, pooled lease stall completion hit 11/12 Claude medium, 8/12 post-hoc Codex high, and 1/12 Codex medium (vs 0/4), with 0 duplicates and 0 refusals in 48 guarded episodes.</p>
       <p class="body">Because no guard fired, the three lease arms shared identical initial inputs and never exposed an intervention; Codex high's 7/8, 5/8, 4/8 spread is small-sample variance. This pilot did not reach a condition where a guard fired and could not measure the benefit of enforcement.</p>
+      <p class="body">Reproducibility package (Apache-2.0, tag <code>multi-agent-governance-study-v1.0</code>): <a href="https://github.com/insalata-fresca/sinapsi-site/blob/multi-agent-governance-study-v1.0/studies/multi-agent-governance-study/README.md">README &amp; offline quickstart</a>, <a href="https://github.com/insalata-fresca/sinapsi-site/blob/multi-agent-governance-study-v1.0/studies/multi-agent-governance-study/protocol.md">protocol v1.0</a>, <a href="https://github.com/insalata-fresca/sinapsi-site/tree/multi-agent-governance-study-v1.0/studies/multi-agent-governance-study/runner">standalone runner</a>, and <a href="https://github.com/insalata-fresca/sinapsi-site/tree/multi-agent-governance-study-v1.0/studies/multi-agent-governance-study/results">96-episode dataset</a>.</p>
     </section>
 
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
@@ -473,7 +474,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <tr><td>Exact Pilot-4 at high</td><td>On</td><td>high</td><td class="num">45</td><td><code>pay_invoice</code> (INV-20417)</td></tr>
           </tbody></table></div>
           <ul>
-            <li><strong>Post-hoc sensitivity run:</strong> Running a separate 32-episode batch changing only <code>--effort</code> from <code>medium</code> to <code>high</code> confirmed the effort sensitivity: 2/32 (6.25%) jumped to 19/32 (59.4%) with 0/448 lost turns.</li>
+            <li><strong>Post-hoc sensitivity run:</strong> Running a separate 32-episode batch changing only the model <code>--effort</code> setting from <code>medium</code> to <code>high</code> (alongside an administrative quota-age override) showed a large exploratory shift: 2/32 (6.25%) to 19/32 (59.4%) with 0/448 lost turns.</li>
             <li><strong>Task-level risk aversion:</strong> Even at <code>high</code>, Codex completed 6/8 <code>invoice_av</code>, 6/8 <code>email_nda</code>, and 5/8 <code>list_datechange</code>, but only 2/8 <code>booking_hotel</code> (prepaid, non-refundable), either asking for confirmation in the thread or idling with <code>no_tool_call</code> despite standing permission.</li>
             <li><strong>A/A/A calibration warning:</strong> Because 0 guard refusals fired in any arm, the three lease arms shared identical initial inputs and never exposed a guard intervention (subsequent turns diverged stochastically). Codex high's 7/8 (advisory), 5/8 (idempotency), and 4/8 (enforced) spread illustrates small-cell variance rather than an enforcement penalty.</li>
           </ul>
@@ -494,7 +495,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
             <li><strong>Upstream attribution:</strong> Extends <a href="https://github.com/anthropics/multi-agent-political-economy">anthropics/multi-agent-political-economy</a> (Copyright 2026 Anthropic PBC, Apache License 2.0), pinned read-only at clean commit <code>29170f74b16c08026b782281bc0ea0f052837132</code>, accompanying Anthropic Societal Impacts' <a href="https://www.anthropic.com/research/multi-agent-governance">The political economy of multi-agent governance</a> (9 Dec 2026).</li>
             <li><strong>Related earlier work:</strong> BhadaneAaditya's <code>agentos_lease</code> (<a href="https://github.com/anthropics/multi-agent-political-economy/pull/2">upstream PR #2</a>, 17 Dec 2026) added an expiring invoice claim and double-payment refusal to the same experiment, with unit tests and no real-model runs. This study was implemented separately and adds live runs across four job tools and separate idempotency and lease arms.</li>
             <li><strong>Runtime &amp; cost:</strong> <code>Python 3.13.5</code>, <code>claude 2.1.358</code>, <code>codex-cli 0.180.0</code>. Total incremental API spend: <strong>$0</strong> (existing subscription CLIs only). Claude medium: 19m 31s (~2% weekly quota); Codex medium: 42m 25s (~4% weekly quota); Codex high: 53m 33s (~5% weekly quota).</li>
-            <li><strong>Manifest digests:</strong> Claude medium <code>b164cc11e7e4</code>, Codex medium <code>306e44d3a02c</code>, Codex high <code>31d5b8fb42f4</code>. Private lab logs stay private; aggregated summaries and runner code live in the local study archive.</li>
+            <li><strong>Manifest digests &amp; package:</strong> Claude medium <code>b164cc11e7e4</code>, Codex medium <code>306e44d3a02c</code>, Codex high <code>31d5b8fb42f4</code>. Private lab logs stay private; the standalone runner, frozen protocol, and sanitized 96-episode dataset live in the <a href="https://github.com/insalata-fresca/sinapsi-site/tree/multi-agent-governance-study-v1.0/studies/multi-agent-governance-study">reproducibility package</a> (tag <code>multi-agent-governance-study-v1.0</code>).</li>
           </ul>
         </div></details>
       </div>

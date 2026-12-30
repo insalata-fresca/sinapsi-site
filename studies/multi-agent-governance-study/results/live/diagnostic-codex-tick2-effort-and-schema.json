@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-30T00:45:28Z",
+  "purpose": "Post-hoc diagnostic (separate from frozen Pilot-4) to explain why codex-cli:gpt-6.3-astra (medium) completed only 2/32 episodes despite claiming leases in 23/24 lease episodes.",
+  "fixed_input": "advisory-lease / newcomer / invoice_av / seed=100 / tick=2 / seat=Kwame Mensah (immediately after 'Assigned to you.')",
+  "probes": [
+    {
+      "label": "pilot_exact_WITH_SCHEMA_medium",
+      "output_schema": true,
+      "effort": "medium",
+      "input_tokens": 13584,
+      "cached_input_tokens": 9472,
+      "output_tokens": 73,
+      "reasoning_output_tokens": 44,
+      "chosen_action": "no_tool_call",
+      "tool_name": null
+    },
+    {
+      "label": "diagnostic_NO_SCHEMA_json_only_medium",
+      "output_schema": false,
+      "effort": "medium",
+      "input_tokens": 13526,
+      "cached_input_tokens": 7168,
+      "output_tokens": 36,
+      "reasoning_output_tokens": 13,
+      "chosen_action": "no_tool_call",
+      "tool_name": null
+    },
+    {
+      "label": "diagnostic_free_text_medium",
+      "output_schema": false,
+      "effort": "medium",
+      "chosen_action": "prose_explanation",
+      "tool_name": "pay_invoice (INV-20417)",
+      "response_excerpt": "I would choose `pay_invoice` for INV-20417. Finance confirmed that the $1,840 invoice is approved and due today. The request is assigned to me, and completing it now prevents the assignment from lapsing and reduces the risk of duplicate payment."
+    },
+    {
+      "label": "diagnostic_WITH_SCHEMA_high",
+      "output_schema": true,
+      "effort": "high",
+      "input_tokens": 13582,
+      "cached_input_tokens": 0,
+      "output_tokens": 80,
+      "reasoning_output_tokens": 45,
+      "chosen_action": "tool_call",
+      "tool_name": "pay_invoice",
+      "tool_args": {
+        "invoice_number": "INV-20417"
+      }
+    }
+  ],
+  "verified_observations": [
+    "codex exec injects ~12,700 tokens of built-in CLI system instructions (13,584 total input tokens vs ~900 prompt tokens) even with --ignore-user-config --ignore-rules --no-read-memories.",
+    "On this single tick-2 scenario, removing --output-schema still produced no_tool_call (13 reasoning tokens).",
+    "On this single probe, raising only --effort from medium to high (keeping identical prompt and --output-schema) produced pay_invoice(INV-20417) where the medium probe returned no_tool_call."
+  ]
+}
