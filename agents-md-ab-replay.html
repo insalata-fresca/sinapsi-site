@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can Better Agent Instructions Improve Outcomes Without Weakening Safety? | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="Exploratory pilot: 30 utility and 12 safety replays across five cases with one instruction fixed. Mean utility time and input tokens fell by about a quarter to a third and all 12 safety runs passed, but two of five cases drove nearly all the savings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/agents-md-ab-replay.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can Better Agent Instructions Improve Outcomes Without Weakening Safety? | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="Exploratory pilot: 30 utility and 12 safety replays across five cases with one instruction fixed. Mean utility time and input tokens fell by about a quarter to a third and all 12 safety runs passed, but two of five cases drove nearly all the savings.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/agents-md-ab-replay.html">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* sections */
+.sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 8px; max-width: 28ch; }
+.body { margin-top: 12px; color: var(--ink2); max-width: 68ch; }
+
+.deephero { padding-block: 36px 8px; }
+.deephero h1 { font-size: clamp(30px, 5.4vw, 52px); margin-top: 10px; max-width: 22ch; }
+.deephero .sub { margin-top: 14px; font-size: 18px; color: var(--ink2); max-width: 58ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* diagrams */
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .can { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .cor { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.5; }
+.dg .ti { font: 600 16px var(--font-display); fill: var(--ink); }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .ti2.k { fill: var(--t-t); } .dg .ti2.a { fill: var(--a-t); } .dg .ti2.c { fill: var(--act); } .dg .ti2.i { fill: var(--i-t); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.08em; }
+.dg .lb.k { fill: var(--t-t); } .dg .lb.a { fill: var(--a-t); } .dg .lb.c { fill: var(--act); } .dg .lb.i { fill: var(--i-t); }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 13px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 12px var(--font-mono); fill: var(--ink2); }
+.dg .bar-same { fill: var(--act); }
+.dg .bar-cross { fill: var(--i-t); }
+.dg .bar-neon { fill: var(--t-t); }
+.dg .bar-noise { fill: var(--a-t); }
+.dg .bar-track { fill: var(--g-b); }
+.dg .ref { stroke: var(--a-t); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg-wide { display: none; }
+@media (min-width: 960px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+/* tables */
+.tbl { margin-top: 22px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.tbl td.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+
+.last { margin-top: 18px; display: grid; gap: 10px; max-width: 640px; }
+.last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.last a:hover { border-color: var(--act); } .last i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--act); white-space: nowrap; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+.legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* experiment layout & standalone fallback rules (mirrored in stage.css) */
+[hidden] { display: none !important; }
+.dg .run { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.6; }
+.dg .shd { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.6; }
+.dg .gat { fill: var(--paper); stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.dg .ops { fill: var(--i-b); stroke: var(--i-t); stroke-width: 1.6; }
+.dg .bad { fill: var(--r-b); stroke: var(--r-t); stroke-width: 1.6; }
+.dg .tg { font: 500 10.5px var(--font-mono); letter-spacing: 0.06em; }
+.dg .tg.run { fill: var(--t-t); stroke: none; } .dg .tg.shd { fill: var(--a-t); stroke: none; } .dg .tg.gat { fill: var(--muted); stroke: none; } .dg .tg.ops { fill: var(--i-t); stroke: none; } .dg .tg.bad { fill: var(--r-t); stroke: none; }
+.dg .big { font: 700 26px var(--font-display); fill: var(--ink); }
+.dg .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.dg .barA { fill: var(--i-t); } .dg .barB { fill: var(--t-t); }
+.takeaways { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+.takeaways li { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 6px 12px; font-size: 14px; color: var(--ink2); line-height: 1.35; }
+.takeaways b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); margin-right: 4px; }
+.provline { margin-top: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 0.1em; }
+.badge.run { color: var(--t-t); background: var(--t-b); }
+.badge.shadow { color: var(--a-t); background: var(--a-b); }
+.badge.gated { color: var(--muted); background: transparent; border-style: dashed; }
+.badge.rule { color: var(--i-t); background: var(--i-b); }
+.stage { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 32px; align-items: start; }
+@media (max-width: 860px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.stage .visual { min-width: 0; }
+.stage .panels { display: grid; gap: 12px; align-content: start; }
+.pn { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.pn > .badge { justify-self: start; }
+.pn h3 { font-size: 20px; }
+.pn p { font-size: 15px; color: var(--ink2); }
+.pn dl { display: grid; gap: 2px; margin: 0; }
+.pn dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.pn dd { margin: 0; color: var(--ink2); font-size: 14.5px; }
+.pn dd.edge { color: var(--a-t); }
+.cap { margin-top: 8px; font-size: 13.5px; color: var(--muted); max-width: 70ch; }
+.limits { background: var(--a-b); border: 1px solid var(--a-t); border-radius: 8px; padding: 16px 20px; max-width: 860px; }
+.limits h3 { font-size: 17px; color: var(--a-t); }
+.limits ul { list-style: none; display: grid; gap: 5px; margin-top: 8px; color: var(--ink2); font-size: 14.5px; padding: 0; }
+.limits li { padding-left: 16px; position: relative; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: var(--a-t); }
+.drawers { margin-top: 12px; display: grid; gap: 10px; }
+details.drawer { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+details.drawer > summary { cursor: pointer; min-height: 44px; padding: 12px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 600 16.5px var(--font-display); list-style: none; }
+details.drawer > summary::-webkit-details-marker { display: none; }
+details.drawer > summary::after { content: "+"; font-family: var(--font-mono); color: var(--act); }
+details.drawer[open] > summary::after { content: "\2212"; }
+details.drawer > summary small { font: 500 12px var(--font-mono); color: var(--muted); margin-left: auto; white-space: normal; text-align: right; }
+.dbody { padding: 4px 16px 18px; display: grid; gap: 12px; color: var(--ink2); font-size: 15px; min-width: 0; }
+.dbody h3 { font-size: 17px; color: var(--ink); margin-top: 6px; }
+.dbody ul { display: grid; gap: 6px; padding-left: 20px; }
+.sec.tight { padding-block: 30px; }
+[role="tabpanel"] { margin-top: 14px; }
+[role="tabpanel"] > .tabh { font-size: 17px; margin-bottom: 8px; }
+#results { padding-top: 10px; }
+#results .tabs { margin-top: 0; }
+#results .dg-tall, #results .dg-wide { margin-top: 10px; }
+#results .stage .dg-tall, #results .stage .dg-wide { margin-top: 0; }
+.stage .pn dd { font-size: 14.5px; }
+.decide { margin-top: 14px; max-width: 860px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 16px 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+#fits .limits { margin-top: 0; }
+#more .drawers { margin-top: 12px; }
+.dbody .tbl table { min-width: 640px; }
+.dbody .tbl.compact table { min-width: 520px; }
+.dbody pre { margin: 0; overflow-x: auto; background: var(--g-b); border-radius: 6px; padding: 12px; font: 13px/1.5 var(--font-mono); }
+@media (max-width: 480px) {
+  .deephero.man2 { padding-top: 22px; }
+  .deephero.man2 h1 { font-size: 27px; }
+  .deephero.man2 .sub { font-size: 16px; margin-top: 10px; }
+  .decide { font-size: 16px; padding: 14px 16px; }
+  #results .tabs [role="tab"] { padding: 8px 10px; font-size: 13px; }
+}
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
+  <main>
+    <section class="deephero man2">
+      <a class="crumb" href="experiments.html">&larr; Experiments</a>
+      <div class="eyebrow" style="margin-top:14px">Exploratory pilot &middot; 29 to 30 Dec 2026</div>
+      <h1>Can better agent instructions improve outcomes without weakening safety?</h1>
+      <p class="sub">In this small pilot, yes on average. Across 30 utility runs, one fixed instruction cut mean time and input tokens by roughly a quarter to a third. All 12 safety runs passed.</p>
+      <ul class="takeaways">
+        <li><b>2 of 5 cases</b> drove nearly all the savings</li>
+        <li><b>12/12</b> safety runs passed, two prompts only</li>
+        <li><b>5 of 9</b> blind pairs favoured the fix; 3 tied</li>
+      </ul>
+      <p class="provline">By Stefano Ursino. AI-assisted runs, judging and drafting.</p>
+    </section>
+
+    <section class="sec tight" id="results" aria-label="Replay results">
+      <div data-tabscope>
+        <div class="tabs" role="tablist" aria-label="View" hidden>
+          <button type="button" role="tab" id="t-score" aria-controls="p-score">Utility vs. safety</button>
+          <button type="button" role="tab" id="t-cases" aria-controls="p-cases">5 real cases</button>
+          <button type="button" role="tab" id="t-method" aria-controls="p-method">Method &amp; isolation</button>
+        </div>
+
+        <div role="tabpanel" id="p-score" aria-labelledby="t-score" data-default>
