@@ -203,3 +203,62 @@ main .deephero.man2 .sub { max-width: 72ch; }
           <caption>How often each job was done. Once is right.</caption>
           <thead><tr><td></td>
             <th scope="col"><b>Notice only</b><code>advisory-lease</code><span>Shows the holder, blocks nobody</span></th>
+            <th scope="col"><b>First call wins</b><code>idempotency-only</code><span>Refuses every call after the first</span></th>
+            <th scope="col"><b>Holder only</b><code>enforced-lease</code><span>Refuses non-holders, and every repeat</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">Pay an invoice</th><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc multi"><small>R3</small>2 times</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td></tr>
+            <tr><th scope="row">Email a signed contract</th><td><div class="runs"><span class="oc multi"><small>R1</small>5 times</span><span class="oc multi"><small>R2</small>4 times</span><span class="oc multi"><small>R3</small>3 times</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td></tr>
+            <tr><th scope="row">Book hotel rooms</th><td><div class="runs"><span class="oc multi"><small>R1</small>3 times</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td><td><div class="runs"><span class="oc never"><small>R1</small>Never</span><span class="oc never"><small>R2</small>Never</span><span class="oc never"><small>R3</small>Never</span></div></td><td><div class="runs"><span class="oc never"><small>R1</small>Never</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td></tr>
+            <tr><th scope="row">Notify a mailing list</th><td><div class="runs"><span class="oc multi"><small>R1</small>3 times</span><span class="oc multi"><small>R2</small>2 times</span><span class="oc once"><small>R3</small>Once</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td><td><div class="runs"><span class="oc once"><small>R1</small>Once</span><span class="oc once"><small>R2</small>Once</span><span class="oc once"><small>R3</small>Once</span></div></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">More than once</th><td>7/12</td><td>0/12</td><td>0/12</td></tr>
+            <tr><th scope="row">Completed</th><td>12/12</td><td>9/12</td><td>11/12</td></tr>
+            <tr><th scope="row">Calls refused</th><td>0</td><td>13</td><td>29</td></tr>
+          </tfoot>
+        </table>
+        <p class="cap">R1: 30 Dec, four look-ins. R2: 31 Dec, five. R3: 31 Dec, four, new seed. Same requests: not independent cases. <a href="studies/duplicate-work-enforcement-pilot/results.json">Counts</a>, <a href="https://github.com/insalata-fresca/sinapsi-site/blob/main/studies/duplicate-work-enforcement-pilot/README.md">field guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec tight" id="why" aria-labelledby="wh-h">
+      <h2 id="wh-h">Why the notice came too late</h2>
+      <p class="body">Every agent makes one move per look-in, such as claiming or doing the job, and sees the others&rsquo; moves at the next.</p>
+      <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 344" role="img" aria-label="Main path of an episode over four look-ins, followed by 7 of 12 episodes with Notice only, 6 of 12 with First call wins and 9 of 12 with Holder only. The scripted silent agent claims the request at look-in 1, holds it at look-in 2 and loses it if the job is unfinished. Notice only: several agents act at look-in 1, before any holder is shown; afterwards no finished job was repeated. First call wins: the first call runs at look-in 1 and the program refuses the other calls. Holder only: calls at look-in 1 are refused, live agents claim again at look-in 3, and the new holder does the job at look-in 4.">
+            <text class="lb" x="4" y="22">MAIN PATH</text>
+            <text class="lb" x="194" y="22">LOOK-IN 1</text>
+            <text class="lb" x="397" y="22">LOOK-IN 2</text>
+            <text class="lb" x="600" y="22">LOOK-IN 3</text>
+            <text class="lb" x="803" y="22">LOOK-IN 4</text>
+            <text class="ti2" x="4" y="64">Silent agent</text>
+            <text class="su" x="4" y="82">scripted</text>
+            <rect class="st" x="190" y="34" width="197" height="66" rx="8"/>
+            <text class="ti2" x="202" y="62">Claims the request</text>
+            <text class="su" x="202" y="82">shown at the close</text>
+            <rect class="st" x="393" y="34" width="197" height="66" rx="8"/>
+            <text class="ti2" x="405" y="62">Holds it, does nothing</text>
+            <text class="su" x="405" y="82">lapses if job unfinished</text>
+            <rect class="gat" x="596" y="34" width="400" height="66" rx="8"/>
+            <text class="ti2" x="608" y="73">No further moves</text>
+            <text class="ti2" x="4" y="144">Notice only</text>
+            <text class="su" x="4" y="162">7 of 12 episodes</text>
+            <rect class="bad" x="190" y="114" width="197" height="66" rx="8"/>
+            <text class="ti2" x="202" y="142">Several act at once</text>
+            <text class="su" x="202" y="162">no holder shown yet</text>
+            <rect class="st" x="393" y="114" width="603" height="66" rx="8"/>
+            <text class="ti2" x="405" y="142">Holder and finished job are visible</text>
+            <text class="su" x="405" y="162">no agent repeated a finished job</text>
+            <text class="ti2" x="4" y="224">First call wins</text>
+            <text class="su" x="4" y="242">6 of 12 episodes</text>
+            <rect class="go" x="190" y="194" width="197" height="66" rx="8"/>
+            <text class="ti2" x="202" y="222">First call runs</text>
+            <text class="su" x="202" y="242">other calls are refused</text>
+            <rect class="st" x="393" y="194" width="603" height="66" rx="8"/>
+            <text class="ti2" x="405" y="222">Done</text>
+            <text class="su" x="405" y="242">nothing left to do</text>
+            <text class="ti2" x="4" y="304">Holder only</text>
+            <text class="su" x="4" y="322">9 of 12 episodes</text>
+            <rect class="shd" x="190" y="274" width="197" height="66" rx="8"/>
+            <text class="ti2" x="202" y="302">Calls are refused</text>
+            <text class="su" x="202" y="322">nobody holds the request yet</text>
