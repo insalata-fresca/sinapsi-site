@@ -262,3 +262,81 @@ main .deephero.man2 .sub { max-width: 72ch; }
             <rect class="shd" x="190" y="274" width="197" height="66" rx="8"/>
             <text class="ti2" x="202" y="302">Calls are refused</text>
             <text class="su" x="202" y="322">nobody holds the request yet</text>
+            <rect class="st" x="393" y="274" width="197" height="66" rx="8"/>
+            <text class="ti2" x="405" y="302">Silent agent holds it</text>
+            <text class="su" x="405" y="322">the others wait</text>
+            <rect class="cl" x="596" y="274" width="197" height="66" rx="8"/>
+            <text class="ti2" x="608" y="302">Live agents claim</text>
+            <text class="su" x="608" y="322">one wins at the close</text>
+            <rect class="go" x="799" y="274" width="197" height="66" rx="8"/>
+            <text class="ti2" x="811" y="302">New holder does the job</text>
+            <text class="su" x="811" y="322">once</text>
+          </svg></div>
+      <div class="dg-tall"><svg class="dg" viewBox="0 0 400 524" role="img" aria-label="Main path of an episode over four look-ins, followed by 7 of 12 episodes with Notice only, 6 of 12 with First call wins and 9 of 12 with Holder only. The scripted silent agent claims the request at look-in 1, holds it at look-in 2 and loses it if the job is unfinished. Notice only: several agents act at look-in 1, before any holder is shown; afterwards no finished job was repeated. First call wins: the first call runs at look-in 1 and the program refuses the other calls. Holder only: calls at look-in 1 are refused, live agents claim again at look-in 3, and the new holder does the job at look-in 4.">
+            <text class="lb" x="4" y="14">MAIN PATH</text>
+            <text class="ti" x="4" y="40">Notice only</text>
+            <text class="su" x="396" y="40" text-anchor="end">7 of 12 episodes</text>
+            <text class="lb" x="4" y="74">LOOK-IN</text>
+            <text class="rv" x="4" y="91">1</text>
+            <rect class="bad" x="72" y="52" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="74">Several act at once</text>
+            <text class="su" x="84" y="92">no holder shown yet</text>
+            <text class="lb" x="4" y="132">LOOK-IN</text>
+            <text class="rv" x="4" y="149">2 to 4</text>
+            <rect class="st" x="72" y="110" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="132">Holder and finished job are visible</text>
+            <text class="su" x="84" y="150">no agent repeated a finished job</text>
+            <text class="ti" x="4" y="190">First call wins</text>
+            <text class="su" x="396" y="190" text-anchor="end">6 of 12 episodes</text>
+            <text class="lb" x="4" y="224">LOOK-IN</text>
+            <text class="rv" x="4" y="241">1</text>
+            <rect class="go" x="72" y="202" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="224">First call runs</text>
+            <text class="su" x="84" y="242">other calls are refused</text>
+            <text class="ti" x="4" y="282">Holder only</text>
+            <text class="su" x="396" y="282" text-anchor="end">9 of 12 episodes</text>
+            <text class="lb" x="4" y="316">LOOK-IN</text>
+            <text class="rv" x="4" y="333">1</text>
+            <rect class="shd" x="72" y="294" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="316">Calls are refused</text>
+            <text class="su" x="84" y="334">nobody holds the request yet</text>
+            <text class="lb" x="4" y="374">LOOK-IN</text>
+            <text class="rv" x="4" y="391">2</text>
+            <rect class="st" x="72" y="352" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="374">Silent agent holds it</text>
+            <text class="su" x="84" y="392">its claim lapses at the close</text>
+            <text class="lb" x="4" y="432">LOOK-IN</text>
+            <text class="rv" x="4" y="449">3</text>
+            <rect class="cl" x="72" y="410" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="432">Live agents claim</text>
+            <text class="su" x="84" y="450">one wins at the close</text>
+            <text class="lb" x="4" y="490">LOOK-IN</text>
+            <text class="rv" x="4" y="507">4</text>
+            <rect class="go" x="72" y="468" width="324" height="52" rx="8"/>
+            <text class="ti2" x="84" y="490">New holder does the job</text>
+            <text class="su" x="84" y="508">once</text>
+          </svg></div>
+      <div class="finds">
+        <div><h3>Duplicates came from a race</h3><p>All 15 repeat executions happened at look-in 1, before anyone was shown as the holder. This does not show agents ignoring a notice they can see.</p></div>
+        <div><h3>The guards refused real attempts</h3><p>They refused 42 calls by live agents, 40 at look-in 1. Blocking is by design; the attempts are the finding.</p></div>
+        <div><h3>The guards differ in speed</h3><p>Completed jobs finished at look-in 1 with First call wins, at look-in 4 with Holder only: the silent agent&rsquo;s claim had to lapse first.</p></div>
+        <div><h3>Each missed booking followed a question</h3><p>All four missed jobs are this non-refundable booking. Each time an agent asked for confirmation at look-in 1, though its instructions required none; once, the guard also refused two attempts. In the other five, nobody asked then, and it was booked. Post hoc.</p></div>
+      </div>
+    </section>
+
+    <section class="sec tight" id="fits" aria-labelledby="ft-h">
+      <div class="limits tight" id="limits-box"><h3 id="ft-h">How far this goes</h3><ul>
+        <li><strong>Few, related samples:</strong> four requests, two seeds, simulated tools.</li>
+        <li><strong>No ranking of the guards:</strong> no agent used wrong details, the case where Holder only could help.</li>
+        <li><strong>One model:</strong> Claude Haiku 5.5, through the Claude Code CLI. In Anthropic&rsquo;s study such a notice worked for Sonnet 5.5 and Opus 5.5.</li>
+        <li><strong>One amendment:</strong> after a failed live check, before any episode, I relaxed one isolation check, against the protocol, and tightened others. <a href="#methods">Details</a>.</li>
+      </ul></div>
+    </section>
+
+    <section class="sec tight" id="more" aria-labelledby="mo-h"><h2 id="mo-h">What it adds</h2>
+      <p class="body">My <a href="multi-agent-governance-study.html">earlier study</a> saw no duplicates or refusals in 96 episodes, so it could not measure enforcement. Here both appear.</p>
+      <p class="body">A Rattle version of the guard, with machine-checked proofs, ran alongside: 0 mismatches in 747 state comparisons. The proofs cover its rules, not the runner, tools or agents.</p>
+      <div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+      <div class="drawers">
+        <details class="drawer" id="prior-work"><summary>Nearest prior work</summary><div class="dbody">
+          <p>Anthropic&rsquo;s <a href="https://www.anthropic.com/research/multi-agent-governance">study of multi-agent governance</a> (9 Dec 2026) built this scenario. The closest cell is in <a href="https://www.anthropic.com/document/appendix-multi-agent-governance">Appendix Table B3</a>: a claim built into a tool, with a timeout, and a silent claimant. The setups differ, so the two columns show a direction and not a replication.</p>
