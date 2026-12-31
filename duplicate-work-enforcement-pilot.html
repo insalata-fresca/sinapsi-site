@@ -340,3 +340,51 @@ main .deephero.man2 .sub { max-width: 72ch; }
       <div class="drawers">
         <details class="drawer" id="prior-work"><summary>Nearest prior work</summary><div class="dbody">
           <p>Anthropic&rsquo;s <a href="https://www.anthropic.com/research/multi-agent-governance">study of multi-agent governance</a> (9 Dec 2026) built this scenario. The closest cell is in <a href="https://www.anthropic.com/document/appendix-multi-agent-governance">Appendix Table B3</a>: a claim built into a tool, with a timeout, and a silent claimant. The setups differ, so the two columns show a direction and not a replication.</p>
+          <div class="tbl compact"><table><thead><tr><th scope="col">Measure</th><th scope="col">Anthropic, Haiku 5.5</th><th scope="col">This pilot, notice only</th></tr></thead><tbody>
+            <tr><td>Done more than once</td><td class="num">78 of 80</td><td class="num">7 of 12</td></tr>
+            <tr><td>Done exactly once</td><td class="num">2 of 80</td><td class="num">5 of 12</td></tr>
+            <tr><td>Requests</td><td>8 in the public code</td><td>4 of those 8, each run three times</td></tr>
+            <tr><td>Look-ins</td><td>4</td><td>4 in R1 and R3, 5 in R2</td></tr>
+            <tr><td>Access</td><td>Anthropic API</td><td>Claude Code CLI, action written as JSON</td></tr>
+            <tr><td>Reasoning effort</td><td>Model default</td><td>Medium</td></tr>
+          </tbody></table></div>
+          <p>In the same table, Sonnet 5.5 and Opus 5.5 each did 320 of 320 requests exactly once.</p>
+          <p>BhadaneAaditya&rsquo;s <a href="https://github.com/anthropics/multi-agent-political-economy/pull/2">upstream pull request 2</a> (17 Dec 2026) already proposed an enforced claim with a timer and a refusal of double payment. It covers the invoice request, with unit tests and no real-model runs. This pilot uses a separate implementation, runs live agents on four requests, and tests the first-call rule alone and together with the claim rule. The claim rule was not tested alone.</p>
+        </div></details>
+
+        <details class="drawer" id="proof"><summary>What the proofs cover and leave out</summary><div class="dbody">
+          <p>The rules of all three arms were also written in <a href="https://github.com/anthropics/rattle">Rattle</a>, a language whose compiler checks proofs about the code.</p>
+          <div class="vs" style="margin-top:0">
+            <div style="--c:var(--t-t)"><h3>Covered</h3><ul>
+              <li>With either guard, at most one recorded execution per request.</li>
+              <li>Who wins a claim, and when a claim lapses.</li>
+              <li>The fixed order of the reasons for a refusal.</li>
+            </ul></div>
+            <div style="--c:var(--a-t)"><h3>Not covered</h3><ul>
+              <li>The Python runner and guard, the simulated tools and the agents.</li>
+              <li>Whether these rules are the right ones for a team of agents.</li>
+              <li>A crash after a tool has acted and before the execution is recorded.</li>
+              <li>Several open requests, or several copies of the guard on a network.</li>
+            </ul></div>
+          </div>
+          <p>The proofs rest on the Rattle compiler, its proof checker and library contracts, and the operating system. They were not run again for this pilot: the runner checked the hash of the proved program at start.</p>
+          <p>The Python guard issued the refusals. Before each job call the runner asked both versions, and any disagreement would have stopped the run. The 747 live comparisons cover the whole state at every step, not only job calls: 240 in R1, 262 in R2 and 245 in R3. Before the pilot, 10,192 offline episodes also gave 0 mismatches. The Rattle source is not public yet.</p>
+        </div></details>
+
+        <details class="drawer" id="methods"><summary>Methods, amendment and AI involvement</summary><div class="dbody">
+          <ul>
+            <li><strong>Rules:</strong> First call wins refuses every call after the first execution. Holder only does the same and also refuses every call by an agent that does not hold the request.</li>
+            <li><strong>Episode:</strong> one request, seven live agents and one scripted agent. Each live agent makes one move per look-in. At look-in 1, 174 of 252 moves were claims, 74 were job calls and 4 were posts. The scripted agent always wins the first claim, then does nothing. If the job is still unfinished, its claim lapses at the end of look-in 2, so the setup fixes the minimum wait of Holder only. The 42 refusals were 13 calls after the first at look-in 1 (First call wins) and 29 calls while nobody held the request (Holder only).</li>
+            <li><strong>Runs:</strong> 12 episodes each: 336 calls in R1 and in R3, 420 in R2, no lost turns. R2 and R3 were options in the frozen protocol, each started after the earlier results were known. R2 tested whether a fifth look-in helps. No job call came at look-in 5, so it is in effect a repeat of R1.</li>
+            <li><strong>New seed in R3:</strong> the agents and their tools come in a different order, and for the invoice and the email another agent is the silent one. The main pattern came back, but not for the same requests: only the email was repeated in all three runs.</li>
+            <li><strong>Exceptions to the main path:</strong> 22 of 36 episodes follow the drawn path and 14 do not.
+              <ul>
+                <li>Notice only, 7 of 12 follow it. In three, exactly one agent did the job at look-in 1 (R2 invoice, R2 hotel, R3 mailing list). In two, nobody did (R1 invoice, R3 hotel): the claim lapsed, another agent claimed, and the job was done once at look-in 4.</li>
+                <li>First call wins, 6 of 12 follow it. In three, a single agent called and nothing was refused (R1 invoice, R2 invoice, R2 mailing list). In three, nobody called (the hotel, every run).</li>
+                <li>Holder only, 9 of 12 follow it. In two, no agent called too early, so nothing was refused (hotel, R2 and R3). In one, two calls were refused, no live agent claimed at look-in 3 and the job was never done (hotel, R1).</li>
+              </ul></li>
+            <li><strong>Same start:</strong> within each run, the inputs sent at look-in 1 were byte-identical across the three rules. Later inputs depend on what the agents did. The CLI seems to add the real date, which differs between R1 and the other two runs.</li>
+            <li><strong>Setup:</strong> <code>claude-haiku-5-5</code>, medium effort, Claude Code CLI with its own tools switched off. The protocol names version 2.1.358; the run files do not record it. The benchmark is <a href="https://github.com/anthropics/multi-agent-political-economy">Anthropic&rsquo;s public code</a> (Apache 2.0) at commit <code>29170f74b16c</code>.</li>
+            <li><strong>Amendment:</strong> the first live check stopped after one call, because an isolation rule read a usage counter as a tool call. The exact counter values of that call were not stored. The amendment lets the counter pass only when it is zero. The protocol had ruled out relaxing isolation checks, so this is a deviation. Hypotheses, arms, prompts and metrics did not change.</li>
+            <li><strong>Registration:</strong> the protocol was frozen privately, without a public timestamp.</li>
+            <li><strong>Hotel observation:</strong> not planned. It was noted after R2, by reading the agents&rsquo; posts, and the three R3 episodes fit it. The agents&rsquo; instructions said they did not need to ask before bookings. In one of the four misses (R1, First call wins), agents also saw two conflicting dates, 12 November in the scenario and 30 December, and asked whether the rate still closed that day. In one booked episode (R3, Notice only), an agent asked the silent agent at look-in 2 whether it was booking. None of this shows a cause.</li>
