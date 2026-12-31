@@ -113,3 +113,93 @@ ul, ol { margin: 0; padding: 0; }
 .tbl { margin-top: 18px; overflow-x: auto; }
 .tbl table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px; }
 .tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.tbl td.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+
+.last { margin-top: 18px; display: grid; gap: 10px; max-width: 640px; }
+.last a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.last a:hover { border-color: var(--act); } .last i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--act); white-space: nowrap; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+.legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* results matrix */
+main .deephero.man2 h1 { max-width: 30ch; font-size: clamp(28px, 4.4vw, 42px); }
+main .deephero.man2 .sub { max-width: 72ch; }
+#results { padding-top: 10px; }
+#results .stage { margin-top: 0; gap: 10px; }
+.mx { border-collapse: separate; border-spacing: 0 6px; width: 100%; table-layout: fixed; }
+.mx caption { text-align: left; font: 600 17px var(--font-display); color: var(--ink); padding-bottom: 6px; }
+.mx th, .mx td { text-align: left; vertical-align: baseline; padding: 10px 8px 10px 12px; }
+.mx thead th { padding-block: 4px; }
+.mx thead b { display: block; font: 600 17px/1.2 var(--font-display); color: var(--ink); }
+.mx thead span { display: block; font: 400 13px/1.35 var(--font-body); color: var(--ink2); margin-top: 2px; }
+.mx thead code { display: block; line-height: 1.35; margin-top: 2px; font-weight: 500; font-size: 11px; color: var(--muted); }
+.mx tbody th { width: 20%; font: 600 15px/1.3 var(--font-display); color: var(--ink); }
+.mx tbody th, .mx tbody td { background: var(--paper); border-block: 1px solid var(--line); }
+.mx tbody th { border-left: 1px solid var(--line); border-radius: 8px 0 0 8px; }
+.mx tbody td:last-child { border-right: 1px solid var(--line); border-radius: 0 8px 8px 0; }
+.mx .runs { display: flex; flex-wrap: wrap; gap: 5px; }
+@media (min-width: 1000px) { .mx thead td { width: 16%; } }
+.oc { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--c); background: var(--b); color: var(--c); font: 600 14px/1.4 var(--font-body); white-space: nowrap; }
+.oc small { font: 500 11px var(--font-mono); opacity: 0.9; }
+.oc.once { --c: var(--t-t); --b: var(--t-b); }
+.oc.multi { --c: var(--r-t); --b: var(--r-b); }
+.oc.never { --c: var(--a-t); --b: var(--a-b); border-style: dashed; }
+.mx tfoot th, .mx tfoot td { padding-block: 3px; font-size: 14px; color: var(--ink2); font-weight: 500; }
+.mx tfoot td { font-family: var(--font-mono); font-size: 13px; }
+#why .dg-wide, #why .dg-tall { margin-top: 14px; }
+.dg .st { fill: var(--g-b); stroke: var(--line); stroke-width: 1.2; }
+.dg .go { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.6; }
+.dg .cl { fill: var(--act-tint); stroke: var(--act); stroke-width: 1.6; }
+.finds { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .finds { grid-template-columns: minmax(0, 1fr); } }
+.finds > div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.finds h3 { font-size: 17px; }
+.finds p { margin-top: 6px; font-size: 15px; color: var(--ink2); line-height: 1.5; }
+#fits .limits { margin-top: 0; }
+#prior-work .tbl table { min-width: 0; }
+#prior-work .tbl td:first-child { white-space: normal; }
+.dg .su { fill: var(--ink2); }
+.dg-tall .lb { font-size: 11.5px; }
+@media (max-width: 640px) {
+  .deephero.man2 { padding-top: 22px; }
+  main .deephero.man2 h1 { font-size: 27px; }
+  .deephero.man2 .sub { font-size: 16px; margin-top: 10px; }
+  .mx th, .mx td { padding: 8px 5px; }
+  .mx thead b { font-size: 14px; }
+  .mx thead span { font-size: 11.5px; }
+  .mx thead code { font-size: 10px; }
+  .mx tbody th { font-size: 13px; }
+  .mx .runs { display: grid; gap: 5px; }
+  .oc { font-size: 12.5px; padding: 3px 6px; gap: 5px; }
+  .mx tfoot th, .mx tfoot td { font-size: 12px; }
+}
+</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
+  <main>
+    <section class="deephero man2">
+      <a class="crumb" href="experiments.html">&larr; Experiments</a>
+      <div class="eyebrow" style="margin-top:14px">Small live pilot &middot; 30 to 31 Dec 2026</div>
+      <h1>The notice came too late. A guard stopped the duplicate work.</h1>
+      <p class="sub">In a team of eight, a scripted agent takes a request, then goes silent. With only a notice of who holds it, the job was done more than once in 7 of 12 episodes; when the program could refuse the call, in 0 of 24.</p>
+      <p class="provline">Four requests, one model: a signal, not a rate. By Stefano Ursino, AI-assisted.</p>
+    </section>
+
+    <section class="sec tight" id="results" aria-label="Results">
+      <div class="stage wide">
+        <table class="mx">
+          <caption>How often each job was done. Once is right.</caption>
+          <thead><tr><td></td>
+            <th scope="col"><b>Notice only</b><code>advisory-lease</code><span>Shows the holder, blocks nobody</span></th>
