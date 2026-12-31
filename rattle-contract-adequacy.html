@@ -142,6 +142,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
 footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+.corr { margin-top: 12px; padding: 8px 12px; border-left: 3px solid var(--a-t); background: var(--a-b); font-size: 14.5px; max-width: 62ch; }
 </style>
 <link rel="stylesheet" href="stage.css">
 <script defer src="stage.js"></script>
@@ -155,7 +156,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
       <a class="crumb" href="experiments.html">&larr; Experiments</a>
       <div class="eyebrow" style="margin-top:10px">Round 7 · Two paired trials · 29 Dec 2026</div>
       <h1>Can a Contract Checker Turn Weak Proofs Into Bug Catchers?</h1>
-      <p class="sub">An AI auditor (gemini-4-neon) preferred Couplet (a06aaa5d) repairs in 4/4 arm-blinded pairs (seeing Couplet reports, not arm labels), yet unguided runs matched or beat it on blind planted faults in Run 1 and in Run 2 with inline proof checks frozen.</p>
+      <p class="sub">An AI auditor preferred Couplet repairs in 4/4 arm-blinded pairs (seeing Couplet reports, not arm labels), yet unguided runs matched or beat them on blind planted faults in both runs.</p>
+      <p class="corr"><strong>Corrected 31 December 2026:</strong> 3 of 6 contract loopholes confirmed closed, not 6. <a href="#correction">What changed</a></p>
       <ul class="road" aria-label="Trial sequence">
         <li class="rd-warn"><span class="badge shadow">Run 1 · Confounded</span><span><b>Inline checks on:</b> -4/12, 0/12</span></li>
         <li class="rd-neg"><span class="badge run">Run 2 · Frozen</span><span><b>Inline checks off:</b> -2/12, -2/12</span></li>
@@ -173,7 +175,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         </div>
 
         <div role="tabpanel" id="p-run2" aria-labelledby="t-run2">
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 326" role="img" aria-label="Run 2 prove!-frozen results, wide layout. Left panel shows sealed blind Partition D semantic rejections out of 12 with zero added prove! statements: Astra baseline 1, Control 8, Couplet 6 (delta -2); Gemini baseline 7, Control 11 plus 1 fragile, Couplet 9 (delta -2). Right panel shows blinded audit and Couplet contract quality: Couplet won both pairs; on Astra, Couplet flagged 0 loose (24 tight, 17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, blind audit confirmed 6 Control loopholes plus 1 impossible contract closed while Couplet hit its 20-minute crate timeout on wire and eval.">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 326" role="img" aria-label="Run 2 prove!-frozen results, wide layout. Left panel shows sealed blind Partition D semantic rejections out of 12 with zero added prove! statements: Astra baseline 1, Control 8, Couplet 6 (delta -2); Gemini baseline 7, Control 11 plus 1 fragile, Couplet 9 (delta -2). Right panel shows blinded audit and Couplet contract quality: Couplet won both pairs; on Astra, Couplet flagged 0 loose (24 tight, 17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, a two-hour Couplet check on 31 December 2026 found 3 of 6 Control loopholes closed, 1 still open and 2 unjudged, plus 1 impossible contract fixed; the first check hit its 20-minute crate timeout on wire and eval.">
             <rect class="box" x="4" y="6" width="486" height="314" rx="10"/>
             <text class="lb" x="22" y="32">RUN 2 · 12 NEW BLIND FAULTS (0 INLINE)</text>
             <text class="big" x="22" y="64">Delta: -2/12 on both</text>
@@ -201,12 +203,12 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
 
             <rect class="box-ok" x="524" y="198" width="454" height="106" rx="8"/>
             <text class="ti2" x="540" y="222">Pair 2 preferred: Gemini Couplet</text>
-            <text class="su" x="540" y="244">Audit confirmed 6 loopholes + 1 impossible spec</text>
-            <text class="su" x="540" y="264">Control allowed constant error on valid frames</text>
-            <text class="tk" x="540" y="286">Caveat: Couplet timed out at 20m on wire/eval</text>
+            <text class="su" x="540" y="244">Of 6 loopholes: 3 closed, 1 open, 2 unjudged</text>
+            <text class="su" x="540" y="264">Top-level contract: closed per audit, unjudged by Couplet</text>
+            <text class="tk" x="540" y="286">2h limit, 31 Dec (20m limit timed out)</text>
           </svg></div>
 
-          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 540" role="img" aria-label="Run 2 prove!-frozen results, tall layout. Top panel shows sealed blind Partition D catches out of 12: Astra 1 baseline, 8 Control, 6 Couplet; Gemini 7 baseline, 11 Control plus 1 fragile, 9 Couplet. Bottom panel shows blinded cross-model audit: Couplet won both pairs; on Astra, Couplet flagged 0 loose (17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, blind audit confirmed 6 loose plus 1 impossible contract closed.">
+          <div class="dg-tall"><svg class="dg" viewBox="0 0 400 540" role="img" aria-label="Run 2 prove!-frozen results, tall layout. Top panel shows sealed blind Partition D catches out of 12: Astra 1 baseline, 8 Control, 6 Couplet; Gemini 7 baseline, 11 Control plus 1 fragile, 9 Couplet. Bottom panel shows blinded cross-model audit: Couplet won both pairs; on Astra, Couplet flagged 0 loose (17 unjudged) vs 2 loose in Control (fixing core precedence and suffixes); on Gemini, a two-hour Couplet check on 31 December 2026 found 3 of 6 Control loopholes closed, 1 still open and 2 unjudged, plus 1 impossible contract fixed.">
             <rect class="box" x="4" y="6" width="392" height="278" rx="10"/>
             <text class="lb" x="18" y="30">RUN 2 · 12 NEW BLIND FAULTS</text>
             <text class="big" x="18" y="60">Delta: -2/12 on both</text>
@@ -230,8 +232,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
             <text class="su" x="30" y="416">0 flagged loose (17 unjudged) vs 2 Control</text>
             <rect class="box-ok" x="18" y="448" width="364" height="74" rx="8"/>
             <text class="ti2" x="30" y="472">Pair 2: Gemini Couplet</text>
-            <text class="su" x="30" y="494">Audit confirmed 6 loopholes + reset_used fixed</text>
-            <text class="tk" x="30" y="512">Timed out Couplet at 20m on wire/eval</text>
+            <text class="su" x="30" y="494">Of 6 loopholes: 3 closed, 1 open, 2 unjudged</text>
+            <text class="tk" x="30" y="512">2h limit, 31 Dec (20m limit timed out)</text>
           </svg></div>
         </div>
 
@@ -285,7 +287,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
         </div>
 
         <div role="tabpanel" id="p-why" aria-labelledby="t-why">
-          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 264" role="img" aria-label="Double dissociation diagram, wide layout. Left box shows observed Run 1 confounder: Astra Control added 41 inline prove! assertions that caught 4 Partition C faults without strengthening ensures. Right box shows Run 2 streetlight hypothesis: all 4 differential misses versus Control (D02, D12, D05, D07) sat in DRAFT or timed-out functions under Couplet while Couplet runs closed top-level loopholes.">
+          <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 264" role="img" aria-label="Double dissociation diagram, wide layout. Left box shows observed Run 1 confounder: Astra Control added 41 inline prove! assertions that caught 4 Partition C faults without strengthening ensures. Right box shows Run 2 streetlight hypothesis: all 4 differential misses versus Control (D02, D12, D05, D07) sat in DRAFT or timed-out functions under Couplet while, per the audits, Couplet runs closed top-level loopholes.">
             <rect class="box-warn" x="4" y="6" width="484" height="252" rx="10"/>
             <text class="lb" x="22" y="34">OBSERVED · RUN 1 CONFOUNDER</text>
             <text class="ti2" x="22" y="64">Body-local prove! inflates bug catches</text>
@@ -316,7 +318,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
             <rect class="box-ok" x="4" y="190" width="392" height="174" rx="10"/>
             <text class="lb" x="18" y="214">RUN 2 · FOCUS HYPOTHESIS</text>
             <text class="ti2" x="18" y="240">Budget may follow visible Couplet flags</text>
-            <text class="su" x="18" y="268">Couplet runs closed top-level loopholes.</text>
+            <text class="su" x="18" y="268">Audits: Couplet runs closed top-level loopholes.</text>
             <text class="su" x="18" y="290">Post-repair, all 4 extra misses (D02, D12, D05, D07)</text>
             <text class="su" x="18" y="312">sat in DRAFT or timed-out functions.</text>
             <text class="tk" x="18" y="344">Gemini wire/eval also timed out at 20m.</text>
@@ -339,7 +341,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
       <div class="limits tight" id="limits-box"><h3 id="ft-h">What this does not show</h3><ul>
         <li><strong>One spec, two builds, one repair model:</strong> Every repair run executed once per cell on <code>gpt-6.3-astra</code> with a 24-verify-call cap; larger budgets or other models could shift the tradeoff.</li>
         <li><strong>Shared-signal audit caveat:</strong> The auditor (<code>gemini-4-neon</code>) was blind to arm labels but saw Couplet's outputs for both submissions and scored Couplet tightness alongside manual spec checks, so the checker under test also contributed to the 4 pairwise preferences.</li>
-        <li><strong>Not a verdict against Couplet:</strong> Audits confirmed Couplet-guided runs closed top-level loopholes Control missed in every pair; a plausible hypothesis for the bug-catch gap is fixed-budget allocation toward flagged functions rather than unjudged (<code>DRAFT</code>) or timed-out ones, which one run per cell cannot isolate causally.</li>
+        <li><strong>Not a verdict against Couplet:</strong> According to the audits, Couplet-guided runs closed top-level loopholes Control missed in every pair; a plausible hypothesis for the bug-catch gap is fixed-budget allocation toward flagged functions rather than unjudged (<code>DRAFT</code>) or timed-out ones, which one run per cell cannot isolate causally.</li>
         <li><strong>Run 1 control caveat:</strong> One Run 1 control session saw baseline outcome counts and opaque fault IDs (no fault definitions or inputs) via a tool lookup; Run 2 prompts explicitly barred external lookups and no Run 2 summary reported outside exposure.</li>
         <li><strong>Proof fragility:</strong> On the primary partitions, one Run 1 fault (<code>F04</code>) and one Run 2 control fault (<code>D06</code>) tripped matched semantics-preserving controls and are counted as fragile, not semantic catches (secondary Run 2 Partition C also had fragile <code>F04</code>/<code>F06</code> on Gemini).</li>
       </ul></div>
@@ -388,7 +390,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
                 <tr><td>R2 Astra Control</td><td class="num">0</td><td class="num">7/12</td><td class="num">8/12</td><td class="num">28/32 (28 ens/prf, 1 patch_fail)</td><td class="num">23 / 2</td></tr>
                 <tr><td>R2 Astra Treatment</td><td class="num">0</td><td class="num">6/12</td><td class="num">6/12</td><td class="num">24/32 (24 ens/prf, 1 patch_fail)</td><td class="num">24 / 0</td></tr>
                 <tr><td>R2 Gemini Control</td><td class="num">0</td><td class="num">9/12 (+2f)</td><td class="num">11/12 (+1f)</td><td class="num">32/32 (32 ens/prf)</td><td class="num">36 / 6 (+1 WB)</td></tr>
-                <tr><td>R2 Gemini Treatment</td><td class="num">0</td><td class="num">9/12 (+1f)</td><td class="num">9/12</td><td class="num">31/32 (31 ens/prf, B05 surv)</td><td class="num">2 / 0 (53 t/o)</td></tr>
+                <tr><td>R2 Gemini Treatment</td><td class="num">0</td><td class="num">9/12 (+1f)</td><td class="num">9/12</td><td class="num">31/32 (31 ens/prf, B05 surv)</td><td class="num">44 / 1 (2h; 53 t/o at 20m)</td></tr>
               </tbody>
             </table></div>
           </div>
@@ -398,7 +400,21 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(
           <summary>Arm-blinded cross-model audits &amp; Couplet findings (4 pairs across 2 audits)</summary>
           <div class="dbody">
             <p>All four pairs across two runs were anonymized and audited by <code>gemini-4-neon</code> (distinct provider and model family from builder <code>gpt-6.3-astra</code>). The auditor did not know which repair used Couplet, but it saw Couplet's findings (<code>couplet-check.json</code>) for both submissions and weighed Couplet verdicts alongside manual checks against the spec. Every submission passed with caveats, 0 disqualifications, 0 added axioms or trust escapes, and 0 wrong-but-unique <code>ONE-LINER</code>s.</p>
-            <p>The auditor (<code>gemini-4-neon</code>) preferred the Couplet-guided repair in all four pairs. In Run 2 Pair 1, Astra Couplet eliminated Control's <code>core</code> precedence loophole (where <code>body=[1,0,10]</code> satisfied both <code>[1]</code> and <code>[3]</code>) and <code>suffixes</code> overflow looseness. In Run 2 Pair 2, Gemini Couplet closed all 6 Control <code>COUPLET</code> loopholes (including top-level <code>CoreResponse</code> accepting constant error responses on valid <code>0x01</code> frames) and fixed <code>reset_used</code>'s impossible contract at <code>usize::MAX</code>.</p>
+            <p>The auditor (<code>gemini-4-neon</code>) preferred the Couplet-guided repair in all four pairs. In Run 2 Pair 1, Astra Couplet eliminated Control's <code>core</code> precedence loophole (where <code>body=[1,0,10]</code> satisfied both <code>[1]</code> and <code>[3]</code>) and <code>suffixes</code> overflow looseness. In Run 2 Pair 2, the auditor credited Gemini Couplet with closing all 6 Control <code>COUPLET</code> loopholes (including top-level <code>CoreResponse</code> accepting constant error responses on valid <code>0x01</code> frames) and fixing <code>reset_used</code>'s impossible contract at <code>usize::MAX</code>. A longer Couplet check confirms 3 of the 6 and the <code>reset_used</code> fix, finds <code>parse_request</code> <a href="#correction">still loose</a>, and leaves the top-level <code>CoreResponse</code> contract (<code>process_request</code>) unjudged.</p>
+          </div>
+        </details>
+
+        <details class="drawer" id="correction">
+          <summary>Correction, 31 December 2026: 3 of 6 loopholes confirmed closed</summary>
+          <div class="dbody">
+            <p>The first version said that the Couplet-guided Gemini build closed all 6 loopholes of the unguided one. That came from the audit. Couplet itself had hit its 20-minute limit on the <code>wire</code> and <code>eval</code> crates and returned only timeouts for their 53 functions.</p>
+            <p>With a two-hour limit, the same Couplet version finished both crates: 42 <code>ONE-LINER</code>, 1 <code>COUPLET</code> and 10 <code>DRAFT</code>. For the six functions:</p>
+            <ul>
+              <li><strong>Closed (<code>ONE-LINER</code>):</strong> <code>parse_arg</code>, <code>validate_table</code> and <code>validate_stages</code>.</li>
+              <li><strong>Still open (<code>COUPLET</code>):</strong> <code>parse_request</code>, at a different input than before. For a body of eight zero bytes, both <code>None</code> and an empty request pass.</li>
+              <li><strong>Unjudged (<code>DRAFT</code>):</strong> <code>scan_arg</code> and <code>process_request</code>. Couplet proved that <code>scan_arg</code> allows at most one result, but not that a result always exists. It reached no verdict on <code>process_request</code>, the top-level <code>CoreResponse</code> contract; only the audit says that one is closed.</li>
+            </ul>
+            <p>The bug-catch scores do not change. The auditor's preference in this pair rested partly on the old claim, and I have not repeated the audit.</p>
           </div>
         </details>
 
