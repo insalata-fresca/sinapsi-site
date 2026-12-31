@@ -9,6 +9,7 @@ Sinapsi is a personal engineering lab for agentic software delivery. The site is
 - `cervello.html`, `personal-data.html`: the two personal planes, the private memory plane and the photo and document vault, with status labels for what runs and what is gated.
 - `canon-field-audit.html`, `go-vs-csharp.html`: measured field studies, each with its dates, samples and limits.
 - `rattle-corridor-experiment.html`: a pre-registered experiment on the corridor's effect classifier, with its protocol and stop rules published before any result.
+- `duplicate-work-enforcement-pilot.html`: a small live pilot on duplicate work among agents, a notice against two program guards. Its per-episode counts are in `studies/duplicate-work-enforcement-pilot/`.
 
 ## Analytics and tests
 
