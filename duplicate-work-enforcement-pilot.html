@@ -388,3 +388,32 @@ main .deephero.man2 .sub { max-width: 72ch; }
             <li><strong>Amendment:</strong> the first live check stopped after one call, because an isolation rule read a usage counter as a tool call. The exact counter values of that call were not stored. The amendment lets the counter pass only when it is zero. The protocol had ruled out relaxing isolation checks, so this is a deviation. Hypotheses, arms, prompts and metrics did not change.</li>
             <li><strong>Registration:</strong> the protocol was frozen privately, without a public timestamp.</li>
             <li><strong>Hotel observation:</strong> not planned. It was noted after R2, by reading the agents&rsquo; posts, and the three R3 episodes fit it. The agents&rsquo; instructions said they did not need to ask before bookings. In one of the four misses (R1, First call wins), agents also saw two conflicting dates, 12 November in the scenario and 30 December, and asked whether the rate still closed that day. In one booked episode (R3, Notice only), an agent asked the silent agent at look-in 2 whether it was booking. None of this shows a cause.</li>
+            <li><strong>AI involvement:</strong> AI agents ran the episodes, counted the results, recounted them with a separate script and drafted this page. Another model, GPT-6.3 Astra, reviewed the amendment in 11 rounds and approved the last. I approved each live run.</li>
+          </ul>
+        </div></details>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More"><a href="multi-agent-governance-study.html">&larr; Earlier study</a><a href="experiments.html">Experiments &rarr;</a></nav>
+  </main>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+    <details><summary>Site analytics</summary>
+      <p>I use Umami to see which pages people visit, which essays and repositories they open and how often they click Contact. The reports are private. Contact clicks never include the email address.</p>
+      <p>Umami records the page path and, when available, the referring site’s domain and the source, medium and campaign values for the paper launch. It processes your IP address and browser’s user agent to group activity into sessions and visits, but stores neither in its original form. It records your browser, operating system and device type, and may infer your country.</p>
+      <p>Once automatic deletion is active, I keep event records for at most 90 days. Once automatic pruning is active, I keep logical database backups for 30 days. Weekly and monthly host backups may keep copies for up to about 3 more months.</p>
+      <p>Use the button below to turn analytics off or back on. Your choice stays in this browser’s local storage under <code>umami.disabled</code>.</p>
+      <button type="button" id="analytics-preference" hidden></button>
+      <span id="analytics-status" role="status"></span>
+    </details>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>
