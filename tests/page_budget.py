@@ -264,6 +264,45 @@ def check_analytics(html, pages, failures):
             failures.append("404.html: error page must not load analytics.js")
 
 
+def check_shared_head(html, failures):
+    """Every public page carries a link preview with an image and the same collapsible menu."""
+    card = ROOT / "social-card.png"
+    size = None
+    if card.is_file():
+        raw = card.read_bytes()
+        if raw[:8] == b"\x89PNG\r\n\x1a\n":
+            size = (int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big"))
+    if size != (1200, 630):
+        failures.append(f"social-card.png: expected a 1200x630 PNG, found {size}")
+    want = {
+        "og:image": "https://sinapsi.insalata-fresca.ch/social-card.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "twitter:card": "summary_large_image",
+    }
+    menus = {}
+    for p in html:
+        if p.name == "404.html":
+            continue
+        nodes = list(Tree(p.read_text(encoding="utf-8")).root.walk())
+        meta = {n.attrs.get("property") or n.attrs.get("name"): n.attrs.get("content") for n in nodes if n.tag == "meta"}
+        for key, value in want.items():
+            if meta.get(key) != value:
+                failures.append(f"{p.name}: {key} is {meta.get(key)!r}, expected {value!r}")
+        for key in ("og:title", "og:description", "og:url", "og:image:alt"):
+            if not meta.get(key):
+                failures.append(f"{p.name}: missing {key}")
+        nav = next((n for n in nodes if n.tag == "nav" and "nav" in n.cls()), None)
+        menu = next((n for n in nav.walk() if n.tag == "details"), None) if nav else None
+        if menu is None:
+            failures.append(f"{p.name}: page menu is not inside <nav class=\"nav\"><details>")
+            continue
+        menus.setdefault(tuple((a.attrs.get("href"), a.text()) for a in menu.walk() if a.tag == "a"), []).append(p.name)
+    if len(menus) > 1:
+        odd = sorted(min(menus.values(), key=len))
+        failures.append(f"page menu differs between pages: {', '.join(odd)}")
+
+
 def run():
     failures, rows = [], []
     html = sorted(p for p in ROOT.glob("*.html"))
@@ -302,6 +341,7 @@ def run():
                 failures.append(f"{name}: royal plural {hit.group(0)!r} in {t.strip()[:70]!r}")
     check_links(pages, failures)
     check_analytics(html, pages, failures)
+    check_shared_head(html, failures)
 
     for name, m in sorted(pages.items()):
         stem = name[:-5]

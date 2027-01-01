@@ -11,6 +11,13 @@
 <meta property="og:title" content="Sinapsi Review: A Paperwork Check for AI Reviews, and What a Replay Showed | Sinapsi by Stefano Ursino">
 <meta property="og:description" content="Sinapsi Review v0.1.1 checks the record of an AI code review against a Git snapshot, without model calls. In a replay of 120 reviews, supplied with the right commit, it changed no pass or stop decision.">
 <meta property="og:url" content="https://sinapsi.insalata-fresca.ch/review-gate.html">
+<meta property="og:site_name" content="Sinapsi">
+<meta property="og:image" content="https://sinapsi.insalata-fresca.ch/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinapsi by Stefano Ursino: Run AI agents like a platform, not like a chat.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -72,7 +79,25 @@ ul, ol { margin: 0; padding: 0; }
 .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
 .brand svg { width: 34px; height: 22px; flex: none; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-mono); font-size: 12.5px; }
+.mast { position: relative; }
+.nav { font-family: var(--font-mono); font-size: 12.5px; }
+.nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.nav summary::-webkit-details-marker { display: none; }
+.nav summary::after { content: ""; width: 7px; height: 7px; border: solid var(--act); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.nav [open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.nav summary:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+.nav .links { position: absolute; z-index: 20; top: calc(100% - 8px); left: 0; right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 28px rgb(0 0 0 / 0.16); }
+.nav .links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+@media print { .nav { display: none; } }
+/* Wide screens show every link. A browser without ::details-content keeps the Menu button. */
+@supports selector(details::details-content) {
+  @media (min-width: 1060px) {
+    .nav summary { display: none; }
+    .nav details::details-content { content-visibility: visible; }
+    .nav .links { position: static; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; background: none; border: 0; box-shadow: none; }
+    .nav .links a { display: inline; min-height: 0; font-size: 12.5px; }
+  }
+}
 .nav a { color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--act); }
 .sec { padding-block: 36px; border-bottom: 1px solid var(--line); }
@@ -114,7 +139,7 @@ footer details p { margin-top: 8px; max-width: 68ch; }
 </head>
 <body>
 <div class="wrap deep">
-  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></nav></header>
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><details><summary>Menu</summary><div class="links"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></div></details></nav></header>
 
   <main id="top">
     <section class="deephero man2">
