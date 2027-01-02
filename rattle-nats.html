@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building a NATS broker with AI agents. | Sinapsi by Stefano Ursino</title>
+<meta name="description" content="NATS in Rattle. I moved proofs into the broker. A routing bug slipped past ordinary tests, but a second comparison caught it too.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sinapsi.insalata-fresca.ch/rattle-nats.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a NATS broker with AI agents. | Sinapsi by Stefano Ursino">
+<meta property="og:description" content="NATS in Rattle. I moved proofs into the broker. A routing bug slipped past ordinary tests, but a second comparison caught it too.">
+<meta property="og:url" content="https://sinapsi.insalata-fresca.ch/rattle-nats.html">
+<meta property="og:site_name" content="Sinapsi">
+<meta property="og:image" content="https://sinapsi.insalata-fresca.ch/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinapsi by Stefano Ursino: Run AI agents like a platform, not like a chat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}
+:root {
+  --bg: #F5F6F6;
+  --paper: #FFFFFF;
+  --line: #D8E1E5;
+  --ink: #263238;
+  --ink2: #374649;
+  --muted: #5E7079;
+  --act: #0062C4;
+  --act-tint: #E6F0FB;
+  --on-act: #FFFFFF;
+  --t-t: #00684F; --t-b: #E3F4EF;
+  --i-t: #3A2BD6; --i-b: #ECEBFF;
+  --a-t: #7A4A00; --a-b: #FDF1DC;
+  --r-t: #A1221B; --r-b: #FBECEB;
+  --g-t: #4F5F66; --g-b: #EEF1F2;
+  --d-t: #A3255F; --d-b: #FBE9F1; --k-t: #566400; --k-b: #F1F5D8;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+    --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+    --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+    --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1518; --paper: #162026; --line: #2A3A42; --ink: #E3EAED; --ink2: #C9D5DA; --muted: #93A6AF;
+  --act: #5AA8FF; --act-tint: #12283F; --on-act: #06192E;
+  --t-t: #4FD1A8; --t-b: #0F2B24; --i-t: #A79BFF; --i-b: #1D1A44;
+  --a-t: #E0A44A; --a-b: #2E2208; --r-t: #EE7C69; --r-b: #301513; --g-t: #A9B8BF; --g-b: #1B262C; --d-t: #F28DB9; --d-b: #33141F; --k-t: #C5D86D; --k-b: #242A0B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--act); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 22px; flex: none; }
+.mast { position: relative; }
+.nav { font-family: var(--font-mono); font-size: 12.5px; }
+.nav summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.nav summary::-webkit-details-marker { display: none; }
+.nav summary::after { content: ""; width: 7px; height: 7px; border: solid var(--act); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.nav [open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.nav summary:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+.nav .links { position: absolute; z-index: 20; top: calc(100% - 8px); left: 0; right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 28px rgb(0 0 0 / 0.16); }
+.nav .links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+@media print { .nav { display: none; } }
+/* Wide screens show every link. A browser without ::details-content keeps the Menu button. */
+@supports selector(details::details-content) {
+  @media (min-width: 1060px) {
+    .nav summary { display: none; }
+    .nav details::details-content { content-visibility: visible; }
+    .nav .links { position: static; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; background: none; border: 0; box-shadow: none; }
+    .nav .links a { display: inline; min-height: 0; font-size: 12.5px; }
+  }
+}
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--act); }
+
+/* sections */
+.sec { padding-block: 30px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--act); }
+.sec > h2 { font-size: clamp(24px, 3.6vw, 34px); margin-top: 8px; }
+.deephero { padding-block: 36px 8px; }
+.deephero h1 { font-size: clamp(28px, 5vw, 48px); margin-top: 10px; max-width: 24ch; }
+.deephero .sub { margin-top: 14px; font-size: 17.5px; color: var(--ink2); max-width: 62ch; }
+.crumb { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+/* diagrams */
+.dg { width: 100%; height: auto; display: block; }
+.dg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.dg .box-ok { fill: var(--t-b); stroke: var(--t-t); stroke-width: 1.5; }
+.dg .box-warn { fill: var(--a-b); stroke: var(--a-t); stroke-width: 1.5; }
+.dg .box-bad { fill: var(--r-b); stroke: var(--r-t); stroke-width: 1.5; }
+.dg .ti2 { font: 600 14px var(--font-display); fill: var(--ink); }
+.dg .su { font: 400 12px var(--font-body); fill: var(--muted); }
+.dg .lb { font: 500 10.5px var(--font-mono); fill: var(--muted); letter-spacing: 0.07em; }
+.dg .tk { font: 500 10.5px var(--font-mono); fill: var(--muted); }
+.dg .rl { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dg .rv { font: 500 11.5px var(--font-mono); fill: var(--ink2); }
+.dg .ax { stroke: var(--line); stroke-width: 1; }
+.dg .bar-ctrl { fill: var(--act); }
+.dg .bar-treat { fill: var(--t-t); }
+.dg .bar-prove { fill: var(--a-t); }
+.dg .bar-loose { fill: var(--r-t); }
+.dg .bar-base { fill: var(--g-t); }
+.dg-wide { display: none; }
+@media (min-width: 820px) { .dg-wide { display: block; } .dg-tall { display: none; } }
+
+/* experiment layout */
+#results { padding-top: 10px; }
+#results .stage { margin-top: 0; }
+#results .stage > .tabs { margin-top: 0; }
+#results .dg-tall, #results .dg-wide { margin-top: 10px; }
+.decide { margin-top: 14px; max-width: 880px; background: var(--act-tint); border: 1px solid var(--act); border-left: 6px solid var(--act); border-radius: 8px; padding: 15px 18px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.road { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 960px; }
+@media (max-width: 820px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .road { grid-template-columns: minmax(0, 1fr); } }
+.road li { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--muted)); border-radius: 8px; padding: 9px 12px; display: grid; gap: 4px; font-size: 13px; line-height: 1.35; color: var(--ink2); }
+.road li.rd-pass { --c: var(--t-t); }
+.road li.rd-warn { --c: var(--a-t); }
+.road li.rd-neg { --c: var(--r-t); }
+.road .badge { justify-self: start; }
+.road b { font-family: var(--font-display); color: var(--ink); }
+
+/* tables */
+.tbl { margin-top: 14px; overflow-x: auto; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+.tbl th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); font-weight: 500; }
+.tbl td { vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); color: var(--ink2); }
+.tbl td:first-child { font-family: var(--font-display); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tbl td.num, .tbl th.num { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; text-align: right; }
+
+.legend { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid var(--c); background: var(--b, transparent); display: inline-block; }
+
+#fits .limits { margin-top: 0; }
+#more .drawers { margin-top: 12px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-family: var(--font-mono); font-size: 13px; }
+footer { padding-block: 36px 52px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--font-mono); font-size: 13px; }
+.corr { margin-top: 12px; padding: 8px 12px; border-left: 3px solid var(--a-t); background: var(--a-b); font-size: 14.5px; max-width: 62ch; }
+
+#study{font-variant-numeric:tabular-nums;line-height:1.45}
+#study h1{font-size:clamp(38px,5.5vw,66px);letter-spacing:-.045em;max-width:23ch;margin:15px 0}
+#study .intro{font-size:clamp(16px,2vw,20px);color:var(--ink2);max-width:65ch}
+#study .kicker,.tag,.clock,.time,.bank small,.node small,.index{font:500 12px/1.45 var(--font-mono);letter-spacing:.04em}
+.kicker,.tag,.index{text-transform:uppercase;color:var(--act)}
+#study .hero{padding:32px 0 22px}
+#study .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);background:var(--line);border-radius:14px;overflow:hidden;margin:24px 0 16px}
+.stats div{background:var(--paper);padding:clamp(12px,2vw,23px);font-size:14px;color:var(--ink2)}
+.stats strong{display:block;color:var(--ink);font:700 clamp(24px,4vw,42px)/1.2 var(--font-display);letter-spacing:-.04em;margin-bottom:6px}
+.stats div:last-child strong{color:var(--a-t)}
+#study .scope{max-width:none;margin-top:0;border-radius:5px;border-width:0;font-size:15px;padding:8px 14px;border-left:3px solid var(--a-t);color:var(--ink2)}
+.block{padding:23px 0;border-top:1px solid var(--line)}
+.heading,.totals,.versus,.resultline,.labels,.node,.headrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.heading{margin-bottom:15px}.heading h2{font-size:30px;letter-spacing:-.035em}.index{background:var(--act-tint);padding:5px 8px;border-radius:6px}
+.heading p{color:var(--ink2);font-size:15px}
+.sheet,.measure{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px)}
+.gantt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 10px;font-size:14px}
+.clock,.labels,.headrow,.resultline{justify-content:space-between}.clock{display:flex;color:var(--muted);font-size:11px;letter-spacing:0}
+.durationbar{background:var(--g-b);border-radius:4px;height:15px;position:relative}
+.durationbar i{display:block;height:100%;border-radius:4px;background:var(--act)}
+.time{font-size:12px;letter-spacing:0}
+.totals{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:14px;justify-content:space-between}
+.totals b{display:block;font:600 19px var(--font-display)}
+#study .tabs{margin:0;gap:4px}#study .tabs button{font:500 13px var(--font-mono);padding:8px 10px}
+.headrow{margin-bottom:18px}
+.flow{display:grid;gap:20px;text-align:center;align-items:center}
+.node{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:13px;justify-content:center;flex-direction:column;gap:4px;position:relative}
+.node strong{font:600 17px var(--font-mono)}
+.node.hub{background:var(--act-tint);border-color:var(--act);color:var(--act)}
+.node:after{content:"↓";position:absolute;top:100%;line-height:20px;color:var(--act)}
+.bank{display:grid;gap:6px;min-width:0}
+.bank>div{display:grid;grid-template-columns:18px repeat(5,minmax(0,1fr));align-items:center;gap:4px}
+.bank code{display:block;font-size:clamp(10px,2.9vw,14px);padding:9px 0;border-radius:6px;background:var(--g-b);color:var(--ink2)}
+.bank .hit{color:var(--t-t);background:var(--t-b);font-weight:bold}
+.bank small{display:block;font:500 11px var(--font-body)}
+.versus{margin-top:16px;justify-content:center;font:500 14px var(--font-mono)}
+.versus b,.pass{color:var(--t-t)}
+.resultline{padding-top:12px;margin-top:12px;border-top:1px solid var(--line);font-size:14px}
+.fault{color:var(--r-t)}.resultline code{font-size:14px}
+.charts{display:grid;gap:12px}.measure h3{font-size:18px}.measure p{font-size:13px;color:var(--ink2)}
+.labels{font-size:14px;margin:16px 0 5px}.rail{height:12px;border-radius:3px;background:var(--g-b)}.rail i{display:block;border-radius:3px;height:100%;background:var(--act)}.rail.alt i{background:var(--t-t)}
+#study .cta{display:inline-flex;background:var(--act);color:var(--on-act);padding:14px 20px;text-decoration:none;font-weight:600;border-radius:9px;margin-top:20px}
+#study .cta:hover{text-decoration:underline}#more code,#more a{overflow-wrap:anywhere}
+#more .drawer{margin-top:8px}
+@media(min-width:740px){
+#study .stats{grid-template-columns:repeat(4,1fr)}.charts{grid-template-columns:repeat(3,1fr)}
+.flow{grid-template-columns:1fr 1fr 3.2fr;gap:32px}.node:after{content:"→";top:calc(50% - 10px);left:100%;width:32px}
+.gantt{gap:8px 20px}.heading p{margin-left:auto}.bank code{font-size:clamp(11px,1.35vw,14px)}.totals b{display:inline;margin-right:5px}
+}
+@media(max-width:400px){.sheet{padding:10px}.bank>div{gap:2px;grid-template-columns:12px repeat(5,minmax(0,1fr))}.bank code{font-size:9px}.clock{font-size:10px}.gantt{gap:8px 5px;font-size:12px}.time{font-size:10px}.stats div{font-size:13px}}
+#study .stats{align-items:stretch}
+.resultline code{white-space:nowrap}
+#study .cta{font-size:15px}
+@media(max-width:500px){.totals{display:grid;grid-template-columns:1fr;width:100%}.totals span{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}.totals b{font-size:16px}}
+button#flip{cursor:pointer;color:var(--ink);border:1px solid currentColor;padding:8px 12px;border-radius:8px;background:transparent}.round2{margin:30px 0 12px}.round2 p{margin-top:8px} #payload{font-size:14px}</style>
+<link rel="stylesheet" href="stage.css">
+<script defer src="stage.js"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap deep">
+  <header class="mast"><a class="brand" href="./" aria-label="Sinapsi, overview"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="var(--act)"/><circle cx="29" cy="11" r="4" fill="var(--t-t)"/><path d="M9 11c5 0 4-6 8-6s3 12 8 12" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>Sinapsi</a><nav class="nav" aria-label="Pages"><details><summary>Menu</summary><div class="links"><a href="./">Overview</a><a href="factory.html">Factory</a><a href="governance.html">Governance</a><a href="canon.html">Canon</a><a href="knowledge.html">Knowledge</a><a href="corridor.html">Corridor</a><a href="data-platform.html">Data platform</a><a href="control-room.html">Control room</a><a href="evidence.html">Evidence</a><a href="experiments.html">Experiments</a></div></details></nav></header>
+  <main id="study"><section class="hero"><div class="kicker"><a href="experiments.html">Experiments</a> / NATS in Rattle · 1–2 Jan 2027</div>
+<h1>Building a NATS broker with AI agents.</h1><p class="intro">I chose Rattle to see what proofs catch.</p>
+<div class="stats stage"><div><strong>45 min</strong>To first commit · Round 1</div><div><strong>3.44M</strong>Matching deliveries overnight</div><div><strong>592 KiB</strong>Peak sampled RSS · Rattle</div><div><strong>4.6×</strong>NATS Go throughput advantage</div></div>
+<p class="scope limits"><b>Round 2 · A hyphen broke delivery.</b> I moved the proof into the broker. It caught a bug ordinary tests missed. A separate TCP comparison caught it too.<br>Proof covers three matcher functions and one buffer layout. 28 functions unproved. Experimental Core NATS subset only.</p></section><section class="block"><div class="heading"><span class="index">01</span><h2>Build</h2><p>Round 1</p></div><div class="sheet"><div class="gantt"><span class="tag">UTC</span><div class="clock"><span>23:13:44</span><span>23:42:32</span></div><span></span><span>Broker</span><div class="durationbar"><i style="margin-left:0.334%;width:29.748%;background:var(--act)"></i></div><span class="time">8m 34s</span><span>Test harness</span><div class="durationbar"><i style="margin-left:0.000%;width:31.643%;background:var(--act)"></i></div><span class="time">9m 07s</span><span>Proofs</span><div class="durationbar"><i style="margin-left:0.150%;width:39.278%;background:var(--act)"></i></div><span class="time">11m 19s</span><span>Integration</span><div class="durationbar"><i style="margin-left:40.153%;width:39.126%;background:var(--i-t)"></i></div><span class="time">11m 16s</span><span>Review</span><div class="durationbar"><i style="margin-left:79.785%;width:20.215%;background:var(--t-t)"></i></div><span class="time">5m 49s</span></div><div class="totals"><span><b>22m 50s</b> Build elapsed</span><span><b>40m 15s</b> Combined build time</span><span><b>5m 49s</b> Review</span></div></div></section><section class="block"><div class="heading"><span class="index">02</span><h2>Validate</h2><p>Choose a subject to trace delivery.</p></div><div class="sheet" data-tabscope><div class="headrow"><span class="tag">One publish · Ten subscriptions</span><div class="tabs" role="tablist" aria-label="Choose a subject" hidden><button type="button" role="tab" id="subject0" aria-controls="case0">lab.red</button><button type="button" role="tab" id="subject1" aria-controls="case1">lab</button><button type="button" role="tab" id="subject2" aria-controls="case2">lab.red.x</button></div></div><div id="case0" role="tabpanel" aria-labelledby="subject0"><div class="flow">
+ <div class="node"><small>Publisher</small><strong>lab.red</strong></div>
+ <div class="node hub"><small>Broker fan-out</small><strong>6 copies</strong></div>
+ <div class="bank" aria-label="Subscriptions on connections A and B"><div><b>A</b><code class="hit">lab.*<small>Match</small></code><code class="hit">lab.&gt;<small>Match</small></code><code class="hit">lab.red<small>Match</small></code><code class="hit">lab.red<small>Match</small></code><code class="miss">*.red.*<small>Miss</small></code></div><div><b>B</b><code class="hit">lab.*<small>Match</small></code><code class="hit">&gt;<small>Match</small></code><code class="miss">*<small>Miss</small></code><code class="miss">lab.red.&gt;<small>Miss</small></code><code class="miss">lab.*.&gt;<small>Miss</small></code></div></div></div>
+ <div class="versus">NATS Go 6 · Rattle 6 <b>✓ Match</b></div></div><div id="case1" role="tabpanel" aria-labelledby="subject1"><div class="flow">
+ <div class="node"><small>Publisher</small><strong>lab</strong></div>
+ <div class="node hub"><small>Broker fan-out</small><strong>2 copies</strong></div>
+ <div class="bank" aria-label="Subscriptions on connections A and B"><div><b>A</b><code class="miss">lab.*<small>Miss</small></code><code class="miss">lab.&gt;<small>Miss</small></code><code class="miss">lab.red<small>Miss</small></code><code class="miss">lab.red<small>Miss</small></code><code class="miss">*.red.*<small>Miss</small></code></div><div><b>B</b><code class="miss">lab.*<small>Miss</small></code><code class="hit">&gt;<small>Match</small></code><code class="hit">*<small>Match</small></code><code class="miss">lab.red.&gt;<small>Miss</small></code><code class="miss">lab.*.&gt;<small>Miss</small></code></div></div></div>
+ <div class="versus">NATS Go 2 · Rattle 2 <b>✓ Match</b></div></div><div id="case2" role="tabpanel" aria-labelledby="subject2"><div class="flow">
+ <div class="node"><small>Publisher</small><strong>lab.red.x</strong></div>
+ <div class="node hub"><small>Broker fan-out</small><strong>5 copies</strong></div>
+ <div class="bank" aria-label="Subscriptions on connections A and B"><div><b>A</b><code class="miss">lab.*<small>Miss</small></code><code class="hit">lab.&gt;<small>Match</small></code><code class="miss">lab.red<small>Miss</small></code><code class="miss">lab.red<small>Miss</small></code><code class="hit">*.red.*<small>Match</small></code></div><div><b>B</b><code class="miss">lab.*<small>Miss</small></code><code class="hit">&gt;<small>Match</small></code><code class="miss">*<small>Miss</small></code><code class="hit">lab.red.&gt;<small>Match</small></code><code class="hit">lab.*.&gt;<small>Match</small></code></div></div></div>
+ <div class="versus">NATS Go 5 · Rattle 5 <b>✓ Match</b></div></div>
+<div class="resultline"><button type="button" class="tag" id="flip" aria-pressed="false">Flip payload bit</button><span aria-live="polite" id="payload">First byte · 00 = 00 · Match</span></div>
+<div class="resultline"><span>Round 1 · 6 hours · 721 rounds · 1,440 replacement connections per server</span><b class="pass">Zero observed differences</b></div></div></section><section class="block"><div class="heading"><span class="index">03</span><h2>Measure</h2><p>Round 1 · Loopback and overnight trial</p></div><div class="charts"><div class="measure"><h3>Throughput</h3><p>32,768 publishes · 128 B each</p><div class="labels">NATS Go<b>69,038.4 pub/s</b></div><div class="rail "><i style="width:100.0000%"></i></div><div class="labels">Rattle<b>15,037.8 pub/s</b></div><div class="rail alt"><i style="width:21.7818%"></i></div></div><div class="measure"><h3>Latency · p99</h3><p>2,048 samples · one outstanding</p><div class="labels">NATS Go<b>176.452 µs</b></div><div class="rail "><i style="width:14.5235%"></i></div><div class="labels">Rattle<b>1,214.942 µs</b></div><div class="rail alt"><i style="width:100.0000%"></i></div></div><div class="measure"><h3>Peak sampled RSS</h3><p>Six-hour trial · 30 s intervals</p><div class="labels">NATS Go<b>12,892 KiB</b></div><div class="rail "><i style="width:100.0000%"></i></div><div class="labels">Rattle<b>592 KiB</b></div><div class="rail alt"><i style="width:4.5920%"></i></div></div></div><div class="round2"><h2>Round 2 · Less idle CPU, fewer deliveries per second</h2><p>I kept the original. All 20 blocks passed delivery checks. None cleared both load screens, so the cause remains open.</p></div><div class="charts"><div class="measure"><h3>Batch rate</h3><p>Median deliveries/s</p><div class="labels">Original<b>1,027,028</b></div><div class="rail "><i style="width:100.0000%"></i></div><div class="labels">Proof build<b>673,960</b></div><div class="rail alt"><i style="width:65.6224%"></i></div></div><div class="measure"><h3>CPU per delivery</h3><p>Median · µs</p><div class="labels">Original<b>0.966</b></div><div class="rail "><i style="width:65.9836%"></i></div><div class="labels">Proof build<b>1.464</b></div><div class="rail alt"><i style="width:100.0000%"></i></div></div><div class="measure"><h3>Idle CPU</h3><p>One sample · % of a core</p><div class="labels">Original<b>2.697</b></div><div class="rail "><i style="width:100.0000%"></i></div><div class="labels">Proof build<b>0.050</b></div><div class="rail alt"><i style="width:1.8539%"></i></div></div></div><a class="cta" href="https://github.com/insalata-fresca/rattle-nats/tree/v0.1.0-experiment.1#reproduce-the-isolation">Reproduce Round 1 ↗</a></section><section class="sec" id="more"><h2>Evidence</h2>
+<div class="drawerbar" hidden data-scope="more"><button type="button" data-drawers="open">Expand all</button><button type="button" data-drawers="close">Collapse all</button><span aria-live="polite"></span></div>
+<details class="drawer" id="blind"><summary>Round 2 · Blind study</summary><div class="dbody">
+<p>In a blind study of 13 confirmed defects, one change split words at hyphens. The subscription <code>lab.*</code> lost <code>lab.red-two</code>. Release tests, unit tests and a Python model missed it. The proof failed. A TCP comparison against a separately proved matcher also detected it.</p>
+<p>Six defects tripped both proof and ordinary tests, four only tests, one only proof and two neither. Including the existing TCP check leaves zero unique proof catches. This small set cannot estimate a general detection rate.</p>
+<p>Round 1 proved four functions separately. Round 2 checked splitting, matching and their composition plus poll buffer layout in one specific executable. Parsing, state, scheduling, backpressure and delivery remain outside those guarantees. The compiler, checker, library contracts and platform model are trusted. The ordinary release carries no proof verdict.</p></div></details>
+<details class="drawer" id="batch"><summary>Round 2 · Load screens</summary><div class="dbody">
+<p>Each extended comparison matched 323,834 deliveries for the release, proof build and matched Go subset separately. The batch experiment used one subscription, 128-byte payloads and 64 publishes per write. Each of 20 randomized blocks included the original, proof build, Go subset and official server. All 80 samples passed delivery checks.</p>
+<p>Median paired ratios against the original were 0.681× for throughput and 1.476× for CPU per delivery. These can differ from ratios of chart medians. Twelve blocks exceeded the host load limit. The other eight flagged generator saturation risk. The 1.129× rate against the Go subset establishes no winner.</p>
+<p>Idle CPU came from a separate noisy block. Polling, per-call token allocation and build mode changed together. I cannot attribute the difference to proof. One fresh proof build took 50.479 seconds. The median of 20 fresh builds was 31.267 seconds, including setup. The linked release covers Round 1 only.</p></div></details>
+<details class="drawer" id="build"><summary>Round 1 · Build log</summary><div class="dbody">
+<p>Four GPT-6.3 Astra agents handled the build, including tests. Gemini 4 Neon reviewed the integrated code. On 1 January UTC the request arrived at 23:03:51. The comparison harness took 547 seconds, the proof package 679 and the broker 514. Integration took 676 seconds. The four steps ran between 23:13:44 and 23:36:34. Durations are rounded individually. These totals exclude 53 combined seconds of workspace setup and a separate 92-second branch preparation step.</p>
+<p>Review ran from 23:36:43 to 23:42:32. The snapshot was committed at 23:49:00, 45 minutes 9 seconds after the request. Setup, testing and coordination overlap. The records do not isolate typing or human effort, or give complete token counts or cost.</p>
+<p>The original 24 files contained 2,677 lines including blanks and documentation. The broker accounted for 662 lines of Rattle, the separate package for 117 lines of Rattle and 83 lines of specifications and proofs. The release adds the trial driver and publication material.</p></div></details>
+<details class="drawer" id="timings"><summary>Round 1 · Timing</summary><div class="dbody">
+<p>The extended comparison matched 323,834 deliveries per server. Seed 20270102. The quick check took 10.060 seconds for 3,055 publishes and 4,763 deliveries per server. The full check with CLI took 141.232 seconds including builds and proof checks. These durations are individual observations inside the build process.</p>
+<p>The extended run sent 117,103 publishes per server. Generated traffic accounted for 81,920 publishes and 288,327 deliveries. Across 10,485,760 routing decisions, 10,240,000 distinct subject and pattern pairs included misses. Fanout allows one publish to produce many deliveries.</p>
+<p>Both servers ran in turn with three CPUs and 8 GiB. After 256 warmups, throughput included decoding and four synchronization barriers per burst. Latency excluded subsequent barriers. Reference and Rattle p95 were 144.959 and 1,178.699 microseconds. Maxima were 305.959 and 1,482.251 microseconds.</p>
+<p>Median latency was 105.303 µs for Go and 1,106.657 µs for Rattle. The benchmark uses a single subscription. It cannot show how the broker’s scan of active subscriptions scales. The broker sleeps for 1 ms when idle. The test did not isolate the effect of that wait.</p><p>A separate verification run measured 65,589.5 and 15,165.7 publishes per second, with p99 of 183.591 and 1,202.187 microseconds respectively. Both runs put the reference first. Python, TCP and scheduling also affect these measurements.</p></div></details>
+<details class="drawer" id="checks"><summary>Round 1 · Faults</summary><div class="dbody">
+<p>The diagram replays three subjects from the framing test. A and B are receiving connections. A star consumes one word. A final &gt; consumes one or more. The faulty broker flipped the low bit in each nonempty payload. The first binary message began with a zero byte.</p><p>A Python model checked the reference. The harness compared actual message streams by publisher, receiving connection and subscription ID. It checked binary bodies, reply subjects, wildcards and subscription changes. It made no global ordering claim. Traffic after the final 50 ms quiet window could escape detection.</p>
+<p>The harness rejected missing, duplicate, reordered, misrouted and altered messages, including wrong subscription IDs, subjects, replies and payloads. A broker compiled to flip one bit also failed. A changed matcher let <code>a.&gt;</code> match <code>a</code>. The checker refused the proof because the wildcard requires at least one more token. The existing unit suite already asserts that this pair must fail. The proof addresses all inputs in its contract, but this example does not demonstrate extra bug detection over tests.</p>
+<p>The separate proofs cover tokenization, two matching functions and abstract unsubscribe. The matcher agreed with an oracle on 51,000 inputs. Another check predicted 2,040 deliveries and 27,975 misses on the wire. Neither check proves that the two implementations are equivalent.</p></div></details>
+<details class="drawer" id="churn"><summary>Round 1 · Churn</summary><div class="dbody">
+<p>On two CPUs with 6 GiB of memory, the trial took 21,601.55 seconds. Seeds 202701030 through 202701750 produced 2,202,655 publishes, 3,442,919 matching deliveries, 14,277,242 logical decisions and 1,440 replacement connections per server. Each replacement cycle left a spare subscription for disconnect cleanup.</p>
+<p>Peak sampled resident memory was 592 KiB for Rattle and 12,892 KiB for the reference. Peak sampled file descriptors were 8 and 10 respectively. Samples can miss peaks. The pauses between rounds leave sustained load and slow leaks open.</p></div></details>
+<details class="drawer" id="repeat"><summary>Round 1 · Reproduction</summary><div class="dbody">
+<p>Follow the release README for a disposable Linux x86-64 sandbox with networking disabled. Use Rattle Preview 4, Python 3.12.16, nats-server 2.10.29 and NATS CLI 0.4.0.</p>
+<p>Run <code>bash verify.sh --quick</code> for a smoke test or <code>bash verify.sh --full --cli</code> for the larger comparison. For churn, build the broker and run <code>python3 trial.py 721 30</code> separately. Compare message counts before comparing timings.</p>
+</div></details><details class="drawer" id="prior"><summary>Round 1 · Limitations</summary><div class="dbody"><p>The reference is a full Go server. The prototype implements fewer features. The memory gap cannot be attributed to Rattle, and there was no comparable Go build to measure development effort. No production traffic, authentication, TLS, queue groups, headers, JetStream or clustering were tested. The broker uses its own matcher. Agreement on a finite corpus cannot establish equivalence.</p><p>Related work includes <a href="https://github.com/PraxisGrove/rattle-nats">PraxisGrove’s codec and router</a> and <a href="https://github.com/schani/keel/pull/1">a proposed Keel NATS port</a>. This experiment focuses on comparing two running brokers through TCP and repeating the comparison during connection churn.</p></div></details>
+</section>
+</main><script>
+const flip=document.querySelector('#flip'), outcome=document.querySelector('#payload');
+flip.addEventListener('click',()=>{
+ const changed=flip.getAttribute('aria-pressed')==='false';
+ flip.setAttribute('aria-pressed',String(changed));
+ flip.textContent=changed?'Reset payload':'Flip payload bit';
+ outcome.className=changed?'fault':'pass';
+ outcome.textContent=changed?'First byte · 00 ≠ 01 · Mismatch caught':'First byte · 00 = 00 · Match';
+});
+</script>
+  <footer>
+    <div class="links"><a href="https://github.com/insalata-fresca">GitHub</a><a href="https://github.com/insalata-fresca/sinapsi-mcp">Code</a><a href="https://github.com/insalata-fresca/sinapsi-design">Essays</a><a id="mail" href="https://github.com/insalata-fresca" data-u="insalata.fresca" data-d="gmail.com">Contact</a></div>
+    <p>Personal research and architecture studies by Stefano Ursino. The designs are my own, generalised: no employer or client data and no operational details of any real system. Lab measurements are reported with their dates and limits. Essays are licensed CC BY 4.0.</p>
+    <details><summary>Site analytics</summary>
+      <p>I use Umami to see which pages people visit, which essays and repositories they open and how often they click Contact. The reports are private. Contact clicks never include the email address.</p>
+      <p>Umami records the page path and, when available, the referring site’s domain and the source, medium and campaign values for the paper launch. It processes your IP address and browser’s user agent to group activity into sessions and visits, but stores neither in its original form. It records your browser, operating system and device type, and may infer your country.</p>
+      <p>Once automatic deletion is active, I keep event records for at most 90 days. Once automatic pruning is active, I keep logical database backups for 30 days. Weekly and monthly host backups may keep copies for up to about 3 more months.</p>
+      <p>Use the button below to turn analytics off or back on. Your choice stays in this browser’s local storage under <code>umami.disabled</code>.</p>
+      <button type="button" id="analytics-preference" hidden></button>
+      <span id="analytics-status" role="status"></span>
+    </details>
+  </footer>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('mail'); if (!a) return;
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.setAttribute('href', 'mailto:' + m); a.textContent = m;
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 (() => {
   const hostname = 'sinapsi.insalata-fresca.ch';
   const website = 'bafaf651-4991-4284-9911-19354564cc5c';
-  const pages = /^\/(?:index|agents-md-ab-replay|canon|canon-field-audit|cervello|control-room|corridor|cross-provider-review-experiment|data-platform|duplicate-work-enforcement-pilot|evidence|experiments|factory|go-vs-csharp|governance|knowledge|multi-agent-governance-study|personal-data|rattle-contract-adequacy|rattle-corridor-experiment|rattle-extended-core|review-gate)(?:\.html)?$/;
+  const pages = /^\/(?:index|agents-md-ab-replay|canon|canon-field-audit|cervello|control-room|corridor|cross-provider-review-experiment|data-platform|duplicate-work-enforcement-pilot|evidence|experiments|factory|go-vs-csharp|governance|knowledge|multi-agent-governance-study|personal-data|rattle-contract-adequacy|rattle-corridor-experiment|rattle-extended-core|rattle-nats|review-gate)(?:\.html)?$/;
   const path = location.pathname;
   if (location.origin !== 'https://' + hostname || (path !== '/' && !pages.test(path))) return;
   const preference = document.getElementById('analytics-preference');

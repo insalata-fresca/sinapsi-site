@@ -152,23 +152,23 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   <main>
     <section class="deephero man2">
       <a class="crumb" href="./">&larr; Overview</a>
-      <div class="eyebrow" style="margin-top:14px">Lab experiments &amp; field studies &middot; updated 31 Dec 2026</div>
+      <div class="eyebrow" style="margin-top:14px">Lab experiments &amp; field studies &middot; updated 2 Jan 2027</div>
       <h1>Experiments</h1>
-      <p class="sub">Lab benchmarks, pre-registered experiments, and ex-post field studies from Sinapsi. Each page states what was tested, what stopped or failed, and where the evidence ends.</p>
+      <p class="sub">Lab benchmarks and field studies.</p>
     </section>
 
     <section class="sec tight" id="catalog" aria-label="Published experiments and field studies">
       <div class="stage wide">
-        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Nine published studies across December 2026: seven lab benchmarks (agent instruction replays, duplicate-work enforcement pilot, Multi-agent governance study, Rattle contract adequacy with Couplet, 21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
+        <div class="dg-wide"><svg class="dg" viewBox="0 0 1000 108" role="img" aria-label="Lab studies overview, wide layout. Ten published studies across Dec 2026 to Jan 2027: eight lab benchmarks (Rattle NATS, agent instruction replays, duplicate-work enforcement pilot, Multi-agent governance study, Rattle contract adequacy with Couplet, 21-build extended core verification, Cross-provider code review, and Rattle vs Rust on the Corridor) and two ex-post field studies (Canon vs machinery and Go vs C# after delivery), with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="20" y="30">PUBLISHED</text>
-          <text class="big" x="20" y="66">9 studies</text>
-          <text class="su" x="20" y="88">December 2026</text>
+          <text class="big" x="20" y="66">10 studies</text>
+          <text class="su" x="20" y="88">Dec 2026 to Jan 2027</text>
 
           <rect class="box" x="256" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="272" y="30">LAB BENCHMARKS</text>
-          <text class="big" x="272" y="66">7 benchmarks</text>
-          <text class="su" x="272" y="88">Frozen specs</text>
+          <text class="big" x="272" y="66">8 benchmarks</text>
+          <text class="su" x="272" y="88">Lab tests</text>
 
           <rect class="box" x="508" y="6" width="236" height="96" rx="8"/>
           <text class="lb" x="524" y="30">EX-POST STUDIES</text>
@@ -180,16 +180,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
           <text class="big" x="776" y="66">No private code</text>
           <text class="su" x="776" y="88">No raw logs or live details</text>
         </svg></div>
-        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Nine published studies in December 2026: seven lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
+        <div class="dg-tall"><svg class="dg" viewBox="0 0 400 198" role="img" aria-label="Lab studies overview, tall layout. Ten published studies in Dec 2026 to Jan 2027: eight lab benchmarks and two ex-post field studies, with no private code, raw logs, or live operational details published.">
           <rect class="box" x="4" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="18" y="28">PUBLISHED</text>
-          <text class="big" x="18" y="60">9 studies</text>
-          <text class="su" x="18" y="80">December 2026</text>
+          <text class="big" x="18" y="60">10 studies</text>
+          <text class="su" x="18" y="80">Dec 2026 to Jan 2027</text>
 
           <rect class="box" x="206" y="6" width="190" height="88" rx="8"/>
           <text class="lb" x="220" y="28">LAB BENCHMARKS</text>
-          <text class="big" x="220" y="60">7 benchmarks</text>
-          <text class="su" x="220" y="80">Frozen specs</text>
+          <text class="big" x="220" y="60">8 benchmarks</text>
+          <text class="su" x="220" y="80">Lab tests</text>
 
           <rect class="box" x="4" y="104" width="190" height="88" rx="8"/>
           <text class="lb" x="18" y="126">EX-POST STUDIES</text>
@@ -204,6 +204,12 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
       </div>
 
       <div class="exp-grid">
+        <a class="exp-card" href="rattle-nats.html" style="--c:var(--t-t)">
+          <div class="exp-meta"><span class="badge run">Loopback trial</span><span>2 Jan 2027</span></div>
+          <h2>Building a NATS broker with AI agents.</h2>
+          <p>A routing proof caught a bug ordinary tests missed. A second comparison caught it too.</p>
+          <span class="go">Read study &rarr;</span>
+        </a>
         <a class="exp-card" href="duplicate-work-enforcement-pilot.html" style="--c:var(--r-t)">
           <div class="exp-meta"><span class="badge shadow">Small pilot</span><span>30 to 31 Dec 2026</span></div>
           <h2>Does a Holder Notice Arrive Before Agents Duplicate Work?</h2>
@@ -273,8 +279,8 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
     <section class="sec tight" id="fits" aria-labelledby="ft-h">
       <div class="limits tight" id="limits-box"><h3 id="ft-h">Honest limits</h3><ul>
         <li><strong>Single lab:</strong> One operator, small samples, and AI-assisted execution and review throughout.</li>
-        <li><strong>Selection:</strong> Only selected studies appear here; this is not a complete list of lab trials.</li>
-        <li><strong>Privacy boundary:</strong> Private source changes, raw logs, traffic and live operational details stay private. The Rattle study links to public benchmark code and reports.</li>
+        <li><strong>Selection:</strong> Selected studies only.</li>
+        <li><strong>Privacy boundary:</strong> Traffic, logs, private code and operations stay private. Rattle links to public code and reports.</li>
       </ul></div>
     </section>
 
